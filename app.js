@@ -52,6 +52,12 @@
     goalCelebrationBanner: document.getElementById("goalCelebrationBanner"),
     closeCelebrationBtn: document.getElementById("closeCelebrationBtn"),
     openStatsBtn: document.getElementById("openStatsBtn"),
+    googleLoginBtn: document.getElementById("googleLoginBtn"),
+    googleUserBox: document.getElementById("googleUserBox"),
+    googleUserAvatar: document.getElementById("googleUserAvatar"),
+    googleUserName: document.getElementById("googleUserName"),
+    cloudSyncStatus: document.getElementById("cloudSyncStatus"),
+    googleLogoutBtn: document.getElementById("googleLogoutBtn"),
     statsModal: document.getElementById("statsModal"),
     closeStatsBtn: document.getElementById("closeStatsBtn"),
     closeStatsFooterBtn: document.getElementById("closeStatsFooterBtn"),
@@ -139,6 +145,304 @@
     } catch (err) {
       // Ignore storage quota errors gracefully
     }
+    if (
+      !isApplyingCloudSync &&
+      currentFirebaseUser &&
+      CLOUD_SYNCED_KEYS.includes(key)
+    ) {
+      scheduleCloudSync();
+    }
+  }
+
+  // Firebase Configuration & 2-Way Cloud Sync
+  const firebaseConfig = {
+    apiKey: "AIzaSyDXeHD6g-zFiaaAl_Nswb6wTDj8NrUG28E",
+    authDomain: "tienganh-7314e.firebaseapp.com",
+    databaseURL: "https://tienganh-7314e-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "tienganh-7314e",
+    storageBucket: "tienganh-7314e.firebasestorage.app",
+    messagingSenderId: "869011047550",
+    appId: "1:869011047550:web:3acdf2d02f294f8428c42f"
+  };
+
+  const CLOUD_SYNCED_KEYS = [
+    STORAGE_KEYS.PROGRESS,
+    STORAGE_KEYS.DAILY,
+    STORAGE_KEYS.MISTAKES,
+    STORAGE_KEYS.SRS,
+    STORAGE_KEYS.MATCH_BEST,
+    STORAGE_KEYS.SPEECH_RATE,
+    STORAGE_KEYS.STATE
+  ];
+
+  let firebaseAuth = null;
+  let firebaseDb = null;
+  let currentFirebaseUser = null;
+  let isApplyingCloudSync = false;
+  let cloudSyncTimer = null;
+
+  function initFirebaseIfAvailable() {
+    if (typeof firebase === "undefined" || !firebase.initializeApp) return false;
+    try {
+      if (!firebase.apps || firebase.apps.length === 0) {
+        firebase.initializeApp(firebaseConfig);
+      }
+      firebaseAuth = firebase.auth();
+      firebaseDb = firebase.database();
+      return true;
+    } catch (err) {
+      return false;
+    }
+  }
+
+  function setCloudStatusText(text, isError) {
+    if (!els.cloudSyncStatus) return;
+    els.cloudSyncStatus.textContent = text;
+    els.cloudSyncStatus.style.color = isError ? "#dc2626" : "#16a34a";
+  }
+
+  function updateGoogleAuthUI(user) {
+    if (!els.googleLoginBtn || !els.googleUserBox) return;
+    if (user) {
+      els.googleLoginBtn.classList.add("hidden");
+      els.googleUserBox.classList.remove("hidden");
+      if (els.googleUserAvatar) {
+        els.googleUserAvatar.src =
+          user.photoURL ||
+          "https://www.gstatic.com/images/branding/product/1x/avatar_circle_blue_512dp.png";
+      }
+      if (els.googleUserName) {
+        els.googleUserName.textContent = user.displayName || user.email || "Học sinh";
+      }
+      setCloudStatusText("Đã đồng bộ đám mây", false);
+    } else {
+      els.googleLoginBtn.classList.remove("hidden");
+      els.googleUserBox.classList.add("hidden");
+    }
+  }
+
+  function buildCloudPayload() {
+    return {
+      progress: readJSON(STORAGE_KEYS.PROGRESS, {}),
+      daily: readJSON(STORAGE_KEYS.DAILY, {}),
+      mistakes: readJSON(STORAGE_KEYS.MISTAKES, []),
+      srs: readJSON(STORAGE_KEYS.SRS, {}),
+      matchBest: readJSON(STORAGE_KEYS.MATCH_BEST, {}),
+      speechRate: readJSON(STORAGE_KEYS.SPEECH_RATE, DEFAULT_SPEECH_RATE),
+      state: readJSON(STORAGE_KEYS.STATE, null),
+      updatedAt: Date.now()
+    };
+  }
+
+  function mergeUnitProgressMaps(localMap, cloudMap) {
+    const merged = { ...(cloudMap || {}) };
+    Object.keys(localMap || {}).forEach((k) => {
+      const loc = localMap[k];
+      const cld = merged[k];
+      if (!cld) {
+        merged[k] = loc;
+        return;
+      }
+      const locStars = loc && loc.stars ? loc.stars : 0;
+      const cldStars = cld && cld.stars ? cld.stars : 0;
+      const locPct = loc && loc.bestPct ? loc.bestPct : 0;
+      const cldPct = cld && cld.bestPct ? cld.bestPct : 0;
+      if (locStars > cldStars || (locStars === cldStars && locPct > cldPct)) {
+        merged[k] = loc;
+      }
+    });
+    return merged;
+  }
+
+  function mergeDailyMaps(localDaily, cloudDaily) {
+    const merged = { ...(cloudDaily || {}) };
+    Object.keys(localDaily || {}).forEach((day) => {
+      const loc = localDaily[day];
+      const cld = merged[day];
+      if (!cld) {
+        merged[day] = loc;
+        return;
+      }
+      merged[day] = {
+        total: Math.max(loc.total || 0, cld.total || 0),
+        correct: Math.max(loc.correct || 0, cld.correct || 0),
+        goalCelebrated: Boolean(loc.goalCelebrated || cld.goalCelebrated)
+      };
+    });
+    return merged;
+  }
+
+  function mergeMistakeArrays(localArr, cloudArr) {
+    const map = new Map();
+    (Array.isArray(cloudArr) ? cloudArr : []).forEach((item) => {
+      if (item && item.id) map.set(item.id, item);
+    });
+    (Array.isArray(localArr) ? localArr : []).forEach((item) => {
+      if (item && item.id && !map.has(item.id)) map.set(item.id, item);
+    });
+    return Array.from(map.values());
+  }
+
+  function mergeSrsMaps(localSrs, cloudSrs) {
+    const merged = { ...(cloudSrs || {}) };
+    Object.keys(localSrs || {}).forEach((k) => {
+      const loc = localSrs[k];
+      const cld = merged[k];
+      if (!cld) {
+        merged[k] = loc;
+        return;
+      }
+      const locTime = loc.lastReviewedAt || 0;
+      const cldTime = cld.lastReviewedAt || 0;
+      if (locTime > cldTime || (locTime === cldTime && (loc.level || 0) > (cld.level || 0))) {
+        merged[k] = loc;
+      }
+    });
+    return merged;
+  }
+
+  function mergeMatchBestMaps(localBest, cloudBest) {
+    const merged = { ...(cloudBest || {}) };
+    Object.keys(localBest || {}).forEach((k) => {
+      if (typeof merged[k] !== "number" || localBest[k] < merged[k]) {
+        merged[k] = localBest[k];
+      }
+    });
+    return merged;
+  }
+
+  function refreshAllUIFromStorage() {
+    const saved = readJSON(STORAGE_KEYS.STATE, null);
+    if (saved) {
+      if (saved.grade >= 1 && saved.grade <= 9) state.grade = saved.grade;
+      if (saved.mode === "global" || saved.mode === "advanced") state.mode = saved.mode;
+      if (saved.unitId) state.unitId = saved.unitId;
+      if (saved.activeTab && els.tabPanels[saved.activeTab]) state.activeTab = saved.activeTab;
+    }
+    syncSpeechSpeedUI();
+    updateMistakeBadge();
+    updateHeaderStats();
+    populateUnits();
+    switchTab(state.activeTab);
+    renderLesson();
+    if (els.statsModal && !els.statsModal.classList.contains("hidden")) {
+      renderStatsModal();
+    }
+  }
+
+  function pushProgressToCloud(user) {
+    const targetUser = user || currentFirebaseUser;
+    if (!targetUser || !firebaseDb) return Promise.resolve();
+    setCloudStatusText("Đang đồng bộ...", false);
+    return firebaseDb
+      .ref(`users/${targetUser.uid}/progress`)
+      .set(buildCloudPayload())
+      .then(() => {
+        setCloudStatusText("Đã đồng bộ đám mây", false);
+      })
+      .catch(() => {
+        setCloudStatusText("Lỗi đồng bộ mạng", true);
+      });
+  }
+
+  function scheduleCloudSync() {
+    if (!currentFirebaseUser || !firebaseDb) return;
+    if (cloudSyncTimer) clearTimeout(cloudSyncTimer);
+    setCloudStatusText("Đang lưu...", false);
+    cloudSyncTimer = setTimeout(() => {
+      cloudSyncTimer = null;
+      pushProgressToCloud(currentFirebaseUser);
+    }, 250);
+  }
+
+  function syncWithCloudOnLogin(user) {
+    if (!user || !firebaseDb) return;
+    setCloudStatusText("Đang tải dữ liệu...", false);
+    const ref = firebaseDb.ref(`users/${user.uid}/progress`);
+    ref
+      .once("value")
+      .then((snapshot) => {
+        const cloudData = snapshot.val();
+        if (cloudData && typeof cloudData === "object") {
+          const mergedProgress = mergeUnitProgressMaps(
+            readJSON(STORAGE_KEYS.PROGRESS, {}),
+            cloudData.progress
+          );
+          const mergedDaily = mergeDailyMaps(
+            readJSON(STORAGE_KEYS.DAILY, {}),
+            cloudData.daily
+          );
+          const mergedMistakes = mergeMistakeArrays(
+            readJSON(STORAGE_KEYS.MISTAKES, []),
+            cloudData.mistakes
+          );
+          const mergedSrs = mergeSrsMaps(
+            readJSON(STORAGE_KEYS.SRS, {}),
+            cloudData.srs
+          );
+          const mergedMatchBest = mergeMatchBestMaps(
+            readJSON(STORAGE_KEYS.MATCH_BEST, {}),
+            cloudData.matchBest
+          );
+
+          isApplyingCloudSync = true;
+          try {
+            writeJSON(STORAGE_KEYS.PROGRESS, mergedProgress);
+            writeJSON(STORAGE_KEYS.DAILY, mergedDaily);
+            writeJSON(STORAGE_KEYS.MISTAKES, mergedMistakes);
+            writeJSON(STORAGE_KEYS.SRS, mergedSrs);
+            writeJSON(STORAGE_KEYS.MATCH_BEST, mergedMatchBest);
+            if (cloudData.speechRate) {
+              writeJSON(STORAGE_KEYS.SPEECH_RATE, cloudData.speechRate);
+            }
+            if (cloudData.state) {
+              writeJSON(STORAGE_KEYS.STATE, cloudData.state);
+            }
+          } finally {
+            isApplyingCloudSync = false;
+          }
+
+          refreshAllUIFromStorage();
+          // Push merged state back so cloud also gets any offline local progress
+          return pushProgressToCloud(user);
+        } else {
+          // No cloud progress yet: upload current local progress
+          return pushProgressToCloud(user);
+        }
+      })
+      .catch(() => {
+        setCloudStatusText("Chưa thể tải dữ liệu mây", true);
+      });
+  }
+
+  function handleGoogleLogin() {
+    if (!firebaseAuth) {
+      alert(
+        "⚠️ Không thể kết nối Firebase. Hãy kiểm tra kết nối mạng hoặc mở trang web qua localhost / HTTPS để đăng nhập Google."
+      );
+      return;
+    }
+    const provider = new firebase.auth.GoogleAuthProvider();
+    firebaseAuth.signInWithPopup(provider).catch((err) => {
+      const code = err && err.code ? err.code : "";
+      if (code === "auth/popup-closed-by-user") return;
+      if (code === "auth/operation-not-supported-in-this-environment") {
+        alert(
+          "⚠️ Trình duyệt không hỗ trợ đăng nhập Google khi mở file trực tiếp (file://). Hãy chạy qua localhost hoặc đưa web lên mạng (HTTPS) nhé!"
+        );
+      } else if (code === "auth/popup-blocked") {
+        alert("⚠️ Trình duyệt đã chặn cửa sổ đăng nhập. Hãy cho phép Popup và thử lại nhé!");
+      } else {
+        alert("⚠️ Đăng nhập Google chưa thành công: " + (err && err.message ? err.message : code));
+      }
+    });
+  }
+
+  function handleGoogleLogout() {
+    if (!firebaseAuth) return;
+    firebaseAuth.signOut().catch(() => {
+      // ignore signout error
+    });
   }
 
   function getMistakes() {
@@ -2079,7 +2383,17 @@
         populateUnits();
         renderLesson();
         renderStatsModal();
+        if (currentFirebaseUser) {
+          pushProgressToCloud(currentFirebaseUser);
+        }
       });
+    }
+
+    if (els.googleLoginBtn) {
+      els.googleLoginBtn.addEventListener("click", handleGoogleLogin);
+    }
+    if (els.googleLogoutBtn) {
+      els.googleLogoutBtn.addEventListener("click", handleGoogleLogout);
     }
 
     if (els.speedBtns && els.speedBtns.length) {
@@ -2116,6 +2430,16 @@
     switchTab(state.activeTab);
     renderLesson();
     bindEvents();
+
+    if (initFirebaseIfAvailable() && firebaseAuth) {
+      firebaseAuth.onAuthStateChanged((user) => {
+        currentFirebaseUser = user || null;
+        updateGoogleAuthUI(currentFirebaseUser);
+        if (currentFirebaseUser) {
+          syncWithCloudOnLogin(currentFirebaseUser);
+        }
+      });
+    }
   }
 
   init();

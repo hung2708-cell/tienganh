@@ -36,6 +36,20 @@
             <span class="stat-pill streak" title="Chuỗi giữ lửa">🔥 <strong id="streakDaysCount">0</strong><span class="hide-xs"> ngày</span></span>
             <button id="openStatsBtn" class="btn-stats" type="button" title="Bảng thành tích">📊 <span class="hide-xs">Thành tích</span></button>
           </div>
+
+          <div class="google-auth-wrap">
+            <button id="googleLoginBtn" class="btn-google-sync" type="button" title="Đăng nhập Google để đồng bộ tiến độ lên đám mây">
+              ☁️ Đồng bộ Google
+            </button>
+            <div id="googleUserBox" class="google-user-box hidden">
+              <img id="googleUserAvatar" class="google-avatar" src="" alt="Avatar" referrerpolicy="no-referrer" />
+              <div class="google-user-meta">
+                <span id="googleUserName" class="google-user-name"></span>
+                <span id="cloudSyncStatus" class="cloud-sync-status">Đã đồng bộ đám mây</span>
+              </div>
+              <button id="googleLogoutBtn" class="btn-google-logout" type="button" title="Đăng xuất tài khoản Google">Đăng xuất</button>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -355,6 +369,10 @@
   <script src="data/lop8.js"></script>
   <script src="data/lop9.js"></script>
   <script src="data/topics.js"></script>
+  <!-- Firebase SDK (compat v10 via CDN) -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
