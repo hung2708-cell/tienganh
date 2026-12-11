@@ -5,8 +5,13 @@
     STATE: "eng19_app_state_v1",
     MISTAKES: "eng19_mistakes_v1",
     PROGRESS: "eng19_progress_v1",
-    DAILY: "eng19_daily_v1"
+    DAILY: "eng19_daily_v1",
+    SRS: "eng19_srs_v1",
+    MATCH_BEST: "eng19_match_best_v1"
   };
+
+  const DAILY_GOAL = 10;
+  const SRS_INTERVAL_DAYS = { 1: 1, 2: 3, 3: 7, 4: 30 };
 
   const state = {
     grade: 1,
@@ -25,8 +30,15 @@
     unitSelect: document.getElementById("unitSelect"),
     reviewMistakesBtn: document.getElementById("reviewMistakesBtn"),
     mistakeCountBadge: document.getElementById("mistakeCountBadge"),
+    openSrsBtn: document.getElementById("openSrsBtn"),
+    srsDueBadge: document.getElementById("srsDueBadge"),
     totalStarsCount: document.getElementById("totalStarsCount"),
     streakDaysCount: document.getElementById("streakDaysCount"),
+    dailyGoalText: document.getElementById("dailyGoalText"),
+    dailyGoalDoneTag: document.getElementById("dailyGoalDoneTag"),
+    dailyGoalFill: document.getElementById("dailyGoalFill"),
+    goalCelebrationBanner: document.getElementById("goalCelebrationBanner"),
+    closeCelebrationBtn: document.getElementById("closeCelebrationBtn"),
     openStatsBtn: document.getElementById("openStatsBtn"),
     statsModal: document.getElementById("statsModal"),
     closeStatsBtn: document.getElementById("closeStatsBtn"),
@@ -40,6 +52,7 @@
 
     lessonView: document.getElementById("lessonView"),
     mistakeView: document.getElementById("mistakeView"),
+    srsView: document.getElementById("srsView"),
     lessonMetaTag: document.getElementById("lessonMetaTag"),
     lessonTitle: document.getElementById("lessonTitle"),
     lessonDesc: document.getElementById("lessonDesc"),
@@ -49,10 +62,12 @@
     tabPanels: {
       vocab: document.getElementById("tabVocab"),
       grammar: document.getElementById("tabGrammar"),
-      practice: document.getElementById("tabPractice")
+      practice: document.getElementById("tabPractice"),
+      match: document.getElementById("tabMatch")
     },
 
     speechWarning: document.getElementById("speechWarning"),
+    micWarning: document.getElementById("micWarning"),
     vocabGrid: document.getElementById("vocabGrid"),
     grammarList: document.getElementById("grammarList"),
     practiceList: document.getElementById("practiceList"),
@@ -60,6 +75,15 @@
     practiceTotalCount: document.getElementById("practiceTotalCount"),
     practiceStatusHint: document.getElementById("practiceStatusHint"),
     resetPracticeBtn: document.getElementById("resetPracticeBtn"),
+
+    matchTimerText: document.getElementById("matchTimerText"),
+    matchBestText: document.getElementById("matchBestText"),
+    restartMatchBtn: document.getElementById("restartMatchBtn"),
+    matchFeedback: document.getElementById("matchFeedback"),
+    matchBoard: document.getElementById("matchBoard"),
+
+    srsContainer: document.getElementById("srsContainer"),
+    backFromSrsBtn: document.getElementById("backFromSrsBtn"),
 
     mistakeList: document.getElementById("mistakeList"),
     clearAllMistakesBtn: document.getElementById("clearAllMistakesBtn"),
@@ -125,9 +149,17 @@
   function recordDailyAnswer(isCorrect) {
     const map = getDailyMap();
     const key = getLocalDateKey();
-    const entry = map[key] || { total: 0, correct: 0 };
+    const entry = map[key] || { total: 0, correct: 0, goalCelebrated: false };
     entry.total += 1;
     if (isCorrect) entry.correct += 1;
+
+    if (entry.correct >= DAILY_GOAL && !entry.goalCelebrated) {
+      entry.goalCelebrated = true;
+      if (els.goalCelebrationBanner) {
+        els.goalCelebrationBanner.classList.remove("hidden");
+      }
+    }
+
     map[key] = entry;
     writeJSON(STORAGE_KEYS.DAILY, map);
     updateHeaderStats();
@@ -175,6 +207,94 @@
     if (els.streakDaysCount) {
       els.streakDaysCount.textContent = String(calculateStreak());
     }
+    const daily = getDailyMap();
+    const todayEntry = daily[getLocalDateKey()] || { correct: 0 };
+    const todayCorrect = todayEntry.correct || 0;
+    const capped = Math.min(todayCorrect, DAILY_GOAL);
+    if (els.dailyGoalText) {
+      els.dailyGoalText.textContent = `${todayCorrect}/${DAILY_GOAL}`;
+    }
+    if (els.dailyGoalFill) {
+      els.dailyGoalFill.style.width = `${Math.round((capped / DAILY_GOAL) * 100)}%`;
+    }
+    if (els.dailyGoalDoneTag) {
+      els.dailyGoalDoneTag.classList.toggle("hidden", todayCorrect < DAILY_GOAL);
+    }
+    if (els.srsDueBadge) {
+      els.srsDueBadge.textContent = String(getDueSrsWords().length);
+    }
+  }
+
+  // SRS (Spaced Repetition) Helpers
+  function getSrsMap() {
+    return readJSON(STORAGE_KEYS.SRS, {});
+  }
+
+  function saveSrsMap(map) {
+    writeJSON(STORAGE_KEYS.SRS, map);
+    if (els.srsDueBadge) {
+      els.srsDueBadge.textContent = String(getDueSrsWords().length);
+    }
+  }
+
+  function buildSrsKey(grade, mode, unitId, word) {
+    return `${grade}_${mode}_${unitId}_${String(word || "").toLowerCase().trim()}`;
+  }
+
+  function getWordSrsLevel(word) {
+    const map = getSrsMap();
+    const key = buildSrsKey(state.grade, state.mode, state.unitId, word);
+    return map[key] ? map[key].level : 0;
+  }
+
+  function setWordSrsLevel(item, targetLevel, dueImmediately) {
+    const map = getSrsMap();
+    const key = buildSrsKey(state.grade, state.mode, state.unitId, item.word);
+    const level = Math.max(1, Math.min(4, targetLevel));
+    const days = SRS_INTERVAL_DAYS[level] || 1;
+    const nextReviewAt = dueImmediately ? Date.now() : Date.now() + days * 24 * 60 * 60 * 1000;
+
+    map[key] = {
+      key,
+      grade: state.grade,
+      mode: state.mode,
+      unitId: state.unitId,
+      word: item.word,
+      pos: item.pos || "",
+      ipa: item.ipa || "",
+      meaning: item.meaning || "",
+      example: item.example || "",
+      exampleVi: item.exampleVi || "",
+      level,
+      nextReviewAt,
+      updatedAt: Date.now()
+    };
+    saveSrsMap(map);
+    return level;
+  }
+
+  function enrollSrsWordIfNew(item) {
+    const map = getSrsMap();
+    const key = buildSrsKey(state.grade, state.mode, state.unitId, item.word);
+    if (!map[key]) {
+      setWordSrsLevel(item, 1, false);
+    }
+  }
+
+  function getDueSrsWords() {
+    const map = getSrsMap();
+    const now = Date.now();
+    return Object.values(map)
+      .filter((entry) => entry && entry.level < 4 && entry.nextReviewAt <= now)
+      .sort((a, b) => a.nextReviewAt - b.nextReviewAt);
+  }
+
+  function getSrsLevelLabel(level) {
+    if (level === 1) return "Mức 1: Mới học / Hay sai";
+    if (level === 2) return "Mức 2: Nhớ mang máng";
+    if (level === 3) return "Mức 3: Nhớ khá";
+    if (level === 4) return "Mức 4: Đã thuộc lòng";
+    return "Chưa lưu";
   }
 
   function saveUnitProgress(grade, mode, unitId, correct, total) {
@@ -343,9 +463,154 @@
       els.speechWarning.classList.add("hidden");
     }
 
+    if (!isSpeechRecSupported() && els.micWarning) {
+      els.micWarning.classList.remove("hidden");
+    } else if (els.micWarning) {
+      els.micWarning.classList.add("hidden");
+    }
+
     renderVocab(unit.vocab || []);
     renderGrammar(unit.grammar || []);
     renderPractice(unit.practice || []);
+    renderMatchGame(unit.vocab || []);
+  }
+
+  // Pronunciation Assessment (SpeechRecognition)
+  function getSpeechRecognitionCtor() {
+    if (typeof window === "undefined") return null;
+    return window.SpeechRecognition || window.webkitSpeechRecognition || null;
+  }
+
+  function isSpeechRecSupported() {
+    return Boolean(getSpeechRecognitionCtor());
+  }
+
+  function cleanSpeechText(str) {
+    return String(str || "")
+      .toLowerCase()
+      .replace(/[^a-z0-9'\s]/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function levenshteinDistance(a, b) {
+    const m = a.length;
+    const n = b.length;
+    if (m === 0) return n;
+    if (n === 0) return m;
+    const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+    for (let i = 0; i <= m; i++) dp[i][0] = i;
+    for (let j = 0; j <= n; j++) dp[0][j] = j;
+    for (let i = 1; i <= m; i++) {
+      for (let j = 1; j <= n; j++) {
+        const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+        dp[i][j] = Math.min(
+          dp[i - 1][j] + 1,
+          dp[i][j - 1] + 1,
+          dp[i - 1][j - 1] + cost
+        );
+      }
+    }
+    return dp[m][n];
+  }
+
+  function scoreSpeech(targetText, transcripts) {
+    const target = cleanSpeechText(targetText);
+    if (!target) return { score: 0, heard: "" };
+    let bestScore = 0;
+    let bestHeard = transcripts[0] || "";
+
+    transcripts.forEach((raw) => {
+      const spoken = cleanSpeechText(raw);
+      if (!spoken) return;
+      if (spoken === target) {
+        bestScore = 100;
+        bestHeard = raw;
+        return;
+      }
+      const dist = levenshteinDistance(target, spoken);
+      const maxLen = Math.max(target.length, spoken.length);
+      const charSim = Math.max(0, Math.round(((maxLen - dist) / maxLen) * 100));
+      if (charSim > bestScore) {
+        bestScore = charSim;
+        bestHeard = raw;
+      }
+    });
+
+    return { score: bestScore, heard: bestHeard };
+  }
+
+  function startPronunciationCheck(targetText, btnEl, resultEl, onEvaluated) {
+    const Ctor = getSpeechRecognitionCtor();
+    if (!Ctor) {
+      if (els.micWarning) els.micWarning.classList.remove("hidden");
+      resultEl.className = "speak-result retry";
+      resultEl.textContent = "Trình duyệt chưa hỗ trợ thu âm SpeechRecognition. Hãy dùng Chrome hoặc Edge nhé!";
+      resultEl.classList.remove("hidden");
+      return;
+    }
+
+    const recognition = new Ctor();
+    recognition.lang = "en-US";
+    recognition.interimResults = false;
+    recognition.maxAlternatives = 3;
+
+    const originalLabel = btnEl.textContent;
+    btnEl.classList.add("listening");
+    btnEl.textContent = "🎙️ Đang nghe...";
+    btnEl.disabled = true;
+
+    let finished = false;
+    const resetBtn = () => {
+      btnEl.classList.remove("listening");
+      btnEl.textContent = originalLabel;
+      btnEl.disabled = false;
+    };
+
+    recognition.onresult = (event) => {
+      finished = true;
+      resetBtn();
+      const alts = [];
+      if (event.results && event.results[0]) {
+        for (let i = 0; i < event.results[0].length; i++) {
+          alts.push(event.results[0][i].transcript);
+        }
+      }
+      const { score, heard } = scoreSpeech(targetText, alts);
+      const passed = score >= 75;
+      resultEl.className = `speak-result ${passed ? "pass" : "retry"}`;
+      if (passed) {
+        resultEl.innerHTML = `✅ <strong>Chuẩn xác (${score}%)!</strong> Hệ thống nghe được: "<em>${escapeHtml(heard)}</em>". Phát âm rất tốt!`;
+      } else {
+        resultEl.innerHTML = `💡 <strong>Gần đúng (${score}%).</strong> Nghe được: "<em>${escapeHtml(heard || "...")}</em>". Hãy bấm <strong>0.65x</strong> nghe kỹ âm cuối rồi đọc lại nhé!`;
+      }
+      resultEl.classList.remove("hidden");
+      if (onEvaluated) onEvaluated(passed, score);
+    };
+
+    recognition.onerror = (event) => {
+      finished = true;
+      resetBtn();
+      resultEl.className = "speak-result retry";
+      if (event.error === "not-allowed" || event.error === "service-not-allowed") {
+        resultEl.textContent = "⚠️ Bạn chưa cấp quyền Micro cho trình duyệt. Hãy cho phép Micro để luyện đọc nhé!";
+      } else if (event.error === "no-speech") {
+        resultEl.textContent = "⚠️ Chưa nghe thấy giọng đọc. Hãy bấm nút và đọc to rõ hơn gần micro nhé!";
+      } else {
+        resultEl.textContent = "⚠️ Không thể thu âm lúc này. Hãy kiểm tra micro và thử lại.";
+      }
+      resultEl.classList.remove("hidden");
+    };
+
+    recognition.onend = () => {
+      if (!finished) resetBtn();
+    };
+
+    try {
+      recognition.start();
+    } catch (err) {
+      resetBtn();
+    }
   }
 
   // Tab 1: Vocabulary
@@ -359,10 +624,17 @@
     vocabList.forEach((item) => {
       const card = document.createElement("article");
       card.className = "vocab-card";
+      const srsLevel = getWordSrsLevel(item.word);
+      const srsText = srsLevel > 0 ? getSrsLevelLabel(srsLevel) : "Mới";
+      const srsClass = srsLevel > 0 ? `lvl-${srsLevel}` : "";
+
       card.innerHTML = `
         <div class="vocab-top">
           <h3 class="vocab-word">${escapeHtml(item.word)}</h3>
-          <span class="vocab-pos">${escapeHtml(item.pos || "từ vựng")}</span>
+          <div class="vocab-badges">
+            <span class="vocab-pos">${escapeHtml(item.pos || "từ vựng")}</span>
+            <span class="srs-level-badge ${srsClass}">${escapeHtml(srsText)}</span>
+          </div>
         </div>
         <div class="vocab-ipa">${escapeHtml(item.ipa || "")}</div>
         <div class="vocab-meaning">${escapeHtml(item.meaning)}</div>
@@ -372,19 +644,49 @@
         </div>
         <div class="vocab-actions">
           <button type="button" class="btn-speak normal">🔊 Đọc chuẩn (1.0x)</button>
-          <button type="button" class="btn-speak slow">🐢 Đọc chậm (0.7x)</button>
-          <button type="button" class="btn-speak btn-speak-ex">🗣️ Nghe cả câu ví dụ</button>
+          <button type="button" class="btn-speak slow">🐢 Đọc chậm (0.65x)</button>
+          <button type="button" class="btn-speak mic mic-word">🎙️ Luyện đọc từ</button>
+          <button type="button" class="btn-speak btn-speak-ex">🗣️ Nghe câu ví dụ</button>
+          <button type="button" class="btn-speak mic mic-ex" style="grid-column: span 2;">🎙️ Luyện đọc cả câu ví dụ</button>
         </div>
+        <div class="speak-result hidden"></div>
       `;
+
+      const srsBadgeEl = card.querySelector(".srs-level-badge");
+      const speakResultEl = card.querySelector(".speak-result");
+
+      const refreshCardSrsBadge = (lvl) => {
+        srsBadgeEl.className = `srs-level-badge lvl-${lvl}`;
+        srsBadgeEl.textContent = getSrsLevelLabel(lvl);
+      };
 
       card.querySelector(".btn-speak.normal").addEventListener("click", () => {
         speakText(item.word, 1.0, card);
+        enrollSrsWordIfNew(item);
+        refreshCardSrsBadge(getWordSrsLevel(item.word));
       });
       card.querySelector(".btn-speak.slow").addEventListener("click", () => {
-        speakText(item.word, 0.7, card);
+        speakText(item.word, 0.65, card);
+        enrollSrsWordIfNew(item);
+        refreshCardSrsBadge(getWordSrsLevel(item.word));
       });
       card.querySelector(".btn-speak-ex").addEventListener("click", () => {
         speakText(item.example, 0.95, card);
+      });
+
+      const micWordBtn = card.querySelector(".mic-word");
+      micWordBtn.addEventListener("click", () => {
+        startPronunciationCheck(item.word, micWordBtn, speakResultEl, (passed) => {
+          const curLvl = getWordSrsLevel(item.word);
+          const nextLvl = passed ? Math.min(4, (curLvl || 1) + 1) : 1;
+          setWordSrsLevel(item, nextLvl, !passed);
+          refreshCardSrsBadge(nextLvl);
+        });
+      });
+
+      const micExBtn = card.querySelector(".mic-ex");
+      micExBtn.addEventListener("click", () => {
+        startPronunciationCheck(item.example, micExBtn, speakResultEl);
       });
 
       els.vocabGrid.appendChild(card);
@@ -762,6 +1064,296 @@
     els.statsModal.classList.add("hidden");
   }
 
+  // Mini-Game: Match Cards (Quizlet Style)
+  let matchState = {
+    timerId: null,
+    startTime: 0,
+    selected: null,
+    matchedPairs: 0,
+    totalPairs: 0,
+    locked: false
+  };
+
+  function stopMatchTimer() {
+    if (matchState.timerId) {
+      clearInterval(matchState.timerId);
+      matchState.timerId = null;
+    }
+  }
+
+  function playMatchSound(isCorrect) {
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      const ctx = new AudioCtx();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      if (isCorrect) {
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(523.25, ctx.currentTime); // C5
+        osc.frequency.setValueAtTime(659.25, ctx.currentTime + 0.08); // E5
+        gain.gain.setValueAtTime(0.12, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.25);
+      } else {
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(220, ctx.currentTime);
+        osc.frequency.setValueAtTime(180, ctx.currentTime + 0.1);
+        gain.gain.setValueAtTime(0.12, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.25);
+      }
+    } catch (err) {
+      // Ignore audio errors
+    }
+  }
+
+  function shuffleArray(arr) {
+    const copy = arr.slice();
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = copy[i];
+      copy[i] = copy[j];
+      copy[j] = tmp;
+    }
+    return copy;
+  }
+
+  function getMatchBestMap() {
+    return readJSON(STORAGE_KEYS.MATCH_BEST, {});
+  }
+
+  function updateMatchBestDisplay() {
+    const bestMap = getMatchBestMap();
+    const key = `${state.grade}_${state.mode}_${state.unitId}`;
+    const best = bestMap[key];
+    if (els.matchBestText) {
+      els.matchBestText.textContent = best ? `${best.toFixed(1)}s` : "Chưa có";
+    }
+  }
+
+  function renderMatchGame(vocabList) {
+    stopMatchTimer();
+    if (!els.matchBoard) return;
+    els.matchBoard.innerHTML = "";
+    if (els.matchTimerText) els.matchTimerText.textContent = "0.0s";
+    if (els.matchFeedback) els.matchFeedback.classList.add("hidden");
+    updateMatchBestDisplay();
+
+    if (!vocabList || vocabList.length < 2) {
+      els.matchBoard.innerHTML = '<div class="empty-state">Cần ít nhất 2 từ vựng để chơi game nối từ.</div>';
+      return;
+    }
+
+    const chosen = shuffleArray(vocabList).slice(0, Math.min(6, vocabList.length));
+    matchState = {
+      timerId: null,
+      startTime: 0,
+      selected: null,
+      matchedPairs: 0,
+      totalPairs: chosen.length,
+      locked: false
+    };
+
+    const cards = [];
+    chosen.forEach((item, idx) => {
+      cards.push({ pairId: idx, lang: "en", text: item.word, item });
+      cards.push({ pairId: idx, lang: "vi", text: item.meaning, item });
+    });
+
+    const shuffledCards = shuffleArray(cards);
+    shuffledCards.forEach((c) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `match-card lang-${c.lang}`;
+      btn.textContent = c.text;
+
+      btn.addEventListener("click", () => {
+        if (matchState.locked || btn.classList.contains("matched")) return;
+
+        if (!matchState.timerId) {
+          matchState.startTime = performance.now();
+          matchState.timerId = setInterval(() => {
+            const elapsed = (performance.now() - matchState.startTime) / 1000;
+            if (els.matchTimerText) els.matchTimerText.textContent = `${elapsed.toFixed(1)}s`;
+          }, 100);
+        }
+
+        if (!matchState.selected) {
+          matchState.selected = { btn, card: c };
+          btn.classList.add("selected");
+          return;
+        }
+
+        const first = matchState.selected;
+        if (first.btn === btn) {
+          btn.classList.remove("selected");
+          matchState.selected = null;
+          return;
+        }
+
+        if (first.card.lang === c.lang) {
+          first.btn.classList.remove("selected");
+          matchState.selected = { btn, card: c };
+          btn.classList.add("selected");
+          return;
+        }
+
+        // Compare two cards of opposite languages
+        if (first.card.pairId === c.pairId) {
+          playMatchSound(true);
+          first.btn.classList.remove("selected");
+          first.btn.classList.add("matched");
+          btn.classList.add("matched");
+          matchState.selected = null;
+          matchState.matchedPairs += 1;
+
+          // Promote word in SRS if new or level 1
+          enrollSrsWordIfNew(c.item);
+
+          if (matchState.matchedPairs === matchState.totalPairs) {
+            stopMatchTimer();
+            const finalTime = (performance.now() - matchState.startTime) / 1000;
+            if (els.matchTimerText) els.matchTimerText.textContent = `${finalTime.toFixed(1)}s`;
+            const bestMap = getMatchBestMap();
+            const key = `${state.grade}_${state.mode}_${state.unitId}`;
+            const prevBest = bestMap[key];
+            let recordMsg = "";
+            if (!prevBest || finalTime < prevBest) {
+              bestMap[key] = finalTime;
+              writeJSON(STORAGE_KEYS.MATCH_BEST, bestMap);
+              updateMatchBestDisplay();
+              recordMsg = " 🏆 KỶ LỤC MỚI!";
+            }
+            if (els.matchFeedback) {
+              els.matchFeedback.className = "match-feedback win";
+              els.matchFeedback.textContent = `🎉 Tuyệt vời! Bạn đã nối xong ${matchState.totalPairs} cặp trong ${finalTime.toFixed(1)} giây!${recordMsg}`;
+              els.matchFeedback.classList.remove("hidden");
+            }
+          }
+        } else {
+          playMatchSound(false);
+          matchState.locked = true;
+          first.btn.classList.remove("selected");
+          first.btn.classList.add("wrong-shake");
+          btn.classList.add("wrong-shake");
+
+          const enItem = first.card.lang === "en" ? first.card.item : c.item;
+          setWordSrsLevel(enItem, 1, true);
+          if (els.matchFeedback) {
+            els.matchFeedback.className = "match-feedback info";
+            els.matchFeedback.innerHTML = `💡 Chưa khớp rồi! Nhắc nhẹ: <strong>"${escapeHtml(enItem.word)}"</strong> có nghĩa là <strong>"${escapeHtml(enItem.meaning)}"</strong>.`;
+            els.matchFeedback.classList.remove("hidden");
+          }
+
+          setTimeout(() => {
+            first.btn.classList.remove("wrong-shake");
+            btn.classList.remove("wrong-shake");
+            matchState.selected = null;
+            matchState.locked = false;
+          }, 420);
+        }
+      });
+
+      els.matchBoard.appendChild(btn);
+    });
+  }
+
+  // SRS Golden-Time Review View
+  function renderSrsView() {
+    const dueList = getDueSrsWords();
+    els.srsContainer.innerHTML = "";
+
+    if (!dueList.length) {
+      els.srsContainer.innerHTML = `
+        <div class="empty-state">
+          <h3>🎉 Không có từ nào đến hạn ôn tập!</h3>
+          <p>Bạn đã ôn hết các từ ở "thời điểm vàng". Hãy học thêm từ vựng ở Bước 1 hoặc chơi Game nối từ ở Bước 4 nhé!</p>
+        </div>
+      `;
+      return;
+    }
+
+    const current = dueList[0];
+    const card = document.createElement("div");
+    card.className = "srs-card";
+    card.innerHTML = `
+      <div class="question-meta">
+        <span>Còn ${dueList.length} từ cần ôn hôm nay</span>
+        <span>${escapeHtml(getSrsLevelLabel(current.level))}</span>
+      </div>
+      <div class="srs-word">${escapeHtml(current.word)}</div>
+      <div class="vocab-ipa">${escapeHtml(current.ipa || "")} • ${escapeHtml(current.pos || "")}</div>
+      <div class="vocab-actions" style="max-width:360px; margin: 12px auto 0;">
+        <button type="button" class="btn-speak normal">🔊 Đọc chuẩn (1.0x)</button>
+        <button type="button" class="btn-speak slow">🐢 Đọc chậm (0.65x)</button>
+      </div>
+      <div style="margin-top:16px;">
+        <button type="button" class="btn-primary reveal-srs-btn">👁️ Xem nghĩa &amp; Đánh giá mức nhớ</button>
+      </div>
+      <div class="srs-answer-box hidden">
+        <div class="vocab-meaning">${escapeHtml(current.meaning)}</div>
+        ${current.example ? `<div class="vocab-example" style="text-align:left; margin-top:8px;"><div class="ex-en">💬 ${escapeHtml(current.example)}</div><div class="ex-vi">${escapeHtml(current.exampleVi || "")}</div></div>` : ""}
+        <p style="margin:10px 0 6px; font-size:0.9rem; color:var(--text-muted);">Bạn nhớ từ này ở mức nào?</p>
+        <div class="srs-rating-grid">
+          <button type="button" class="btn-srs-rate hard">😓 Quên rồi (Mức 1 - 1 ngày)</button>
+          <button type="button" class="btn-srs-rate good">🤔 Mang máng (Mức 2 - 3 ngày)</button>
+          <button type="button" class="btn-srs-rate easy">😎 Đã nhớ (Tăng mức +1)</button>
+        </div>
+      </div>
+    `;
+
+    card.querySelector(".btn-speak.normal").addEventListener("click", () => speakText(current.word, 1.0, card));
+    card.querySelector(".btn-speak.slow").addEventListener("click", () => speakText(current.word, 0.65, card));
+
+    const revealBtn = card.querySelector(".reveal-srs-btn");
+    const answerBox = card.querySelector(".srs-answer-box");
+    revealBtn.addEventListener("click", () => {
+      revealBtn.classList.add("hidden");
+      answerBox.classList.remove("hidden");
+    });
+
+    const rateWord = (newLevel) => {
+      const map = getSrsMap();
+      const entry = map[current.key];
+      if (entry) {
+        const lvl = Math.max(1, Math.min(4, newLevel));
+        const days = SRS_INTERVAL_DAYS[lvl] || 1;
+        entry.level = lvl;
+        entry.nextReviewAt = Date.now() + days * 24 * 60 * 60 * 1000;
+        entry.updatedAt = Date.now();
+        saveSrsMap(map);
+      }
+      renderSrsView();
+      updateHeaderStats();
+    };
+
+    card.querySelector(".btn-srs-rate.hard").addEventListener("click", () => rateWord(1));
+    card.querySelector(".btn-srs-rate.good").addEventListener("click", () => rateWord(2));
+    card.querySelector(".btn-srs-rate.easy").addEventListener("click", () => rateWord((current.level || 1) + 1));
+
+    els.srsContainer.appendChild(card);
+  }
+
+  function openSrsView() {
+    state.inReviewMode = false;
+    els.lessonView.classList.add("hidden");
+    els.mistakeView.classList.add("hidden");
+    els.srsView.classList.remove("hidden");
+    renderSrsView();
+  }
+
+  function closeSrsView() {
+    els.srsView.classList.add("hidden");
+    els.lessonView.classList.remove("hidden");
+    const unit = getCurrentUnit();
+    if (unit) renderVocab(unit.vocab || []);
+  }
+
   function switchTab(tabName) {
     state.activeTab = tabName;
     els.tabBtns.forEach((btn) => {
@@ -778,6 +1370,7 @@
   function openMistakeReview() {
     state.inReviewMode = true;
     els.lessonView.classList.add("hidden");
+    if (els.srsView) els.srsView.classList.add("hidden");
     els.mistakeView.classList.remove("hidden");
     renderMistakeView();
   }
@@ -785,6 +1378,7 @@
   function closeMistakeReview() {
     state.inReviewMode = false;
     els.mistakeView.classList.add("hidden");
+    if (els.srsView) els.srsView.classList.add("hidden");
     els.lessonView.classList.remove("hidden");
   }
 
@@ -844,6 +1438,25 @@
       if (unit) renderPractice(unit.practice || []);
     });
 
+    if (els.restartMatchBtn) {
+      els.restartMatchBtn.addEventListener("click", () => {
+        const unit = getCurrentUnit();
+        if (unit) renderMatchGame(unit.vocab || []);
+      });
+    }
+
+    if (els.openSrsBtn) {
+      els.openSrsBtn.addEventListener("click", openSrsView);
+    }
+    if (els.backFromSrsBtn) {
+      els.backFromSrsBtn.addEventListener("click", closeSrsView);
+    }
+    if (els.closeCelebrationBtn && els.goalCelebrationBanner) {
+      els.closeCelebrationBtn.addEventListener("click", () => {
+        els.goalCelebrationBanner.classList.add("hidden");
+      });
+    }
+
     els.reviewMistakesBtn.addEventListener("click", openMistakeReview);
     els.backToLessonBtn.addEventListener("click", closeMistakeReview);
 
@@ -877,6 +1490,8 @@
           localStorage.removeItem(STORAGE_KEYS.PROGRESS);
           localStorage.removeItem(STORAGE_KEYS.DAILY);
           localStorage.removeItem(STORAGE_KEYS.MISTAKES);
+          localStorage.removeItem(STORAGE_KEYS.SRS);
+          localStorage.removeItem(STORAGE_KEYS.MATCH_BEST);
         } catch (err) {
           // Ignore storage errors
         }
