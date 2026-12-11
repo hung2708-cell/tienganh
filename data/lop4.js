@@ -904,3 +904,730 @@ window.ENGLISH_DATA[4].advanced.units.push(
     ]
   }
 );
+
+// === ĐỢT 2: LỚP 4 - UNIT 11 ĐẾN UNIT 20 ===
+window.ENGLISH_DATA[4].global.units.push(
+  {
+    id: "unit11",
+    title: "Unit 11: My home",
+    description: "Hỏi đáp nơi sống ('Where do you live?') và miêu tả con phố/ngôi nhà ('What's the street like?').",
+    vocab: [
+      { word: "street", pos: "danh từ", ipa: "/striːt/", meaning: "đường phố", example: "I live in Quang Trung Street.", exampleVi: "Tớ sống ở đường Quang Trung." },
+      { word: "road", pos: "danh từ", ipa: "/rəʊd/", meaning: "con đường", example: "It's a busy road.", exampleVi: "Đó là một con đường đông đúc." },
+      { word: "busy", pos: "tính từ", ipa: "/ˈbɪzi/", meaning: "nhộn nhịp, đông đúc", example: "The street is very busy.", exampleVi: "Con phố rất nhộn nhịp." },
+      { word: "quiet", pos: "tính từ", ipa: "/ˈkwaɪət/", meaning: "yên tĩnh", example: "My village is quiet.", exampleVi: "Ngôi làng của tớ yên tĩnh." },
+      { word: "noisy", pos: "tính từ", ipa: "/ˈnɔɪzi/", meaning: "ồn ào", example: "It's a noisy city.", exampleVi: "Đó là một thành phố ồn ào." },
+      { word: "live", pos: "động từ", ipa: "/lɪv/", meaning: "sống, sinh sống", example: "Where do you live?", exampleVi: "Bạn sống ở đâu?" }
+    ],
+    grammar: [
+      {
+        title: "Hỏi nơi sống: 'Where do you live?' -> 'I live in / at ...'",
+        explanation: "Dùng 'in' trước tên đường, làng, thành phố (in Le Loi Street). Dùng 'at' trước số nhà cụ thể (at 15 Le Loi Street).",
+        formula: "Where do you live? --> I live in [Quang Trung Street] / at [20 Quang Trung Street].",
+        examples: ["Where do you live? - I live in Tran Hung Dao Street."],
+        mistakeWarning: "Không nhầm 'live' (/lɪv/ - sống) với 'like' (thích)."
+      },
+      {
+        title: "Hỏi đặc điểm nơi ở: 'What's the ... like?'",
+        explanation: "Trả lời: 'It's a + [tính từ] + [street/village/city].' hoặc 'It's + [tính từ].'.",
+        formula: "What's the street like? --> It's a busy street. / It's noisy.",
+        examples: ["What's the village like? - It's a quiet village."],
+        mistakeWarning: "Chữ 'like' ở đây nghĩa là 'như thế nào', không phải 'thích'."
+      }
+    ],
+    practice: [
+      { id: "g4_gs_u11_q1", type: "mcq", prompt: "Where do you live? — I live _____ 45 Nguyen Hue Street.", options: ["in", "on", "at", "to"], answer: "at", explanation: "Có số nhà cụ thể (45) nên dùng giới từ 'at'." },
+      { id: "g4_gs_u11_q2", type: "mcq", prompt: "What's the city like? — _____", options: ["I like the city.", "It's a busy city.", "I live in the city.", "Yes, it is."], answer: "It's a busy city.", explanation: "Câu hỏi 'What's ... like?' hỏi đặc điểm nơi chốn." },
+      { id: "g4_gs_u11_q3", type: "fill", prompt: "Điền tính từ trái nghĩa với 'quiet' (yên tĩnh): n_isy (ồn ào - gõ cả từ)", answer: "noisy", explanation: "'noisy' là ồn ào." },
+      { id: "g4_gs_u11_q4", type: "mcq", prompt: "Từ 'busy' khi nói về đường phố có nghĩa là gì?", options: ["vắng vẻ", "yên tĩnh", "đông đúc, nhộn nhịp", "nhỏ bé"], answer: "đông đúc, nhộn nhịp", explanation: "'busy street' là con đường đông đúc, nhộn nhịp." },
+      { id: "g4_gs_u11_q5", type: "fill", prompt: "Hoàn thành câu: Where do you _____? - I live in Hoa Binh Road.", answer: "live", explanation: "'live' nghĩa là sống." }
+    ]
+  },
+  {
+    id: "unit12",
+    title: "Unit 12: Jobs",
+    description: "Mở rộng nghề nghiệp (factory worker, office worker, actor...) và hỏi nơi làm việc ('Where does he/she work?').",
+    vocab: [
+      { word: "factory worker", pos: "cụm danh từ", ipa: "/ˈfæktri ˈwɜːkə(r)/", meaning: "công nhân nhà máy", example: "My uncle is a factory worker.", exampleVi: "Chú tớ là công nhân nhà máy." },
+      { word: "office worker", pos: "cụm danh từ", ipa: "/ˈɒfɪs ˈwɜːkə(r)/", meaning: "nhân viên văn phòng", example: "My aunt is an office worker.", exampleVi: "Cô tớ là nhân viên văn phòng." },
+      { word: "actor", pos: "danh từ", ipa: "/ˈæktə(r)/", meaning: "diễn viên (nam)", example: "He is a famous actor.", exampleVi: "Anh ấy là một diễn viên nổi tiếng." },
+      { word: "nursing home", pos: "cụm danh từ", ipa: "/ˈnɜːsɪŋ həʊm/", meaning: "viện dưỡng lão", example: "She works at a nursing home.", exampleVi: "Cô ấy làm việc tại một viện dưỡng lão." },
+      { word: "hospital", pos: "danh từ", ipa: "/ˈhɒspɪtl/", meaning: "bệnh viện", example: "A doctor works in a hospital.", exampleVi: "Bác sĩ làm việc ở bệnh viện." },
+      { word: "work", pos: "động từ", ipa: "/wɜːk/", meaning: "làm việc", example: "Where does your father work?", exampleVi: "Bố bạn làm việc ở đâu?" }
+    ],
+    grammar: [
+      {
+        title: "Hỏi nghề nghiệp và nơi làm việc của người thân",
+        explanation: "- Nghề nghiệp: 'What does he/she do?' -> 'He's/She's a/an + [nghề].'\n- Nơi làm việc: 'Where does he/she work?' -> 'He/She works + [in/at/on] + [nơi].'",
+        formula: "What does he/she do? --> He's/She's a/an...\nWhere does he/she work? --> He/She works in/at/on...",
+        examples: ["What does your mother do? - She's an office worker.", "Where does she work? - She works in an office."],
+        mistakeWarning: "Khi trả lời 'He/She works...', nhớ thêm 's' vào sau 'work'! Còn trong câu hỏi 'Where does he work?' thì KHÔNG thêm 's'."
+      },
+      {
+        title: "Dùng 'an' trước 'actor' và 'office worker'",
+        explanation: "an actor, an office worker (bắt đầu bằng nguyên âm a, o).",
+        formula: "an actor | an office worker | a factory worker",
+        examples: ["He's an actor."],
+        mistakeWarning: "Không viết 'a office worker'."
+      }
+    ],
+    practice: [
+      { id: "g4_gs_u12_q1", type: "mcq", prompt: "What does your mother do? — She's _____ office worker.", options: ["a", "an", "the", "no word"], answer: "an", explanation: "'office' bắt đầu bằng nguyên âm 'o' nên dùng 'an'." },
+      { id: "g4_gs_u12_q2", type: "mcq", prompt: "Where does your father work? — He _____ in a factory.", options: ["work", "works", "working", "to work"], answer: "works", explanation: "Chủ ngữ 'He' ở thì Hiện tại đơn nên 'work' thêm 's' thành 'works'." },
+      { id: "g4_gs_u12_q3", type: "fill", prompt: "Điền từ có nghĩa là 'diễn viên': _ct_r (gõ cả từ)", answer: "actor", explanation: "'actor' là diễn viên." },
+      { id: "g4_gs_u12_q4", type: "mcq", prompt: "Nơi nào là 'viện dưỡng lão'?", options: ["hospital", "factory", "nursing home", "office"], answer: "nursing home", explanation: "'nursing home' là viện dưỡng lão." },
+      { id: "g4_gs_u12_q5", type: "fill", prompt: "Hoàn thành câu: Where _____ your sister work? - In a hospital.", answer: "does", explanation: "'your sister' là số ít -> mượn trợ động từ 'does'." }
+    ]
+  },
+  {
+    id: "unit13",
+    title: "Unit 13: Appearance",
+    description: "Miêu tả ngoại hình (tall, short, slim, big, long hair, round face) và mẫu câu 'What does he/she look like?'.",
+    vocab: [
+      { word: "tall", pos: "tính từ", ipa: "/tɔːl/", meaning: "cao", example: "He's tall and slim.", exampleVi: "Anh ấy cao và mảnh khảnh." },
+      { word: "short", pos: "tính từ", ipa: "/ʃɔːt/", meaning: "thấp / ngắn", example: "She has short hair.", exampleVi: "Cô ấy có mái tóc ngắn." },
+      { word: "slim", pos: "tính từ", ipa: "/slɪm/", meaning: "mảnh khảnh, thon gọn", example: "My sister is slim.", exampleVi: "Chị gái tớ dáng mảnh khảnh." },
+      { word: "round", pos: "tính từ", ipa: "/raʊnd/", meaning: "tròn", example: "She has a round face.", exampleVi: "Cô ấy có khuôn mặt tròn." },
+      { word: "long", pos: "tính từ", ipa: "/lɒŋ/", meaning: "dài", example: "She has long hair.", exampleVi: "Cô ấy có mái tóc dài." },
+      { word: "look like", pos: "cụm động từ", ipa: "/lʊk laɪk/", meaning: "trông như thế nào", example: "What does he look like?", exampleVi: "Anh ấy trông như thế nào?" }
+    ],
+    grammar: [
+      {
+        title: "Hỏi ngoại hình: 'What does he/she look like?'",
+        explanation: "- Miêu tả dáng người (cao, thấp, gầy, to): dùng 'He's / She's + [tall / short / slim / big].'\n- Miêu tả bộ phận (tóc, mắt, mặt): dùng 'He / She has + [long hair / big eyes / a round face].'",
+        formula: "Dáng: He's/She's + [tính từ]. | Bộ phận: He/She has + [tính từ] + [danh từ].",
+        examples: ["What does she look like? - She's tall. She has long hair."],
+        mistakeWarning: "Không nhầm 'What does he look like?' (ngoại hình) với 'What does he like?' (sở thích)! Ngoài ra, dùng 'a round face' (có 'a') nhưng 'long hair' (không có 'a')."
+      },
+      {
+        title: "Trật tự tính từ trước 'hair': [Độ dài] + [Màu sắc] + hair",
+        explanation: "long black hair (tóc đen dài), short brown hair (tóc nâu ngắn).",
+        formula: "has + [long/short] + [black/brown/blonde] + hair",
+        examples: ["She has long black hair."],
+        mistakeWarning: "Độ dài luôn đứng trước màu sắc!"
+      }
+    ],
+    practice: [
+      { id: "g4_gs_u13_q1", type: "mcq", prompt: "What does your brother look like? — _____", options: ["He likes football.", "He's tall and slim.", "He's a student.", "He's ten years old."], answer: "He's tall and slim.", explanation: "'What does ... look like?' hỏi ngoại hình -> trả lời 'He's tall and slim.'." },
+      { id: "g4_gs_u13_q2", type: "mcq", prompt: "Chọn câu miêu tả đúng:", options: ["She has a long hair.", "She is long hair.", "She has long black hair.", "She has black long hair."], answer: "She has long black hair.", explanation: "'hair' không dùng 'a', dùng 'has', và độ dài (long) đứng trước màu sắc (black)." },
+      { id: "g4_gs_u13_q3", type: "fill", prompt: "Điền từ có nghĩa là 'mảnh khảnh': sl_m (gõ cả từ)", answer: "slim", explanation: "'slim' nghĩa là mảnh khảnh, thon thả." },
+      { id: "g4_gs_u13_q4", type: "mcq", prompt: "My little sister has a _____ face.", options: ["tall", "slim", "round", "short"], answer: "round", explanation: "'a round face' là khuôn mặt tròn." },
+      { id: "g4_gs_u13_q5", type: "fill", prompt: "Hoàn thành câu: What does she _____ like? - She's short.", answer: "look", explanation: "Cụm từ hỏi ngoại hình là 'look like'." }
+    ]
+  },
+  {
+    id: "unit14",
+    title: "Unit 14: Daily activities",
+    description: "Các hoạt động buổi sáng/tối ở nhà (watch TV, wash the clothes, clean the floor...) và câu hỏi 'When do you...?'.",
+    vocab: [
+      { word: "watch TV", pos: "cụm động từ", ipa: "/wɒtʃ ˌtiː ˈviː/", meaning: "xem ti-vi", example: "I watch TV in the evening.", exampleVi: "Tớ xem TV vào buổi tối." },
+      { word: "wash the clothes", pos: "cụm động từ", ipa: "/wɒʃ ðə kləʊðz/", meaning: "giặt quần áo", example: "I wash the clothes on Sundays.", exampleVi: "Tớ giặt quần áo vào Chủ nhật." },
+      { word: "clean the floor", pos: "cụm động từ", ipa: "/kliːn ðə flɔː(r)/", meaning: "lau sàn nhà", example: "My sister cleans the floor.", exampleVi: "Chị tớ lau sàn nhà." },
+      { word: "help with the cooking", pos: "cụm động từ", ipa: "/help wɪð ðə ˈkʊkɪŋ/", meaning: "phụ giúp nấu ăn", example: "I help my mum with the cooking.", exampleVi: "Tớ phụ mẹ nấu ăn." },
+      { word: "in the morning", pos: "cụm trạng từ", ipa: "/ɪn ðə ˈmɔːnɪŋ/", meaning: "vào buổi sáng", example: "I read books in the morning.", exampleVi: "Tớ đọc sách vào buổi sáng." },
+      { word: "at noon", pos: "cụm trạng từ", ipa: "/æt nuːn/", meaning: "vào buổi trưa", example: "We have lunch at noon.", exampleVi: "Chúng tớ ăn trưa vào buổi trưa." }
+    ],
+    grammar: [
+      {
+        title: "Giới từ chỉ các buổi trong ngày: in vs at",
+        explanation: "- Dùng 'in': in the morning (sáng), in the afternoon (chiều), in the evening (tối).\n- Dùng 'at': at noon (trưa), at night (đêm).",
+        formula: "in the morning/afternoon/evening  |  at noon / at night",
+        examples: ["I wash the dishes in the evening.", "We sleep at night."],
+        mistakeWarning: "Lỗi sai hay gặp: viết 'in noon' hoặc 'in night' -> SAI! Trưa và đêm phải dùng 'at'!"
+      },
+      {
+        title: "Hỏi thời điểm làm việc nhà: 'When do you + V?'",
+        explanation: "Trả lời: 'I + V + in the morning / at noon / on Sundays.'.",
+        formula: "When do you [watch TV]? --> I [watch TV] in the evening.",
+        examples: ["When do you clean the floor? - In the afternoon."],
+        mistakeWarning: "Nhớ phát âm 'clothes' (/kləʊðz/) chỉ có 1 âm tiết."
+      }
+    ],
+    practice: [
+      { id: "g4_gs_u14_q1", type: "mcq", prompt: "Chọn giới từ đúng: My family has lunch _____ noon.", options: ["in", "on", "at", "to"], answer: "at", explanation: "Với 'noon' (buổi trưa) và 'night' (ban đêm) dùng giới từ 'at'." },
+      { id: "g4_gs_u14_q2", type: "mcq", prompt: "I help my mum _____ the cooking in the evening.", options: ["with", "at", "on", "for"], answer: "with", explanation: "Cụm từ đúng là 'help someone with something' -> 'help my mum with the cooking'." },
+      { id: "g4_gs_u14_q3", type: "fill", prompt: "Điền 1 giới từ: She watches TV _____ the evening.", answer: "in", explanation: "Với 'the evening' dùng giới từ 'in'." },
+      { id: "g4_gs_u14_q4", type: "mcq", prompt: "Cụm từ 'wash the clothes' có nghĩa là gì?", options: ["lau sàn", "giặt quần áo", "rửa bát", "nấu ăn"], answer: "giặt quần áo", explanation: "'wash the clothes' là giặt quần áo." },
+      { id: "g4_gs_u14_q5", type: "fill", prompt: "Hoàn thành câu: I _____ the floor on Saturdays. (lau dọn)", answer: "clean", explanation: "'clean the floor' là lau sàn nhà." }
+    ]
+  },
+  {
+    id: "unit15",
+    title: "Unit 15: My family's weekends",
+    description: "Địa điểm giải trí cuối tuần (cinema, shopping centre, sports centre, swimming pool) và câu hỏi 'Where does he/she go...?'.",
+    vocab: [
+      { word: "cinema", pos: "danh từ", ipa: "/ˈsɪnəmə/", meaning: "rạp chiếu phim", example: "He goes to the cinema on Saturdays.", exampleVi: "Cậu ấy đi rạp chiếu phim vào thứ Bảy." },
+      { word: "shopping centre", pos: "cụm danh từ", ipa: "/ˈʃɒpɪŋ ˈsentə(r)/", meaning: "trung tâm mua sắm", example: "My mum goes to the shopping centre.", exampleVi: "Mẹ tớ đi trung tâm mua sắm." },
+      { word: "sports centre", pos: "cụm danh từ", ipa: "/ˈspɔːts ˈsentə(r)/", meaning: "trung tâm thể thao", example: "We play badminton at the sports centre.", exampleVi: "Chúng tớ chơi cầu lông ở trung tâm thể thao." },
+      { word: "swimming pool", pos: "cụm danh từ", ipa: "/ˈswɪmɪŋ puːl/", meaning: "bể bơi / hồ bơi", example: "She goes to the swimming pool on Sundays.", exampleVi: "Cô ấy đi bể bơi vào Chủ nhật." },
+      { word: "stay at home", pos: "cụm động từ", ipa: "/steɪ æt həʊm/", meaning: "ở nhà", example: "On rainy days, I stay at home.", exampleVi: "Vào ngày mưa, tớ ở nhà." },
+      { word: "weekend", pos: "danh từ", ipa: "/ˌwiːkˈend/", meaning: "cuối tuần", example: "What does he do at the weekend?", exampleVi: "Cậu ấy làm gì vào cuối tuần?" }
+    ],
+    grammar: [
+      {
+        title: "Hỏi người khác đi đâu vào cuối tuần: 'Where does he/she go on Saturdays?'",
+        explanation: "Trong câu trả lời với 'He / She', động từ 'go' phải thêm '-es' thành 'goes'!",
+        formula: "Where does he/she go? --> He/She goes to the + [cinema / swimming pool...].",
+        examples: ["Where does Nam go on Sundays? - He goes to the sports centre."],
+        mistakeWarning: "Lỗi sai kinh điển: Viết 'He go to the cinema.' (thiếu -es ở 'goes') hoặc 'He goes cinema' (thiếu 'to the')!"
+      },
+      {
+        title: "Hỏi hoạt động của người khác: 'What does he/she do on Sundays?'",
+        explanation: "Trả lời bằng động từ chia số ít (cooks, swims, stays, watches...).",
+        formula: "What does he/she do? --> He/She + V-s/es.",
+        examples: ["What does she do on Sundays? - She stays at home."],
+        mistakeWarning: "Cụm từ 'at the weekend' hoặc 'on weekends' đều đúng."
+      }
+    ],
+    practice: [
+      { id: "g4_gs_u15_q1", type: "mcq", prompt: "Where does your sister go on Sundays? — She _____ to the swimming pool.", options: ["go", "goes", "going", "to go"], answer: "goes", explanation: "Chủ ngữ 'She' ở thì Hiện tại đơn -> 'go' thêm '-es' thành 'goes'." },
+      { id: "g4_gs_u15_q2", type: "mcq", prompt: "Nơi nào để xem phim màn ảnh rộng?", options: ["sports centre", "shopping centre", "cinema", "swimming pool"], answer: "cinema", explanation: "'cinema' là rạp chiếu phim." },
+      { id: "g4_gs_u15_q3", type: "fill", prompt: "Điền 1 từ còn thiếu: On Sundays, my dad stays _____ home.", answer: "at", explanation: "Cụm từ chuẩn là 'stay at home' (ở nhà)." },
+      { id: "g4_gs_u15_q4", type: "mcq", prompt: "Where _____ your brother go on Saturdays?", options: ["do", "does", "is", "are"], answer: "does", explanation: "'your brother' là số ít -> mượn 'does'." },
+      { id: "g4_gs_u15_q5", type: "fill", prompt: "Hoàn thành câu: We play basketball at the _____ centre. (thể thao)", answer: "sports", explanation: "'sports centre' là trung tâm thể thao." }
+    ]
+  },
+  {
+    id: "unit16",
+    title: "Unit 16: Weather",
+    description: "Từ vựng thời tiết (sunny, rainy, windy, cloudy), cửa hàng (bakery, bookshop, food stall) và 'What was the weather like?'.",
+    vocab: [
+      { word: "sunny", pos: "tính từ", ipa: "/ˈsʌni/", meaning: "có nắng", example: "It was sunny yesterday.", exampleVi: "Hôm qua trời có nắng." },
+      { word: "rainy", pos: "tính từ", ipa: "/ˈreɪni/", meaning: "có mưa", example: "It's rainy today.", exampleVi: "Hôm nay trời có mưa." },
+      { word: "windy", pos: "tính từ", ipa: "/ˈwɪndi/", meaning: "có gió", example: "It was windy last weekend.", exampleVi: "Cuối tuần trước trời có gió." },
+      { word: "cloudy", pos: "tính từ", ipa: "/ˈklaʊdi/", meaning: "nhiều mây", example: "What was the weather like? - It was cloudy.", exampleVi: "Thời tiết hôm đó thế nào? - Trời nhiều mây." },
+      { word: "bakery", pos: "danh từ", ipa: "/ˈbeɪkəri/", meaning: "tiệm bánh mì", example: "Let's go to the bakery!", exampleVi: "Chúng ta hãy đến tiệm bánh nhé!" },
+      { word: "bookshop", pos: "danh từ", ipa: "/ˈbʊkʃɒp/", meaning: "hiệu sách", example: "Do you want to go to the bookshop?", exampleVi: "Bạn có muốn đến hiệu sách không?" }
+    ],
+    grammar: [
+      {
+        title: "Hỏi thời tiết trong quá khứ: 'What was the weather like last weekend?'",
+        explanation: "Thay 'is' bằng 'was' để hỏi thời tiết hôm qua/tuần trước. Trả lời: 'It was + [sunny / rainy / windy / cloudy].'.",
+        formula: "What was the weather like? --> It was + [tính từ thời tiết].",
+        examples: ["What was the weather like yesterday? - It was rainy."],
+        mistakeWarning: "Không dùng 'It is' để trả lời cho câu hỏi có 'was'!"
+      },
+      {
+        title: "Rủ bạn đi đâu đó: 'Do you want to go to the ...?'",
+        explanation: "Đồng ý: 'Great! Let's go.'. Từ chối: 'Sorry, I can't.'.",
+        formula: "Do you want to go to the [bakery / bookshop]? --> Great! Let's go.",
+        examples: ["Do you want to go to the food stall? - Great! Let's go."],
+        mistakeWarning: "Nhớ có 'to' sau 'want' và 'to the' sau 'go': 'want to go to the...'."
+      }
+    ],
+    practice: [
+      { id: "g4_gs_u16_q1", type: "mcq", prompt: "What was the weather like yesterday? — _____", options: ["It's sunny.", "It was sunny.", "It is rain.", "It was sun."], answer: "It was sunny.", explanation: "Câu hỏi quá khứ ('was', 'yesterday') trả lời bằng 'It was + tính từ thời tiết'." },
+      { id: "g4_gs_u16_q2", type: "mcq", prompt: "Nơi nào bán bánh mì và bánh ngọt?", options: ["bookshop", "bakery", "cinema", "sports centre"], answer: "bakery", explanation: "'bakery' là tiệm bánh." },
+      { id: "g4_gs_u16_q3", type: "fill", prompt: "Điền tính từ thời tiết 'có mưa': r_iny (gõ cả từ)", answer: "rainy", explanation: "'rainy' là có mưa." },
+      { id: "g4_gs_u16_q4", type: "mcq", prompt: "Do you want _____ to the bookshop?", options: ["go", "going", "to go", "goes"], answer: "to go", explanation: "Sau 'want' dùng 'to + V' -> 'want to go'." },
+      { id: "g4_gs_u16_q5", type: "fill", prompt: "Hoàn thành câu: It was _____ yesterday, so we flew kites. (có gió)", answer: "windy", explanation: "'windy' là có gió." }
+    ]
+  },
+  {
+    id: "unit17",
+    title: "Unit 17: In the city",
+    description: "Biển báo giao thông (stop, go straight, turn left, turn right) và cách hỏi đường ('How can I get to...?').",
+    vocab: [
+      { word: "go straight", pos: "cụm động từ", ipa: "/ɡəʊ streɪt/", meaning: "đi thẳng", example: "Go straight ahead.", exampleVi: "Hãy đi thẳng về phía trước." },
+      { word: "turn left", pos: "cụm động từ", ipa: "/tɜːn left/", meaning: "rẽ trái", example: "Turn left at the corner.", exampleVi: "Hãy rẽ trái ở góc đường." },
+      { word: "turn right", pos: "cụm động từ", ipa: "/tɜːn raɪt/", meaning: "rẽ phải", example: "Turn right, then go straight.", exampleVi: "Rẽ phải, sau đó đi thẳng." },
+      { word: "stop", pos: "động từ", ipa: "/stɒp/", meaning: "dừng lại", example: "The sign says 'Stop'.", exampleVi: "Biển báo ghi là 'Dừng lại'." },
+      { word: "turn round", pos: "cụm động từ", ipa: "/tɜːn raʊnd/", meaning: "quay đầu lại", example: "Don't turn round here.", exampleVi: "Đừng quay đầu xe ở đây." },
+      { word: "get to", pos: "cụm động từ", ipa: "/ɡet tuː/", meaning: "đi đến (nơi nào)", example: "How can I get to the bookshop?", exampleVi: "Làm thế nào để tôi đến được hiệu sách?" }
+    ],
+    grammar: [
+      {
+        title: "Hỏi đường đi: 'Excuse me, how can I get to the ...?'",
+        explanation: "Khi hỏi đường người lạ, bắt đầu bằng 'Excuse me,' (Xin lỗi cho tôi hỏi) rồi hỏi 'how can I get to the + [địa điểm]?'.",
+        formula: "How can I get to the [bakery / cinema]? --> Go straight / Turn left / Turn right.",
+        examples: ["How can I get to the bookshop? - Go straight and turn left."],
+        mistakeWarning: "Không dùng 'to' trước 'straight' (chỉ nói 'Go straight', KHÔNG nói 'Go to straight')."
+      },
+      {
+        title: "Hỏi ý nghĩa biển báo: 'What does it say?'",
+        explanation: "Trả lời: 'It says 'Stop' / 'Go straight' / 'Turn right'.'.",
+        formula: "What does it say? --> It says '...'.",
+        examples: ["What does that sign say? - It says 'Stop'."],
+        mistakeWarning: "Nhớ thêm 's' vào 'say' -> 'It says'."
+      }
+    ],
+    practice: [
+      { id: "g4_gs_u17_q1", type: "mcq", prompt: "Cụm từ nào có nghĩa là 'rẽ trái'?", options: ["turn right", "go straight", "turn left", "turn round"], answer: "turn left", explanation: "'turn left' là rẽ trái." },
+      { id: "g4_gs_u17_q2", type: "mcq", prompt: "Excuse me, how can I _____ to the cinema?", options: ["go to", "get", "getting", "gets"], answer: "get", explanation: "Mẫu câu hỏi đường là 'how can I get to the...?'." },
+      { id: "g4_gs_u17_q3", type: "fill", prompt: "Điền từ có nghĩa là 'đi thẳng': Go _____ (gõ 1 từ)", answer: "straight", explanation: "'Go straight' là đi thẳng." },
+      { id: "g4_gs_u17_q4", type: "mcq", prompt: "What does the red sign say? — It _____ 'Stop'.", options: ["say", "says", "saying", "to say"], answer: "says", explanation: "Chủ ngữ 'It' -> 'say' thêm 's' thành 'says'." },
+      { id: "g4_gs_u17_q5", type: "fill", prompt: "Hoàn thành câu: Turn _____ at the traffic lights. (rẽ phải)", answer: "right", explanation: "'turn right' là rẽ phải." }
+    ]
+  },
+  {
+    id: "unit18",
+    title: "Unit 18: At the shopping centre",
+    description: "Hỏi giá tiền ('How much is/are...?'), vị trí cửa hàng (near, behind, between, opposite) và trang phục.",
+    vocab: [
+      { word: "T-shirt", pos: "danh từ", ipa: "/ˈtiː ʃɜːt/", meaning: "áo phông", example: "How much is this T-shirt?", exampleVi: "Chiếc áo phông này giá bao nhiêu?" },
+      { word: "skirt", pos: "danh từ", ipa: "/skɜːt/", meaning: "chân váy", example: "The skirt is sixty thousand dong.", exampleVi: "Chiếc chân váy giá sáu mươi nghìn đồng." },
+      { word: "jeans", pos: "danh từ số nhiều", ipa: "/dʒiːnz/", meaning: "quần bò / quần jean", example: "How much are these jeans?", exampleVi: "Chiếc quần jean này giá bao nhiêu?" },
+      { word: "shoes", pos: "danh từ số nhiều", ipa: "/ʃuːz/", meaning: "đôi giày", example: "The shoes are ninety thousand dong.", exampleVi: "Đôi giày giá chín mươi nghìn đồng." },
+      { word: "thousand", pos: "số từ", ipa: "/ˈθaʊznd/", meaning: "nghìn (1.000)", example: "It's fifty thousand dong.", exampleVi: "Nó giá năm mươi nghìn đồng." },
+      { word: "gift shop", pos: "cụm danh từ", ipa: "/ˈɡɪft ʃɒp/", meaning: "cửa hàng quà tặng", example: "The gift shop is opposite the bakery.", exampleVi: "Cửa hàng quà tặng đối diện tiệm bánh." }
+    ],
+    grammar: [
+      {
+        title: "Hỏi giá tiền: 'How much is...?' (số ít) vs 'How much are...?' (số nhiều)",
+        explanation: "- 1 món (T-shirt, skirt, hat): 'How much is this/the [T-shirt]?' -> 'It's + [giá tiền].'\n- Đồ số nhiều (jeans, shoes, shorts): 'How much are these/the [jeans]?' -> 'They're + [giá tiền].'",
+        formula: "How much is...? -> It's...  |  How much are...? -> They're...",
+        examples: ["How much is the skirt? - It's eighty thousand dong.", "How much are the shoes? - They're ninety thousand dong."],
+        mistakeWarning: "Không thêm 's' vào 'thousand' và 'dong' khi nói giá tiền (fifty thousand dong, KHÔNG viết fifty thousands dongs)!"
+      },
+      {
+        title: "Giới từ chỉ vị trí cửa hàng: behind, between, opposite, near",
+        explanation: "behind (đằng sau), between A and B (ở giữa), opposite (đối diện), near (ở gần).",
+        formula: "The [cửa hàng 1] is + [giới từ] + the [cửa hàng 2].",
+        examples: ["The bookshop is behind the bakery."],
+        mistakeWarning: "'between' luôn đi với 'and'."
+      }
+    ],
+    practice: [
+      { id: "g4_gs_u18_q1", type: "mcq", prompt: "Chọn câu hỏi giá tiền ĐÚNG cho quần jean:", options: ["How much is the jeans?", "How much are the jeans?", "How many are the jeans?", "How much is this jeans?"], answer: "How much are the jeans?", explanation: "'jeans' luôn ở dạng số nhiều nên phải dùng 'How much are...'." },
+      { id: "g4_gs_u18_q2", type: "mcq", prompt: "How much is this T-shirt? — _____", options: ["It's fifty thousands dong.", "It's fifty thousand dong.", "They're fifty thousand dong.", "It's fifty thousand dongs."], answer: "It's fifty thousand dong.", explanation: "'thousand' và 'dong' không thêm 's' khi đi với số đếm." },
+      { id: "g4_gs_u18_q3", type: "fill", prompt: "Điền từ có nghĩa là 'nghìn (1.000)': th_us_nd (gõ cả từ)", answer: "thousand", explanation: "'thousand' là nghìn." },
+      { id: "g4_gs_u18_q4", type: "mcq", prompt: "The bookshop is _____ the bakery and the gift shop.", options: ["opposite", "behind", "between", "near"], answer: "between", explanation: "Có 'and' nối 2 địa điểm -> dùng 'between ... and ...'." },
+      { id: "g4_gs_u18_q5", type: "fill", prompt: "Hoàn thành câu: How _____ are these shoes? - Ninety thousand dong.", answer: "much", explanation: "Hỏi giá tiền dùng 'How much'." }
+    ]
+  },
+  {
+    id: "unit19",
+    title: "Unit 19: The animal world",
+    description: "Động vật hoang dã (giraffes, hippos, lions, crocodiles) và trạng từ chỉ cách thức (beautifully, quickly, loudly, merrily).",
+    vocab: [
+      { word: "giraffe", pos: "danh từ", ipa: "/dʒəˈrɑːf/", meaning: "hươu cao cổ", example: "What are these animals? - They're giraffes.", exampleVi: "Đây là con vật gì? - Chúng là hươu cao cổ." },
+      { word: "hippo", pos: "danh từ", ipa: "/ˈhɪpəʊ/", meaning: "con hà mã", example: "Hippos like swimming in the water.", exampleVi: "Hà mã thích bơi dưới nước." },
+      { word: "lion", pos: "danh từ", ipa: "/ˈlaɪən/", meaning: "con sư tử", example: "The lions roar loudly.", exampleVi: "Những con sư tử gầm rất to." },
+      { word: "beautifully", pos: "trạng từ", ipa: "/ˈbjuːtɪfli/", meaning: "một cách xinh đẹp, hay", example: "The peacocks dance beautifully.", exampleVi: "Những con công múa rất đẹp." },
+      { word: "quickly", pos: "trạng từ", ipa: "/ˈkwɪkli/", meaning: "một cách nhanh chóng", example: "Giraffes run quickly.", exampleVi: "Hươu cao cổ chạy rất nhanh." },
+      { word: "loudly", pos: "trạng từ", ipa: "/ˈlaʊdli/", meaning: "một cách ồn ào, to tiếng", example: "The lions roar loudly.", exampleVi: "Sư tử gầm rất to." }
+    ],
+    grammar: [
+      {
+        title: "Trạng từ chỉ cách thức (Adverbs of manner) đứng sau động từ",
+        explanation: "Để miêu tả con vật làm gì như thế nào, ta thêm '-ly' vào sau tính từ:\n- beautiful -> beautifully\n- quick -> quickly\n- loud -> loudly\n- merry -> merrily (đổi y thành i + ly)",
+        formula: "The [con vật] + [động từ] + [trạng từ -ly].",
+        examples: ["The birds sing merrily.", "The lions roar loudly."],
+        mistakeWarning: "Không dùng tính từ sau động từ thường! Viết 'The peacocks dance beautiful' -> SAI! Phải là 'dance beautifully'."
+      },
+      {
+        title: "Hỏi động vật đang làm gì: 'Why do you like ...?'",
+        explanation: "Why do you like giraffes? - Because they run quickly.",
+        formula: "Why do you like [animals]? --> Because they + V + [trạng từ].",
+        examples: ["Why do you like peacocks? - Because they dance beautifully."],
+        mistakeWarning: "Chú ý danh từ số nhiều sau 'like' khi nói chung về loài vật ('like lions', 'like hippos')."
+      }
+    ],
+    practice: [
+      { id: "g4_gs_u19_q1", type: "mcq", prompt: "Chọn đáp án đúng: The peacocks dance _____.", options: ["beautiful", "beautifully", "beauty", "beautify"], answer: "beautifully", explanation: "Bổ nghĩa cho động từ 'dance' phải dùng trạng từ 'beautifully'." },
+      { id: "g4_gs_u19_q2", type: "mcq", prompt: "The lions roar _____.", options: ["loud", "loudly", "louder", "loudness"], answer: "loudly", explanation: "Sau động từ 'roar' dùng trạng từ 'loudly'." },
+      { id: "g4_gs_u19_q3", type: "fill", prompt: "Chuyển tính từ 'quick' thành trạng từ: Giraffes run _____.", answer: "quickly", explanation: "Thêm '-ly' vào 'quick' -> 'quickly'." },
+      { id: "g4_gs_u19_q4", type: "mcq", prompt: "Trạng từ của 'merry' (vui vẻ) là:", options: ["merryly", "merrily", "merries", "merrly"], answer: "merrily", explanation: "Tính từ kết thúc bằng phụ âm + 'y' đổi 'y' thành 'i' rồi thêm '-ly' -> 'merrily'." },
+      { id: "g4_gs_u19_q5", type: "fill", prompt: "Hoàn thành câu: Why do you like _____? - Because they have long necks. (hươu cao cổ - số nhiều)", answer: "giraffes", explanation: "'giraffes' (số nhiều) nói chung về loài hươu cao cổ." }
+    ]
+  },
+  {
+    id: "unit20",
+    title: "Unit 20: At summer camp",
+    description: "Hoạt động trại hè (building a campfire, putting up a tent, telling a story, tug of war) và thì Hiện tại tiếp diễn.",
+    vocab: [
+      { word: "building a campfire", pos: "cụm V-ing", ipa: "/ˈbɪldɪŋ ə ˈkæmpfaɪə(r)/", meaning: "đang nhóm lửa trại", example: "They're building a campfire.", exampleVi: "Họ đang nhóm lửa trại." },
+      { word: "putting up a tent", pos: "cụm V-ing", ipa: "/ˈpʊtɪŋ ʌp ə tent/", meaning: "đang dựng lều", example: "He's putting up a tent.", exampleVi: "Cậu ấy đang dựng lều." },
+      { word: "telling a story", pos: "cụm V-ing", ipa: "/ˈtelɪŋ ə ˈstɔːri/", meaning: "đang kể chuyện", example: "She's telling a story.", exampleVi: "Cô ấy đang kể chuyện." },
+      { word: "taking a photo", pos: "cụm V-ing", ipa: "/ˈteɪkɪŋ ə ˈfəʊtəʊ/", meaning: "đang chụp ảnh", example: "Nam is taking a photo.", exampleVi: "Nam đang chụp ảnh." },
+      { word: "tug of war", pos: "cụm danh từ", ipa: "/ˌtʌɡ əv ˈwɔː(r)/", meaning: "trò kéo co", example: "They're playing tug of war.", exampleVi: "Họ đang chơi kéo co." },
+      { word: "card game", pos: "cụm danh từ", ipa: "/ˈkɑːd ɡeɪm/", meaning: "trò chơi bài", example: "We're playing a card game.", exampleVi: "Chúng tớ đang chơi bài." }
+    ],
+    grammar: [
+      {
+        title: "Hỏi nhóm bạn đang làm gì: 'What are they doing?'",
+        explanation: "Trả lời: 'They're + V-ing.'.\nChú ý chính tả: put -> putting (gấp đôi t); take -> taking (bỏ e).",
+        formula: "What are they doing? --> They're [putting up a tent / playing tug of war].",
+        examples: ["What are they doing? - They're building a campfire."],
+        mistakeWarning: "Không viết 'puting' (thiếu 1 chữ t) hoặc 'takeing' (còn chữ e)!"
+      },
+      {
+        title: "Cụm từ 'take a photo' và 'tell a story'",
+        explanation: "Chụp ảnh dùng 'take a photo' (KHÔNG dùng 'make a photo'). Kể chuyện dùng 'tell a story' (KHÔNG dùng 'say a story').",
+        formula: "take a photo | tell a story | put up a tent",
+        examples: ["Lucy is taking a photo of the campfire."],
+        mistakeWarning: "Ghi nhớ đúng động từ đi kèm (collocation)!"
+      }
+    ],
+    practice: [
+      { id: "g4_gs_u20_q1", type: "mcq", prompt: "Chọn đáp án đúng: They're _____ a tent.", options: ["puting up", "putting up", "put up", "to put up"], answer: "putting up", explanation: "'put' gấp đôi chữ 't' khi thêm '-ing' -> 'putting up'." },
+      { id: "g4_gs_u20_q2", type: "mcq", prompt: "Chọn động từ đúng: Nam is _____ a photo.", options: ["making", "doing", "taking", "telling"], answer: "taking", explanation: "Cụm từ chuẩn là 'take a photo' -> 'taking a photo'." },
+      { id: "g4_gs_u20_q3", type: "fill", prompt: "Điền 1 từ còn thiếu: She is _____ a story to her friends. (đang kể)", answer: "telling", explanation: "'tell a story' -> 'telling a story'." },
+      { id: "g4_gs_u20_q4", type: "mcq", prompt: "Trò chơi 'kéo co' trong tiếng Anh là gì?", options: ["card game", "tug of war", "hide-and-seek", "blind man's bluff"], answer: "tug of war", explanation: "'tug of war' là trò kéo co." },
+      { id: "g4_gs_u20_q5", type: "fill", prompt: "Hoàn thành câu: They're _____ a campfire. (đang nhóm/xây)", answer: "building", explanation: "'building a campfire' là đang nhóm lửa trại." }
+    ]
+  }
+);
+
+window.ENGLISH_DATA[4].advanced.units.push(
+  {
+    id: "unit11",
+    title: "Unit 11 (Nâng cao): Movers & IOE - Neighbourhood & Adjectives",
+    description: "Mở rộng từ vựng khu phố (neighbourhood, tower, cottage, peaceful) và so sánh hơn cơ bản.",
+    vocab: [
+      { word: "neighbourhood", pos: "danh từ", ipa: "/ˈneɪbəhʊd/", meaning: "khu phố / khu dân cư", example: "My neighbourhood is peaceful.", exampleVi: "Khu phố của tớ rất yên bình." },
+      { word: "tower", pos: "danh từ", ipa: "/ˈtaʊə(r)/", meaning: "tòa tháp", example: "She lives in a tall tower.", exampleVi: "Cô ấy sống trong một tòa tháp cao." },
+      { word: "cottage", pos: "danh từ", ipa: "/ˈkɒtɪdʒ/", meaning: "nhà tranh / nhà nhỏ ở quê", example: "They live in a cosy cottage.", exampleVi: "Họ sống trong một ngôi nhà nhỏ ấm cúng." },
+      { word: "crowded", pos: "tính từ", ipa: "/ˈkraʊdɪd/", meaning: "đông đúc", example: "The city centre is crowded.", exampleVi: "Trung tâm thành phố rất đông đúc." },
+      { word: "convenient", pos: "tính từ", ipa: "/kənˈviːniənt/", meaning: "thuận tiện, tiện lợi", example: "Living in the city is convenient.", exampleVi: "Sống ở thành phố rất thuận tiện." },
+      { word: "far from", pos: "cụm tính từ", ipa: "/fɑː(r) frɒm/", meaning: "xa (nơi nào đó)", example: "My house is far from school.", exampleVi: "Nhà tớ xa trường học." }
+    ],
+    grammar: [
+      {
+        title: "Cụm từ 'far from' (xa) >< 'near' (gần)",
+        explanation: "'far' đi với giới từ 'from' ('far from school'). Còn 'near' KHÔNG đi với 'from' hay 'to' ('near school').",
+        formula: "far from [nơi]  |  near [nơi]",
+        examples: ["The village is far from the city."],
+        mistakeWarning: "Đề IOE hay bẫy: 'near from my house' -> SAI! Hoặc 'far my house' (thiếu from) -> SAI!"
+      },
+      {
+        title: "So sánh hơn với tính từ ngắn: '[adj]-er + than'",
+        explanation: "The city is noisier than the countryside. (noisy -> noisier).",
+        formula: "A + is + [adj-er] + than + B.",
+        examples: ["A tower is taller than a cottage."],
+        mistakeWarning: "Tính từ kết thúc bằng 'y' (noisy, busy) đổi 'y' thành 'ier' (noisier, busier)."
+      }
+    ],
+    practice: [
+      { id: "g4_adv_u11_q1", type: "mcq", prompt: "[IOE] Chọn giới từ đúng: My school is far _____ my house.", options: ["to", "at", "from", "with"], answer: "from", explanation: "Cụm tính từ đúng là 'far from' (xa)." },
+      { id: "g4_adv_u11_q2", type: "mcq", prompt: "[Movers] The city is _____ than the village.", options: ["noisy", "noisier", "noisiest", "more noisy"], answer: "noisier", explanation: "So sánh hơn của 'noisy' là 'noisier'." },
+      { id: "g4_adv_u11_q3", type: "fill", prompt: "Điền từ có nghĩa là 'tòa tháp': t_w_r (gõ cả từ)", answer: "tower", explanation: "'tower' là tòa tháp." },
+      { id: "g4_adv_u11_q4", type: "mcq", prompt: "Từ 'convenient' có nghĩa là gì?", options: ["ồn ào", "thuận tiện", "yên tĩnh", "đông đúc"], answer: "thuận tiện", explanation: "'convenient' nghĩa là thuận tiện, tiện lợi." },
+      { id: "g4_adv_u11_q5", type: "fill", prompt: "Hoàn thành câu: They live in a small _____ in the countryside. (nhà nhỏ ở quê)", answer: "cottage", explanation: "'cottage' là nhà nhỏ ở nông thôn." }
+    ]
+  },
+  {
+    id: "unit12",
+    title: "Unit 12 (Nâng cao): Movers & IOE - Professions & Responsibilities",
+    description: "Mở rộng nghề nghiệp (dentist, reporter, firefighter, chef) và miêu tả công việc của từng nghề.",
+    vocab: [
+      { word: "dentist", pos: "danh từ", ipa: "/ˈdentɪst/", meaning: "nha sĩ", example: "A dentist takes care of our teeth.", exampleVi: "Nha sĩ chăm sóc răng cho chúng ta." },
+      { word: "firefighter", pos: "danh từ", ipa: "/ˈfaɪəfaɪtə(r)/", meaning: "lính cứu hỏa", example: "Firefighters put out fires.", exampleVi: "Lính cứu hỏa dập tắt đám cháy." },
+      { word: "reporter", pos: "danh từ", ipa: "/rɪˈpɔːtə(r)/", meaning: "phóng viên", example: "She is a TV reporter.", exampleVi: "Cô ấy là phóng viên truyền hình." },
+      { word: "actress", pos: "danh từ", ipa: "/ˈæktrəs/", meaning: "nữ diễn viên", example: "She is a talented actress.", exampleVi: "Cô ấy là một nữ diễn viên tài năng." },
+      { word: "patient", pos: "danh từ", ipa: "/ˈpeɪʃnt/", meaning: "bệnh nhân", example: "Doctors help sick patients.", exampleVi: "Bác sĩ giúp đỡ các bệnh nhân bị ốm." },
+      { word: "uniform", pos: "danh từ", ipa: "/ˈjuːnɪfɔːm/", meaning: "đồng phục", example: "Nurses wear a white uniform.", exampleVi: "Y tá mặc đồng phục trắng." }
+    ],
+    grammar: [
+      {
+        title: "Phân biệt 'actor' (nam diễn viên) và 'actress' (nữ diễn viên)",
+        explanation: "He is an actor. She is an actress. Cả hai đều bắt đầu bằng 'a' nên dùng mạo từ 'an'.",
+        formula: "an actor (nam) | an actress (nữ)",
+        examples: ["My aunt is an actress."],
+        mistakeWarning: "Chú ý từ 'uniform' bắt đầu bằng chữ 'u' nhưng đọc là /ˈjuːnɪfɔːm/ (âm phụ âm /j/) nên dùng 'A uniform', KHÔNG dùng 'an uniform'!"
+      },
+      {
+        title: "Cụm từ 'take care of' (chăm sóc)",
+        explanation: "Doctors and nurses take care of patients.",
+        formula: "take care of + [ai đó]",
+        examples: ["A dentist takes care of people's teeth."],
+        mistakeWarning: "Nhớ chia 'takes' khi chủ ngữ là số ít."
+      }
+    ],
+    practice: [
+      { id: "g4_adv_u12_q1", type: "mcq", prompt: "[IOE] Bẫy mạo từ: A nurse wears _____ white uniform.", options: ["a", "an", "the", "no word"], answer: "a", explanation: "'white' (và cả 'uniform' /juː/) đều bắt đầu bằng âm phụ âm nên dùng 'a'." },
+      { id: "g4_adv_u12_q2", type: "mcq", prompt: "[Movers] Who takes care of your teeth?", options: ["A reporter", "A dentist", "A firefighter", "An actor"], answer: "A dentist", explanation: "'dentist' là nha sĩ (chăm sóc răng)." },
+      { id: "g4_adv_u12_q3", type: "fill", prompt: "Điền từ có nghĩa là 'lính cứu hỏa': f_ref_ghter (gõ cả từ)", answer: "firefighter", explanation: "'firefighter' là lính cứu hỏa." },
+      { id: "g4_adv_u12_q4", type: "mcq", prompt: "Nữ diễn viên trong tiếng Anh là gì?", options: ["actor", "actress", "reporter", "patient"], answer: "actress", explanation: "'actress' là nữ diễn viên." },
+      { id: "g4_adv_u12_q5", type: "fill", prompt: "Hoàn thành câu: Doctors help sick _____ in the hospital. (bệnh nhân - số nhiều)", answer: "patients", explanation: "'patients' là các bệnh nhân." }
+    ]
+  },
+  {
+    id: "unit13",
+    title: "Unit 13 (Nâng cao): Movers & IOE - Describing People & Comparisons",
+    description: "Mở rộng tính từ ngoại hình (curly, straight, blonde, beard, moustache) và so sánh hơn 'taller than'.",
+    vocab: [
+      { word: "curly", pos: "tính từ", ipa: "/ˈkɜːli/", meaning: "xoăn (tóc)", example: "She has curly hair.", exampleVi: "Cô ấy có mái tóc xoăn." },
+      { word: "straight", pos: "tính từ", ipa: "/streɪt/", meaning: "thẳng (tóc)", example: "My sister has straight black hair.", exampleVi: "Chị tớ có mái tóc đen thẳng." },
+      { word: "blonde", pos: "tính từ", ipa: "/blɒnd/", meaning: "vàng hoe (tóc)", example: "Lucy has long blonde hair.", exampleVi: "Lucy có mái tóc vàng dài." },
+      { word: "beard", pos: "danh từ", ipa: "/bɪəd/", meaning: "râu quai nón", example: "My grandpa has a white beard.", exampleVi: "Ông tớ có bộ râu trắng." },
+      { word: "glasses", pos: "danh từ số nhiều", ipa: "/ˈɡlɑːsɪz/", meaning: "kính mắt", example: "He wears glasses.", exampleVi: "Cậu ấy đeo kính." },
+      { word: "oval", pos: "tính từ", ipa: "/ˈəʊvl/", meaning: "hình trái xoan", example: "She has an oval face.", exampleVi: "Cô ấy có khuôn mặt trái xoan." }
+    ],
+    grammar: [
+      {
+        title: "So sánh chiều cao: 'taller than' / 'shorter than'",
+        explanation: "Dùng để so sánh 2 người: A + is + taller/shorter + than + B.",
+        formula: "S1 + is + [taller / shorter / slimmer] + than + S2.",
+        examples: ["My brother is taller than me."],
+        mistakeWarning: "Với 'slim' (1 nguyên âm i + 1 phụ âm m), phải gấp đôi 'm' thành 'slimmer'!"
+      },
+      {
+        title: "Động từ đi với 'glasses': 'wear glasses'",
+        explanation: "Đeo kính dùng 'wear glasses' (KHÔNG dùng 'have a glasses').",
+        formula: "He/She wears glasses.",
+        examples: ["My teacher wears glasses."],
+        mistakeWarning: "'oval' bắt đầu bằng nguyên âm 'o' nên dùng 'an oval face'."
+      }
+    ],
+    practice: [
+      { id: "g4_adv_u13_q1", type: "mcq", prompt: "[Movers] My father is _____ than my mother.", options: ["tall", "taller", "tallest", "more tall"], answer: "taller", explanation: "Có 'than' là dấu hiệu so sánh hơn -> 'taller'." },
+      { id: "g4_adv_u13_q2", type: "mcq", prompt: "[IOE] She has _____ oval face.", options: ["a", "an", "the", "some"], answer: "an", explanation: "'oval' bắt đầu bằng nguyên âm 'o' nên dùng 'an'." },
+      { id: "g4_adv_u13_q3", type: "fill", prompt: "Điền từ trái nghĩa với 'straight' (tóc thẳng): c_rly (tóc xoăn - gõ cả từ)", answer: "curly", explanation: "'curly' là tóc xoăn." },
+      { id: "g4_adv_u13_q4", type: "mcq", prompt: "Chọn câu đúng:", options: ["He wears a glasses.", "He wears glasses.", "He is wear glasses.", "He wear glasses."], answer: "He wears glasses.", explanation: "'glasses' là số nhiều không dùng 'a', và 'He' đi với 'wears'." },
+      { id: "g4_adv_u13_q5", type: "fill", prompt: "Hoàn thành câu: Lucy has long _____ hair. (tóc vàng hoe)", answer: "blonde", acceptableAnswers: ["blonde", "blond"], explanation: "'blonde' là màu vàng hoe." }
+    ]
+  },
+  {
+    id: "unit14",
+    title: "Unit 14 (Nâng cao): Movers & IOE - Chores & Adverbs of Frequency",
+    description: "Mở rộng việc nhà (wash the dishes, water the plants, sweep the floor) và trạng từ 'always, usually, often'.",
+    vocab: [
+      { word: "wash the dishes", pos: "cụm động từ", ipa: "/wɒʃ ðə ˈdɪʃɪz/", meaning: "rửa bát đĩa", example: "I wash the dishes after dinner.", exampleVi: "Tớ rửa bát sau bữa tối." },
+      { word: "water the plants", pos: "cụm động từ", ipa: "/ˈwɔːtə ðə plɑːnts/", meaning: "tưới cây", example: "My dad waters the plants every morning.", exampleVi: "Bố tớ tưới cây mỗi sáng." },
+      { word: "sweep the floor", pos: "cụm động từ", ipa: "/swiːp ðə flɔː(r)/", meaning: "quét nhà", example: "She sweeps the floor on Saturdays.", exampleVi: "Cô ấy quét nhà vào thứ Bảy." },
+      { word: "make the bed", pos: "cụm động từ", ipa: "/meɪk ðə bed/", meaning: "dọn giường, gấp chăn màn", example: "I always make my bed after getting up.", exampleVi: "Tớ luôn dọn giường sau khi thức dậy." },
+      { word: "always", pos: "trạng từ", ipa: "/ˈɔːlweɪz/", meaning: "luôn luôn", example: "She always helps her parents.", exampleVi: "Cô ấy luôn giúp đỡ bố mẹ." },
+      { word: "usually", pos: "trạng từ", ipa: "/ˈjuːʒuəli/", meaning: "thường xuyên", example: "I usually read books before bed.", exampleVi: "Tớ thường đọc sách trước khi đi ngủ." }
+    ],
+    grammar: [
+      {
+        title: "Cụm từ cố định về việc nhà (Chores)",
+        explanation: "make the bed (dọn giường), sweep the floor (quét nhà), mop/clean the floor (lau nhà), wash the dishes (rửa bát), water the plants (tưới cây).",
+        formula: "water (động từ) = tưới nước | make the bed = gấp chăn màn",
+        examples: ["I usually water the plants in the afternoon."],
+        mistakeWarning: "Không dùng 'do the bed'! Phải dùng 'make the bed'."
+      },
+      {
+        title: "Vị trí của 'always / usually' trước động từ thường",
+        explanation: "S + always/usually + V.",
+        formula: "I always make my bed.",
+        examples: ["He usually washes the dishes."],
+        mistakeWarning: "Đặt trạng từ tần suất ngay trước động từ thường."
+      }
+    ],
+    practice: [
+      { id: "g4_adv_u14_q1", type: "mcq", prompt: "[Movers] Chọn động từ đúng: Every morning, I _____ my bed before breakfast.", options: ["do", "make", "wash", "sweep"], answer: "make", explanation: "Cụm từ chuẩn là 'make one's bed' (dọn giường)." },
+      { id: "g4_adv_u14_q2", type: "mcq", prompt: "[IOE] Cụm từ 'tưới cây' trong tiếng Anh là:", options: ["wash the plants", "water the plants", "clean the plants", "drink the plants"], answer: "water the plants", explanation: "'water' (động từ) nghĩa là tưới nước." },
+      { id: "g4_adv_u14_q3", type: "fill", prompt: "Điền từ có nghĩa là 'quét nhà': sw_ep the floor (gõ 1 từ)", answer: "sweep", explanation: "'sweep' là quét." },
+      { id: "g4_adv_u14_q4", type: "mcq", prompt: "Chọn câu có vị trí từ ĐÚNG:", options: ["I help always my mum.", "I always help my mum.", "Always I help my mum.", "I helping always my mum."], answer: "I always help my mum.", explanation: "'always' đứng trước động từ thường 'help'." },
+      { id: "g4_adv_u14_q5", type: "fill", prompt: "Hoàn thành câu: She washes the _____ after dinner. (bát đĩa - số nhiều)", answer: "dishes", explanation: "'wash the dishes' là rửa bát đĩa." }
+    ]
+  },
+  {
+    id: "unit15",
+    title: "Unit 15 (Nâng cao): Movers & IOE - Weekend Places & Activities",
+    description: "Mở rộng địa điểm cuối tuần (amusement park, museum, stadium) và phân biệt 'go + V-ing' vs 'go to the...'.",
+    vocab: [
+      { word: "amusement park", pos: "cụm danh từ", ipa: "/əˈmjuːzmənt pɑːk/", meaning: "công viên giải trí", example: "We go to the amusement park on Sundays.", exampleVi: "Chúng tớ đi công viên giải trí vào Chủ nhật." },
+      { word: "museum", pos: "danh từ", ipa: "/mjuˈziːəm/", meaning: "viện bảo tàng", example: "They visited the history museum.", exampleVi: "Họ đã tham quan bảo tàng lịch sử." },
+      { word: "stadium", pos: "danh từ", ipa: "/ˈsteɪdiəm/", meaning: "sân vận động", example: "There is a football match at the stadium.", exampleVi: "Có một trận bóng đá ở sân vận động." },
+      { word: "go swimming", pos: "cụm động từ", ipa: "/ɡəʊ ˈswɪmɪŋ/", meaning: "đi bơi", example: "He goes swimming every weekend.", exampleVi: "Cậu ấy đi bơi mỗi cuối tuần." },
+      { word: "go shopping", pos: "cụm động từ", ipa: "/ɡəʊ ˈʃɒpɪŋ/", meaning: "đi mua sắm", example: "My mum goes shopping on Saturdays.", exampleVi: "Mẹ tớ đi mua sắm vào thứ Bảy." },
+      { word: "relaxed", pos: "tính từ", ipa: "/rɪˈlækst/", meaning: "thư giãn, thoải mái", example: "I feel relaxed at the weekend.", exampleVi: "Tớ cảm thấy thư giãn vào cuối tuần." }
+    ],
+    grammar: [
+      {
+        title: "Phân biệt 'go + V-ing' và 'go to the + [địa điểm]'",
+        explanation: "- Không có 'to the' trước V-ing: go swimming, go shopping, go camping.\n- Có 'to the' trước địa điểm: go to the swimming pool, go to the shopping centre, go to the museum.",
+        formula: "go swimming (đi bơi)  |  go to the swimming pool (đến bể bơi)",
+        examples: ["She goes shopping at the shopping centre."],
+        mistakeWarning: "Đề IOE hay bẫy: 'go to swimming' -> SAI! Không dùng 'to' trước 'swimming'!"
+      },
+      {
+        title: "Dùng 'an' trước 'amusement park'",
+        explanation: "'amusement' bắt đầu bằng nguyên âm 'a' -> 'an amusement park'.",
+        formula: "an amusement park",
+        examples: ["There is an amusement park near here."],
+        mistakeWarning: "Chú ý chính tả 'museum' (m-u-s-e-u-m)."
+      }
+    ],
+    practice: [
+      { id: "g4_adv_u15_q1", type: "mcq", prompt: "[IOE] Chọn câu đúng ngữ pháp:", options: ["He goes to swimming on Sundays.", "He goes swimming on Sundays.", "He go swimming on Sundays.", "He goes swim on Sundays."], answer: "He goes swimming on Sundays.", explanation: "Cụm từ đúng là 'go swimming' (không có 'to'), và 'He' đi với 'goes'." },
+      { id: "g4_adv_u15_q2", type: "mcq", prompt: "[Movers] Nơi nào trưng bày các cổ vật và lịch sử?", options: ["stadium", "museum", "cinema", "swimming pool"], answer: "museum", explanation: "'museum' là viện bảo tàng." },
+      { id: "g4_adv_u15_q3", type: "fill", prompt: "Điền từ có nghĩa là 'sân vận động': st_d_um (gõ cả từ)", answer: "stadium", explanation: "'stadium' là sân vận động." },
+      { id: "g4_adv_u15_q4", type: "mcq", prompt: "There is _____ amusement park in my city.", options: ["a", "an", "two", "many"], answer: "an", explanation: "'amusement' bắt đầu bằng nguyên âm 'a' nên dùng 'an'." },
+      { id: "g4_adv_u15_q5", type: "fill", prompt: "Hoàn thành câu: My sister goes _____ at the shopping centre. (mua sắm)", answer: "shopping", explanation: "'go shopping' là đi mua sắm." }
+    ]
+  },
+  {
+    id: "unit16",
+    title: "Unit 16 (Nâng cao): Movers & IOE - Weather, Seasons & Shops",
+    description: "Mở rộng từ vựng thời tiết (snowy, foggy, stormy, warm, cool) và phân biệt danh từ vs tính từ thời tiết.",
+    vocab: [
+      { word: "snowy", pos: "tính từ", ipa: "/ˈsnəʊi/", meaning: "có tuyết rơi", example: "It is snowy in winter.", exampleVi: "Trời có tuyết vào mùa đông." },
+      { word: "foggy", pos: "tính từ", ipa: "/ˈfɒɡi/", meaning: "có sương mù", example: "It was foggy this morning.", exampleVi: "Sáng nay trời có sương mù." },
+      { word: "stormy", pos: "tính từ", ipa: "/ˈstɔːmi/", meaning: "có bão", example: "Don't go out on stormy days.", exampleVi: "Đừng ra ngoài vào những ngày có bão." },
+      { word: "warm", pos: "tính từ", ipa: "/wɔːm/", meaning: "ấm áp", example: "Spring is warm.", exampleVi: "Mùa xuân thật ấm áp." },
+      { word: "cool", pos: "tính từ", ipa: "/kuːl/", meaning: "mát mẻ", example: "Autumn is cool and windy.", exampleVi: "Mùa thu mát mẻ và có gió." },
+      { word: "pharmacy", pos: "danh từ", ipa: "/ˈfɑːməsi/", meaning: "hiệu thuốc", example: "I buy medicine at the pharmacy.", exampleVi: "Tớ mua thuốc ở hiệu thuốc." }
+    ],
+    grammar: [
+      {
+        title: "Chuyển Danh từ thời tiết sang Tính từ (+ y)",
+        explanation: "sun -> sunny (gấp đôi n) | fog -> foggy (gấp đôi g) | rain -> rainy | wind -> windy | cloud -> cloudy | snow -> snowy.",
+        formula: "It is/was + [tính từ thời tiết].",
+        examples: ["It was foggy yesterday."],
+        mistakeWarning: "Chú ý gấp đôi phụ âm với 'sunny' và 'foggy'!"
+      },
+      {
+        title: "4 mùa trong năm: Spring (ấm), Summer (nóng), Autumn (mát), Winter (lạnh)",
+        explanation: "Trước tên mùa dùng giới từ 'in': in spring, in summer.",
+        formula: "in spring / summer / autumn / winter",
+        examples: ["It's usually cool in autumn."],
+        mistakeWarning: "Chữ 'n' cuối từ 'autumn' (/ˈɔːtəm/) bị câm!"
+      }
+    ],
+    practice: [
+      { id: "g4_adv_u16_q1", type: "mcq", prompt: "[IOE] Tính từ miêu tả thời tiết từ danh từ 'fog' (sương mù) là:", options: ["fogy", "foggy", "fogging", "fogful"], answer: "foggy", explanation: "'fog' gấp đôi chữ 'g' trước khi thêm 'y' -> 'foggy'." },
+      { id: "g4_adv_u16_q2", type: "mcq", prompt: "[Movers] Nơi nào dùng để mua thuốc khi bị ốm?", options: ["bakery", "bookshop", "pharmacy", "food stall"], answer: "pharmacy", explanation: "'pharmacy' là hiệu thuốc." },
+      { id: "g4_adv_u16_q3", type: "fill", prompt: "Điền tính từ có nghĩa là 'mát mẻ': c_ol (gõ cả từ)", answer: "cool", explanation: "'cool' là mát mẻ." },
+      { id: "g4_adv_u16_q4", type: "mcq", prompt: "What's the weather like in spring? — It's _____.", options: ["snowy", "warm", "stormy", "freezing"], answer: "warm", explanation: "Mùa xuân thời tiết thường ấm áp ('warm')." },
+      { id: "g4_adv_u16_q5", type: "fill", prompt: "Hoàn thành câu: It was _____ yesterday with strong wind and rain. (có bão)", answer: "stormy", explanation: "'stormy' là có bão." }
+    ]
+  },
+  {
+    id: "unit17",
+    title: "Unit 17 (Nâng cao): Movers & IOE - Directions & Traffic Signs",
+    description: "Mở rộng từ vựng chỉ đường (traffic lights, crossroads, corner, zebra crossing) và câu mệnh lệnh.",
+    vocab: [
+      { word: "traffic lights", pos: "cụm danh từ", ipa: "/ˈtræfɪk laɪts/", meaning: "đèn giao thông", example: "Stop at the red traffic lights.", exampleVi: "Dừng lại ở đèn giao thông màu đỏ." },
+      { word: "crossroads", pos: "danh từ", ipa: "/ˈkrɒsrəʊdz/", meaning: "ngã tư", example: "Turn left at the crossroads.", exampleVi: "Rẽ trái ở ngã tư." },
+      { word: "corner", pos: "danh từ", ipa: "/ˈkɔːnə(r)/", meaning: "góc đường", example: "The bakery is on the corner.", exampleVi: "Tiệm bánh nằm ở góc đường." },
+      { word: "zebra crossing", pos: "cụm danh từ", ipa: "/ˌzebrə ˈkrɒsɪŋ/", meaning: "vạch kẻ đường cho người đi bộ", example: "Cross the street at the zebra crossing.", exampleVi: "Hãy sang đường ở vạch kẻ cho người đi bộ." },
+      { word: "pavement", pos: "danh từ", ipa: "/ˈpeɪvmənt/", meaning: "vỉa hè", example: "Walk on the pavement.", exampleVi: "Hãy đi bộ trên vỉa hè." },
+      { word: "ahead", pos: "trạng từ", ipa: "/əˈhed/", meaning: "về phía trước", example: "Go straight ahead.", exampleVi: "Đi thẳng về phía trước." }
+    ],
+    grammar: [
+      {
+        title: "Cụm từ chỉ vị trí góc đường: 'on the corner of ...'",
+        explanation: "Nói một tòa nhà ở góc đường: 'on the corner'. Đến góc đường rồi rẽ: 'at the corner'.",
+        formula: "on the corner | at the traffic lights | at the crossroads",
+        examples: ["Turn right at the traffic lights."],
+        mistakeWarning: "Không nhầm 'cross' (băng qua - động từ) với 'across' (bên kia - giới từ)."
+      },
+      {
+        title: "Câu hỏi đường lịch sự: 'Could you tell me the way to ...?'",
+        explanation: "Ngoài 'How can I get to...?', đề Movers/IOE còn dùng 'Could you tell me the way to the...?' (Bạn chỉ cho tôi đường đến... được không?).",
+        formula: "Could you tell me the way to the [địa điểm]?",
+        examples: ["Excuse me, could you tell me the way to the museum?"],
+        mistakeWarning: "Nhớ có 'the way to' chứ không phải 'way at'."
+      }
+    ],
+    practice: [
+      { id: "g4_adv_u17_q1", type: "mcq", prompt: "[IOE] Người đi bộ nên đi ở đâu để an toàn?", options: ["crossroads", "pavement", "traffic lights", "corner"], answer: "pavement", explanation: "'pavement' là vỉa hè dành cho người đi bộ." },
+      { id: "g4_adv_u17_q2", type: "mcq", prompt: "[Movers] Turn right _____ the traffic lights.", options: ["in", "at", "on", "to"], answer: "at", explanation: "Tại điểm giao cắt/đèn giao thông dùng giới từ 'at'." },
+      { id: "g4_adv_u17_q3", type: "fill", prompt: "Điền từ có nghĩa là 'ngã tư': cr_ssr_ads (gõ cả từ)", answer: "crossroads", explanation: "'crossroads' là ngã tư." },
+      { id: "g4_adv_u17_q4", type: "mcq", prompt: "Could you tell me the _____ to the post office?", options: ["road", "street", "way", "sign"], answer: "way", explanation: "Mẫu câu hỏi đường là 'the way to...'." },
+      { id: "g4_adv_u17_q5", type: "fill", prompt: "Hoàn thành câu: Cross the street at the _____ crossing. (vạch kẻ đường)", answer: "zebra", explanation: "'zebra crossing' là vạch kẻ đường cho người đi bộ." }
+    ]
+  },
+  {
+    id: "unit18",
+    title: "Unit 18 (Nâng cao): Movers & IOE - Shopping & Prices",
+    description: "Mở rộng từ vựng mua sắm (price, expensive, cheap, customer, wallet) và hỏi giá bằng 'How much does ... cost?'.",
+    vocab: [
+      { word: "expensive", pos: "tính từ", ipa: "/ɪkˈspensɪv/", meaning: "đắt tiền", example: "That jacket is very expensive.", exampleVi: "Chiếc áo khoác kia rất đắt." },
+      { word: "cheap", pos: "tính từ", ipa: "/tʃiːp/", meaning: "rẻ tiền", example: "These socks are cheap.", exampleVi: "Đôi tất này rẻ." },
+      { word: "price", pos: "danh từ", ipa: "/praɪs/", meaning: "giá cả", example: "What is the price of this skirt?", exampleVi: "Giá của chiếc chân váy này là bao nhiêu?" },
+      { word: "customer", pos: "danh từ", ipa: "/ˈkʌstəmə(r)/", meaning: "khách hàng", example: "The shop assistant helps the customer.", exampleVi: "Nhân viên bán hàng giúp đỡ khách hàng." },
+      { word: "try on", pos: "cụm động từ", ipa: "/traɪ ɒn/", meaning: "mặc thử", example: "Can I try on this T-shirt?", exampleVi: "Tôi mặc thử chiếc áo phông này được không?" },
+      { word: "size", pos: "danh từ", ipa: "/saɪz/", meaning: "kích cỡ (quần áo, giày)", example: "What size are you?", exampleVi: "Bạn mặc cỡ nào?" }
+    ],
+    grammar: [
+      {
+        title: "2 cách hỏi giá tiền chuẩn Movers",
+        explanation: "Cách 1: 'How much is/are + [đồ vật]?'\nCách 2: 'How much does/do + [đồ vật] + cost?'",
+        formula: "How much is this hat? = How much does this hat cost?",
+        examples: ["How much do these shoes cost?"],
+        mistakeWarning: "Đã có 'does' hoặc 'do' thì động từ 'cost' giữ nguyên mẫu, KHÔNG thêm 's'!"
+      },
+      {
+        title: "Cặp tính từ trái nghĩa: expensive (đắt) <-> cheap (rẻ)",
+        explanation: "expensive là tính từ dài, cheap là tính từ ngắn.",
+        formula: "expensive <-> cheap",
+        examples: ["The shoes are cheap, but the jacket is expensive."],
+        mistakeWarning: "Không nhầm 'price' (giá tiền) với 'prize' (giải thưởng)!"
+      }
+    ],
+    practice: [
+      { id: "g4_adv_u18_q1", type: "mcq", prompt: "[IOE] How much _____ this pair of shoes cost?", options: ["is", "are", "does", "do"], answer: "does", explanation: "'this pair of shoes' (1 đôi) là số ít và có động từ thường 'cost' nên mượn 'does'." },
+      { id: "g4_adv_u18_q2", type: "mcq", prompt: "[Movers] Từ trái nghĩa với 'expensive' (đắt) là:", options: ["new", "cheap", "small", "nice"], answer: "cheap", explanation: "'cheap' (rẻ) trái nghĩa với 'expensive' (đắt)." },
+      { id: "g4_adv_u18_q3", type: "fill", prompt: "Điền từ có nghĩa là 'khách hàng': c_st_mer (gõ cả từ)", answer: "customer", explanation: "'customer' là khách hàng." },
+      { id: "g4_adv_u18_q4", type: "mcq", prompt: "Khi muốn mặc thử áo ở cửa hàng, em hỏi:", options: ["Can I try on this T-shirt?", "Can I look this T-shirt?", "Can I price this T-shirt?", "Can I size this T-shirt?"], answer: "Can I try on this T-shirt?", explanation: "'try on' nghĩa là mặc thử." },
+      { id: "g4_adv_u18_q5", type: "fill", prompt: "Hoàn thành câu: What is the _____ of these jeans? (giá cả)", answer: "price", explanation: "'price' là giá cả." }
+    ]
+  },
+  {
+    id: "unit19",
+    title: "Unit 19 (Nâng cao): Movers & IOE - Adverbs & Wildlife",
+    description: "Phân biệt Trạng từ bất quy tắc (good -> well, fast -> fast, hard -> hard) và từ vựng động vật hoang dã.",
+    vocab: [
+      { word: "fast", pos: "tính từ / trạng từ", ipa: "/fɑːst/", meaning: "nhanh", example: "Cheetahs can run very fast.", exampleVi: "Báo đốm có thể chạy rất nhanh." },
+      { word: "slowly", pos: "trạng từ", ipa: "/ˈsləʊli/", meaning: "một cách chậm chạp", example: "Turtles walk slowly.", exampleVi: "Rùa đi chậm chạp." },
+      { word: "gracefully", pos: "trạng từ", ipa: "/ˈɡreɪsfəli/", meaning: "một cách duyên dáng, uyển chuyển", example: "Swans swim gracefully on the lake.", exampleVi: "Thiên nga bơi uyển chuyển trên hồ." },
+      { word: "cheetah", pos: "danh từ", ipa: "/ˈtʃiːtə/", meaning: "báo săn (chạy nhanh nhất)", example: "The cheetah is the fastest animal on land.", exampleVi: "Báo săn là loài vật chạy nhanh nhất trên cạn." },
+      { word: "whale", pos: "danh từ", ipa: "/weɪl/", meaning: "cá voi", example: "Blue whales are huge.", exampleVi: "Cá voi xanh rất khổng lồ." },
+      { word: "huge", pos: "tính từ", ipa: "/hjuːdʒ/", meaning: "khổng lồ, to lớn", example: "An elephant is huge.", exampleVi: "Con voi rất khổng lồ." }
+    ],
+    grammar: [
+      {
+        title: "3 trạng từ BẤT QUY TẮC cực hay ra thi: well, fast, hard",
+        explanation: "- good -> well (KHÔNG có 'goodly'!)\n- fast -> fast (KHÔNG có 'fastly'!)\n- hard -> hard (chăm chỉ/mạnh - KHÔNG dùng 'hardly' vì 'hardly' nghĩa là hiếm khi)",
+        formula: "run fast | work hard | sing well",
+        examples: ["Lions run fast.", "Parrots speak well."],
+        mistakeWarning: "Bẫy kinh điển IOE & Movers: chọn 'fastly' hoặc 'goodly' -> SAI hoàn toàn!"
+      },
+      {
+        title: "So sánh nhất cơ bản: 'the fastest / the biggest'",
+        explanation: "The cheetah is the fastest land animal.",
+        formula: "the + [tính từ ngắn]-est",
+        examples: ["The blue whale is the biggest animal."],
+        mistakeWarning: "Nhớ có 'the' trước tính từ so sánh nhất."
+      }
+    ],
+    practice: [
+      { id: "g4_adv_u19_q1", type: "mcq", prompt: "[IOE] Chọn đáp án đúng: Cheetahs can run very _____.", options: ["fastly", "fast", "goodly", "quick"], answer: "fast", explanation: "Trạng từ của 'fast' vẫn là 'fast' (không tồn tại từ 'fastly')." },
+      { id: "g4_adv_u19_q2", type: "mcq", prompt: "[Movers] Loài động vật lớn nhất dưới đại dương là:", options: ["hippo", "crocodile", "whale", "cheetah"], answer: "whale", explanation: "'whale' (cá voi) là loài vật lớn nhất đại dương." },
+      { id: "g4_adv_u19_q3", type: "fill", prompt: "Điền trạng từ trái nghĩa với 'fast': Turtles move _____.", answer: "slowly", explanation: "'slowly' là một cách chậm chạp." },
+      { id: "g4_adv_u19_q4", type: "mcq", prompt: "Tìm lỗi sai: 'The peacocks dance very goodly.'", options: ["The peacocks", "dance", "very", "goodly"], answer: "goodly", explanation: "Trạng từ của 'good' là 'well' (không có 'goodly')." },
+      { id: "g4_adv_u19_q5", type: "fill", prompt: "Hoàn thành câu: Elephants are _____ animals. (khổng lồ)", answer: "huge", explanation: "'huge' nghĩa là khổng lồ." }
+    ]
+  },
+  {
+    id: "unit20",
+    title: "Unit 20 (Nâng cao): Movers & IOE - Summer Camp & Review",
+    description: "Mở rộng từ vựng trại hè (marshmallows, compass, flashlight, adventure) và tổng ôn kiến thức Lớp 4.",
+    vocab: [
+      { word: "adventure", pos: "danh từ", ipa: "/ədˈventʃə(r)/", meaning: "chuyến phiêu lưu", example: "Summer camp is a great adventure.", exampleVi: "Trại hè là một chuyến phiêu lưu tuyệt vời." },
+      { word: "flashlight", pos: "danh từ", ipa: "/ˈflæʃlaɪt/", meaning: "đèn pin (= torch)", example: "Bring a flashlight when camping.", exampleVi: "Hãy mang theo đèn pin khi đi cắm trại." },
+      { word: "compass", pos: "danh từ", ipa: "/ˈkʌmpəs/", meaning: "la bàn", example: "A compass helps us find the way.", exampleVi: "La bàn giúp chúng ta tìm đường." },
+      { word: "roast", pos: "động từ", ipa: "/rəʊst/", meaning: "nướng (trên lửa)", example: "We roast marshmallows over the campfire.", exampleVi: "Chúng tớ nướng kẹo dẻo trên lửa trại." },
+      { word: "teamwork", pos: "danh từ", ipa: "/ˈtiːmwɜːk/", meaning: "làm việc nhóm", example: "Tug of war teaches us teamwork.", exampleVi: "Trò kéo co dạy chúng ta tinh thần đồng đội." },
+      { word: "exciting", pos: "tính từ", ipa: "/ɪkˈsaɪtɪŋ/", meaning: "thú vị, hào hứng", example: "The summer camp was exciting.", exampleVi: "Trại hè thật hào hứng." }
+    ],
+    grammar: [
+      {
+        title: "Tổng ôn 3 thì đã học ở Lớp 4",
+        explanation: "1. Hiện tại đơn (every day, on Mondays): S + V / V-s/es.\n2. Hiện tại tiếp diễn (now, Look!): S + am/is/are + V-ing.\n3. Quá khứ đơn với tobe (yesterday, last week): S + was/were.",
+        formula: "every day -> V/Vs | now -> am/is/are + V-ing | yesterday -> was/were",
+        examples: ["Yesterday I was at camp, and now I am telling a story."],
+        mistakeWarning: "Luôn tìm từ chỉ thời gian (yesterday, now, every day) để chọn đúng thì!"
+      },
+      {
+        title: "Phân biệt 'exciting' (cho sự vật/hoạt động) và 'excited' (cho cảm xúc người)",
+        explanation: "The camp is exciting. I am excited about the camp.",
+        formula: "Vật/Hoạt động -> -ing (exciting) | Người -> -ed (excited)",
+        examples: ["Playing tug of war is exciting."],
+        mistakeWarning: "Không viết 'I am exciting' khi nói về cảm xúc của bản thân!"
+      }
+    ],
+    practice: [
+      { id: "g4_adv_u20_q1", type: "mcq", prompt: "[IOE] Chọn đáp án đúng: Look! The children _____ up a tent now.", options: ["put", "puts", "are putting", "were putting"], answer: "are putting", explanation: "Có 'Look!' và 'now' -> Hiện tại tiếp diễn 'are putting'." },
+      { id: "g4_adv_u20_q2", type: "mcq", prompt: "[Movers] Dụng cụ nào giúp xác định phương hướng (Đông, Tây, Nam, Bắc)?", options: ["flashlight", "compass", "campfire", "tent"], answer: "compass", explanation: "'compass' là cái la bàn." },
+      { id: "g4_adv_u20_q3", type: "fill", prompt: "Điền từ có nghĩa là 'chuyến phiêu lưu': adv_nt_re (gõ cả từ)", answer: "adventure", explanation: "'adventure' là chuyến phiêu lưu." },
+      { id: "g4_adv_u20_q4", type: "mcq", prompt: "Where _____ you yesterday afternoon? — I was at the summer camp.", options: ["are", "was", "were", "do"], answer: "were", explanation: "Có 'yesterday' (quá khứ) và chủ ngữ 'you' -> dùng 'were'." },
+      { id: "g4_adv_u20_q5", type: "fill", prompt: "Hoàn thành câu: Tug of war is an _____ game! (thú vị, hào hứng)", answer: "exciting", explanation: "Miêu tả trò chơi (sự vật) dùng tính từ đuôi -ing: 'exciting'." }
+    ]
+  }
+);
