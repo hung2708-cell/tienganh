@@ -8,7 +8,8 @@
     DAILY: "eng19_daily_v1",
     SRS: "eng19_srs_v1",
     MATCH_BEST: "eng19_match_best_v1",
-    SPEECH_RATE: "eng19_speech_rate_v1"
+    SPEECH_RATE: "eng19_speech_rate_v1",
+    REWARDS: "eng19_rewards_v1"
   };
 
   const DEFAULT_SPEECH_RATE = 0.8;
@@ -52,6 +53,52 @@
     goalCelebrationBanner: document.getElementById("goalCelebrationBanner"),
     closeCelebrationBtn: document.getElementById("closeCelebrationBtn"),
     openStatsBtn: document.getElementById("openStatsBtn"),
+    openRewardShopBtn: document.getElementById("openRewardShopBtn"),
+    openExamBtn: document.getElementById("openExamBtn"),
+    rewardShopModal: document.getElementById("rewardShopModal"),
+    closeRewardShopBtn: document.getElementById("closeRewardShopBtn"),
+    closeRewardShopFooterBtn: document.getElementById("closeRewardShopFooterBtn"),
+    rewardAvailableStars: document.getElementById("rewardAvailableStars"),
+    rewardItemsList: document.getElementById("rewardItemsList"),
+    rewardFormTitle: document.getElementById("rewardFormTitle"),
+    rewardNameInput: document.getElementById("rewardNameInput"),
+    rewardCostInput: document.getElementById("rewardCostInput"),
+    saveRewardItemBtn: document.getElementById("saveRewardItemBtn"),
+    cancelRewardEditBtn: document.getElementById("cancelRewardEditBtn"),
+    rewardHistoryList: document.getElementById("rewardHistoryList"),
+    practiceModeBtns: document.querySelectorAll(".practice-mode-btn"),
+    practiceQuizPane: document.getElementById("practiceQuizPane"),
+    practiceDictationPane: document.getElementById("practiceDictationPane"),
+    practiceBuilderPane: document.getElementById("practiceBuilderPane"),
+    dictationList: document.getElementById("dictationList"),
+    dictationScoreText: document.getElementById("dictationScoreText"),
+    resetDictationBtn: document.getElementById("resetDictationBtn"),
+    builderList: document.getElementById("builderList"),
+    builderScoreText: document.getElementById("builderScoreText"),
+    resetBuilderBtn: document.getElementById("resetBuilderBtn"),
+    examView: document.getElementById("examView"),
+    backFromExamBtn: document.getElementById("backFromExamBtn"),
+    examSetupBox: document.getElementById("examSetupBox"),
+    examGradeSelect: document.getElementById("examGradeSelect"),
+    examModeSelect: document.getElementById("examModeSelect"),
+    examTypeSelect: document.getElementById("examTypeSelect"),
+    examSelectAllUnitsBtn: document.getElementById("examSelectAllUnitsBtn"),
+    examClearUnitsBtn: document.getElementById("examClearUnitsBtn"),
+    examUnitsChecklist: document.getElementById("examUnitsChecklist"),
+    startExamBtn: document.getElementById("startExamBtn"),
+    examRunBox: document.getElementById("examRunBox"),
+    examAnsweredText: document.getElementById("examAnsweredText"),
+    examTimerClock: document.getElementById("examTimerClock"),
+    submitExamBtn: document.getElementById("submitExamBtn"),
+    examQuestionsList: document.getElementById("examQuestionsList"),
+    examResultBox: document.getElementById("examResultBox"),
+    globalSearchInput: document.getElementById("globalSearchInput"),
+    clearSearchBtn: document.getElementById("clearSearchBtn"),
+    searchView: document.getElementById("searchView"),
+    searchSummaryText: document.getElementById("searchSummaryText"),
+    closeSearchViewBtn: document.getElementById("closeSearchViewBtn"),
+    searchResultsGrid: document.getElementById("searchResultsGrid"),
+    filterBarWrap: document.querySelector(".filter-bar-wrap"),
     googleLoginBtn: document.getElementById("googleLoginBtn"),
     googleUserBox: document.getElementById("googleUserBox"),
     googleUserAvatar: document.getElementById("googleUserAvatar"),
@@ -172,7 +219,8 @@
     STORAGE_KEYS.SRS,
     STORAGE_KEYS.MATCH_BEST,
     STORAGE_KEYS.SPEECH_RATE,
-    STORAGE_KEYS.STATE
+    STORAGE_KEYS.STATE,
+    STORAGE_KEYS.REWARDS
   ];
 
   let firebaseAuth = null;
@@ -230,7 +278,34 @@
       matchBest: readJSON(STORAGE_KEYS.MATCH_BEST, {}),
       speechRate: readJSON(STORAGE_KEYS.SPEECH_RATE, DEFAULT_SPEECH_RATE),
       state: readJSON(STORAGE_KEYS.STATE, null),
+      rewards: getRewardsData(),
       updatedAt: Date.now()
+    };
+  }
+
+  function mergeRewardsData(localRew, cloudRew) {
+    const loc = localRew || getDefaultRewardsData();
+    const cld = cloudRew || getDefaultRewardsData();
+    const historyMap = new Map();
+    (Array.isArray(cld.history) ? cld.history : []).forEach((h) => {
+      if (h && h.id) historyMap.set(h.id, h);
+    });
+    (Array.isArray(loc.history) ? loc.history : []).forEach((h) => {
+      if (h && h.id && !historyMap.has(h.id)) historyMap.set(h.id, h);
+    });
+    const mergedHistory = Array.from(historyMap.values()).sort(
+      (a, b) => (b.redeemedAt || 0) - (a.redeemedAt || 0)
+    );
+    const items =
+      Array.isArray(cld.items) && cld.items.length
+        ? cld.items
+        : Array.isArray(loc.items) && loc.items.length
+        ? loc.items
+        : getDefaultRewardsData().items;
+    return {
+      items,
+      spentStars: Math.max(loc.spentStars || 0, cld.spentStars || 0),
+      history: mergedHistory
     };
   }
 
@@ -384,6 +459,10 @@
             readJSON(STORAGE_KEYS.MATCH_BEST, {}),
             cloudData.matchBest
           );
+          const mergedRewards = mergeRewardsData(
+            getRewardsData(),
+            cloudData.rewards
+          );
 
           isApplyingCloudSync = true;
           try {
@@ -392,6 +471,7 @@
             writeJSON(STORAGE_KEYS.MISTAKES, mergedMistakes);
             writeJSON(STORAGE_KEYS.SRS, mergedSrs);
             writeJSON(STORAGE_KEYS.MATCH_BEST, mergedMatchBest);
+            writeJSON(STORAGE_KEYS.REWARDS, mergedRewards);
             if (cloudData.speechRate) {
               writeJSON(STORAGE_KEYS.SPEECH_RATE, cloudData.speechRate);
             }
@@ -507,6 +587,40 @@
     return Object.values(map).reduce((sum, rec) => sum + (rec && rec.stars ? rec.stars : 0), 0);
   }
 
+  function getDefaultRewardsData() {
+    return {
+      items: [
+        { id: "rew_1", title: "📺 30 phút xem hoạt hình / giải trí", cost: 50 },
+        { id: "rew_2", title: "🍦 1 món ăn vặt yêu thích", cost: 100 },
+        { id: "rew_3", title: "📚 1 cuốn truyện tranh / đồ chơi nhỏ", cost: 300 }
+      ],
+      spentStars: 0,
+      history: []
+    };
+  }
+
+  function getRewardsData() {
+    const data = readJSON(STORAGE_KEYS.REWARDS, null);
+    if (!data || !Array.isArray(data.items)) {
+      return getDefaultRewardsData();
+    }
+    return {
+      items: data.items,
+      spentStars: Number(data.spentStars) || 0,
+      history: Array.isArray(data.history) ? data.history : []
+    };
+  }
+
+  function saveRewardsData(data) {
+    writeJSON(STORAGE_KEYS.REWARDS, data);
+    updateHeaderStats();
+  }
+
+  function getAvailableStars() {
+    const spent = getRewardsData().spentStars || 0;
+    return Math.max(0, getTotalStars() - spent);
+  }
+
   function calculateStreak() {
     const daily = getDailyMap();
     const today = new Date();
@@ -539,7 +653,10 @@
 
   function updateHeaderStats() {
     if (els.totalStarsCount) {
-      els.totalStarsCount.textContent = String(getTotalStars());
+      els.totalStarsCount.textContent = String(getAvailableStars());
+    }
+    if (els.rewardAvailableStars) {
+      els.rewardAvailableStars.textContent = String(getAvailableStars());
     }
     if (els.streakDaysCount) {
       els.streakDaysCount.textContent = String(calculateStreak());
@@ -861,6 +978,8 @@
     renderVocab(unit.vocab || []);
     renderGrammar(unit.grammar || []);
     renderPractice(unit.practice || []);
+    renderDictation(unit.vocab || []);
+    renderSentenceBuilder(unit.vocab || []);
     renderMatchGame(unit.vocab || []);
   }
 
@@ -1201,7 +1320,7 @@
     return `${word} (nhấn sau '${afterStress.slice(0, 3)}...')`;
   }
 
-  function createVocabCard(item) {
+  function createVocabCard(item, sourceLabel) {
     const card = document.createElement("article");
     card.className = "vocab-card";
     const srsLevel = getWordSrsLevel(item.word);
@@ -1211,6 +1330,7 @@
     const stressHint = getStressHint(item);
 
     card.innerHTML = `
+      ${sourceLabel ? `<div class="vocab-source-badge">📍 ${escapeHtml(sourceLabel)}</div>` : ""}
       <div class="vocab-emoji-hero">
         <span aria-hidden="true">${emoji}</span>
         <div class="vocab-badges">
@@ -1523,6 +1643,305 @@
         }
       });
       els.practiceList.appendChild(card);
+    });
+  }
+
+  // Step 3 Mode Switcher (Quiz | Dictation | Sentence Builder)
+  function switchPracticeMode(pmode) {
+    if (els.practiceModeBtns) {
+      els.practiceModeBtns.forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.pmode === pmode);
+      });
+    }
+    if (els.practiceQuizPane) els.practiceQuizPane.classList.toggle("hidden", pmode !== "quiz");
+    if (els.practiceDictationPane) els.practiceDictationPane.classList.toggle("hidden", pmode !== "dictation");
+    if (els.practiceBuilderPane) els.practiceBuilderPane.classList.toggle("hidden", pmode !== "builder");
+  }
+
+  function normalizeEnglishSentence(str) {
+    return String(str || "")
+      .toLowerCase()
+      .replace(/[.,?!;:"“”‘’]/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  // Step 3A: Dictation (Nghe chép chính tả)
+  function renderDictation(vocabList) {
+    if (!els.dictationList) return;
+    els.dictationList.innerHTML = "";
+
+    const pool = [];
+    (vocabList || []).forEach((v) => {
+      if (v.word) {
+        pool.push({
+          text: v.word.trim(),
+          meaning: v.meaning || "",
+          kind: "Từ vựng"
+        });
+      }
+      if (v.example) {
+        const wordsCount = v.example.trim().split(/\s+/).length;
+        if (wordsCount >= 2 && wordsCount <= 8) {
+          pool.push({
+            text: v.example.trim(),
+            meaning: v.exampleVi || v.meaning || "",
+            kind: "Câu ngắn"
+          });
+        }
+      }
+    });
+
+    const items = shuffleArray(pool).slice(0, 8);
+    if (els.dictationScoreText) {
+      els.dictationScoreText.textContent = `Đúng: 0/${items.length}`;
+    }
+    if (!items.length) {
+      els.dictationList.innerHTML = '<div class="empty-state">Chưa có dữ liệu từ vựng để nghe chép chính tả.</div>';
+      return;
+    }
+
+    let correctCount = 0;
+    items.forEach((item, idx) => {
+      const card = document.createElement("div");
+      card.className = "question-card";
+      let revealCount = 0;
+
+      const buildMaskedHint = (text, count) => {
+        let shown = 0;
+        return text
+          .split("")
+          .map((ch) => {
+            if (/[a-zA-Z0-9]/.test(ch)) {
+              if (shown < count) {
+                shown++;
+                return ch;
+              }
+              return "_";
+            }
+            return ch;
+          })
+          .join(" ");
+      };
+
+      card.innerHTML = `
+        <div class="question-meta">
+          <span>Câu ${idx + 1}/${items.length} • ${escapeHtml(item.kind)}</span>
+          <span>${escapeHtml(item.meaning)}</span>
+        </div>
+        <div class="dictation-actions">
+          <button type="button" class="btn-speak normal btn-dic-play">🔊 Nghe &amp; Gõ lại</button>
+          <button type="button" class="btn-speak slow btn-dic-slow">🐢 Nghe chậm (0.65x)</button>
+          <button type="button" class="btn-secondary btn-dic-hint">💡 Gợi ý</button>
+        </div>
+        <div class="dictation-hint-box hidden"></div>
+        <div class="fill-group">
+          <input type="text" class="fill-input dic-input" placeholder="Gõ lại chính xác từ hoặc câu bạn vừa nghe..." autocomplete="off" />
+          <button type="button" class="btn-primary dic-check-btn">Kiểm tra</button>
+        </div>
+        <div class="feedback-box hidden"></div>
+      `;
+
+      const hintBox = card.querySelector(".dictation-hint-box");
+      const inputEl = card.querySelector(".dic-input");
+      const checkBtn = card.querySelector(".dic-check-btn");
+      const feedbackEl = card.querySelector(".feedback-box");
+
+      card.querySelector(".btn-dic-play").addEventListener("click", () => {
+        speakText(item.text, getPreferredSpeechRate(), card);
+      });
+      card.querySelector(".btn-dic-slow").addEventListener("click", () => {
+        speakText(item.text, 0.65, card);
+      });
+      card.querySelector(".btn-dic-hint").addEventListener("click", () => {
+        revealCount = Math.min(item.text.length, revealCount + 1);
+        hintBox.textContent = buildMaskedHint(item.text, revealCount);
+        hintBox.classList.remove("hidden");
+      });
+
+      const handleCheck = () => {
+        const val = inputEl.value;
+        if (!val.trim()) {
+          inputEl.focus();
+          return;
+        }
+        const isCorrect = normalizeEnglishSentence(val) === normalizeEnglishSentence(item.text);
+        inputEl.disabled = true;
+        checkBtn.disabled = true;
+        inputEl.classList.add(isCorrect ? "correct" : "wrong");
+        recordDailyAnswer(isCorrect);
+
+        if (isCorrect) {
+          correctCount++;
+          if (els.dictationScoreText) {
+            els.dictationScoreText.textContent = `Đúng: ${correctCount}/${items.length}`;
+          }
+          feedbackEl.innerHTML = `<div class="feedback-box correct">✅ <strong>Chính xác!</strong> "${escapeHtml(item.text)}" (${escapeHtml(item.meaning)})</div>`;
+        } else {
+          feedbackEl.innerHTML = `<div class="feedback-box wrong">❌ <strong>Chưa đúng!</strong> Đáp án chuẩn là: <strong>${escapeHtml(item.text)}</strong><br/>Nghĩa: ${escapeHtml(item.meaning)}</div>`;
+        }
+        feedbackEl.classList.remove("hidden");
+      };
+
+      checkBtn.addEventListener("click", handleCheck);
+      inputEl.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") handleCheck();
+      });
+
+      els.dictationList.appendChild(card);
+    });
+  }
+
+  // Step 3B: Sentence Builder (Sắp xếp từ thành câu)
+  function renderSentenceBuilder(vocabList) {
+    if (!els.builderList) return;
+    els.builderList.innerHTML = "";
+
+    const sentences = (vocabList || [])
+      .filter((v) => v.example && v.example.trim().split(/\s+/).length >= 3 && v.example.trim().split(/\s+/).length <= 12)
+      .map((v) => ({
+        sentence: v.example.trim(),
+        vi: v.exampleVi || "",
+        word: v.word || ""
+      }));
+
+    const items = shuffleArray(sentences).slice(0, 6);
+    if (els.builderScoreText) {
+      els.builderScoreText.textContent = `Đúng: 0/${items.length}`;
+    }
+    if (!items.length) {
+      els.builderList.innerHTML = '<div class="empty-state">Chưa có câu ví dụ đủ dài để ghép câu trong bài này.</div>';
+      return;
+    }
+
+    let correctCount = 0;
+    items.forEach((item, idx) => {
+      const cleanTokens = item.sentence
+        .replace(/[.,?!;:"“”‘’]/g, "")
+        .split(/\s+/)
+        .filter(Boolean);
+      let bankTokens = shuffleArray(cleanTokens.map((t, i) => ({ id: i, text: t })));
+      // Ensure shuffled order differs if > 1 distinct word
+      if (cleanTokens.length > 1 && bankTokens.map((x) => x.text).join(" ") === cleanTokens.join(" ")) {
+        bankTokens = [...bankTokens.slice(1), bankTokens[0]];
+      }
+      let answerTokens = [];
+      let checked = false;
+
+      const card = document.createElement("div");
+      card.className = "question-card";
+      card.innerHTML = `
+        <div class="question-meta">
+          <span>Câu ${idx + 1}/${items.length} • Sắp xếp thành câu hoàn chỉnh</span>
+          <button type="button" class="btn-mini sb-listen-btn">🔊 Nghe câu mẫu</button>
+        </div>
+        <div class="question-prompt">Nghĩa tiếng Việt: <em>"${escapeHtml(item.vi || item.word)}"</em></div>
+        <div class="sb-zone-label">Câu bạn đang ghép (chạm vào từ để bỏ xuống):</div>
+        <div class="sb-answer-zone"></div>
+        <div class="sb-zone-label">Kho từ (chạm vào từng từ theo đúng thứ tự):</div>
+        <div class="sb-bank-zone"></div>
+        <div class="dictation-actions">
+          <button type="button" class="btn-secondary sb-reset-btn">🔄 Xếp lại</button>
+          <button type="button" class="btn-primary sb-check-btn">Kiểm tra</button>
+        </div>
+        <div class="feedback-box hidden"></div>
+      `;
+
+      const answerZone = card.querySelector(".sb-answer-zone");
+      const bankZone = card.querySelector(".sb-bank-zone");
+      const resetBtn = card.querySelector(".sb-reset-btn");
+      const checkBtn = card.querySelector(".sb-check-btn");
+      const feedbackEl = card.querySelector(".feedback-box");
+
+      card.querySelector(".sb-listen-btn").addEventListener("click", () => {
+        speakText(item.sentence, getPreferredSpeechRate(), card);
+      });
+
+      const renderZones = () => {
+        answerZone.innerHTML = "";
+        bankZone.innerHTML = "";
+
+        if (!answerTokens.length) {
+          answerZone.innerHTML = '<span class="sb-placeholder">Chạm các từ bên dưới để đưa lên đây...</span>';
+        } else {
+          answerTokens.forEach((tok) => {
+            const chip = document.createElement("button");
+            chip.type = "button";
+            chip.className = "sb-chip in-answer";
+            chip.textContent = tok.text;
+            chip.disabled = checked;
+            chip.addEventListener("click", () => {
+              if (checked) return;
+              answerTokens = answerTokens.filter((x) => x.id !== tok.id);
+              bankTokens.push(tok);
+              renderZones();
+            });
+            answerZone.appendChild(chip);
+          });
+        }
+
+        if (!bankTokens.length) {
+          bankZone.innerHTML = '<span class="sb-placeholder">Đã chọn hết các từ! Bấm "Kiểm tra" nhé.</span>';
+        } else {
+          bankTokens.forEach((tok) => {
+            const chip = document.createElement("button");
+            chip.type = "button";
+            chip.className = "sb-chip";
+            chip.textContent = tok.text;
+            chip.disabled = checked;
+            chip.addEventListener("click", () => {
+              if (checked) return;
+              bankTokens = bankTokens.filter((x) => x.id !== tok.id);
+              answerTokens.push(tok);
+              renderZones();
+            });
+            bankZone.appendChild(chip);
+          });
+        }
+      };
+
+      resetBtn.addEventListener("click", () => {
+        if (checked) return;
+        bankTokens = shuffleArray([...bankTokens, ...answerTokens]);
+        answerTokens = [];
+        renderZones();
+      });
+
+      checkBtn.addEventListener("click", () => {
+        if (checked) return;
+        if (!answerTokens.length) {
+          alert("Bạn hãy chạm vào các từ bên dưới để ghép thành câu trước nhé!");
+          return;
+        }
+        checked = true;
+        resetBtn.disabled = true;
+        checkBtn.disabled = true;
+        renderZones();
+
+        const userSentence = answerTokens.map((t) => t.text).join(" ");
+        const isCorrect = normalizeEnglishSentence(userSentence) === normalizeEnglishSentence(item.sentence);
+        recordDailyAnswer(isCorrect);
+
+        if (isCorrect) {
+          correctCount++;
+          if (els.builderScoreText) {
+            els.builderScoreText.textContent = `Đúng: ${correctCount}/${items.length}`;
+          }
+          feedbackEl.innerHTML = `<div class="feedback-box correct">✅ <strong>Xuất sắc!</strong> Câu hoàn chỉnh: <strong>${escapeHtml(item.sentence)}</strong></div>`;
+        } else {
+          feedbackEl.innerHTML = `
+            <div class="feedback-box wrong">
+              ❌ <strong>Sai trật tự từ rồi!</strong><br/>
+              Câu đúng là: <strong>${escapeHtml(item.sentence)}</strong><br/>
+              <span>💡 <strong>Giải thích ngữ pháp:</strong> Trong tiếng Anh, câu thường theo trật tự <em>Chủ ngữ + Động từ (+ Tân ngữ / Trạng ngữ)</em>. Đối chiếu với nghĩa tiếng Việt: "${escapeHtml(item.vi)}" để đặt đúng vị trí các từ nhé!</span>
+            </div>
+          `;
+        }
+        feedbackEl.classList.remove("hidden");
+      });
+
+      renderZones();
+      els.builderList.appendChild(card);
     });
   }
 
@@ -1946,6 +2365,7 @@
     els.lessonView.classList.add("hidden");
     els.mistakeView.classList.add("hidden");
     if (els.topicsView) els.topicsView.classList.add("hidden");
+    if (els.examView) els.examView.classList.add("hidden");
     els.srsView.classList.remove("hidden");
     renderSrsView();
   }
@@ -2164,14 +2584,174 @@
     });
   }
 
+  // Global Vocabulary Search (Grades 1-9 SGK + Advanced + Topics)
+  let cachedSearchIndex = null;
+  let searchDebounceTimer = null;
+
+  function stripVietnameseAccents(str) {
+    return String(str || "")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/đ/g, "d")
+      .replace(/Đ/g, "D")
+      .toLowerCase()
+      .trim();
+  }
+
+  function buildGlobalSearchIndex() {
+    if (cachedSearchIndex) return cachedSearchIndex;
+    const entries = [];
+    const seen = new Set();
+
+    const addEntry = (item, sourceLabel) => {
+      if (!item || !item.word) return;
+      const wordNorm = String(item.word).toLowerCase().trim();
+      const meaningNorm = String(item.meaning || "").toLowerCase().trim();
+      const dedupeKey = `${wordNorm}::${meaningNorm}`;
+      if (seen.has(dedupeKey)) return;
+      seen.add(dedupeKey);
+
+      entries.push({
+        item,
+        sourceLabel,
+        wordLower: wordNorm,
+        meaningLower: meaningNorm,
+        meaningAscii: stripVietnameseAccents(meaningNorm)
+      });
+    };
+
+    const allGrades = window.ENGLISH_DATA || {};
+    for (let g = 1; g <= 9; g++) {
+      const gradeObj = allGrades[g];
+      if (!gradeObj) continue;
+      ["global", "advanced"].forEach((modeKey) => {
+        const modeObj = gradeObj[modeKey];
+        if (!modeObj || !Array.isArray(modeObj.units)) return;
+        const modeTag = modeKey === "global" ? "SGK" : "Nâng cao";
+        modeObj.units.forEach((unit) => {
+          if (!unit || !Array.isArray(unit.vocab)) return;
+          const unitShort = String(unit.title || unit.id || "").split(":")[0].trim();
+          const sourceLabel = `Lớp ${g} • ${unitShort} • ${modeTag}`;
+          unit.vocab.forEach((v) => addEntry(v, sourceLabel));
+        });
+      });
+    }
+
+    const topics = Array.isArray(window.ENGLISH_TOPICS) ? window.ENGLISH_TOPICS : [];
+    topics.forEach((topic) => {
+      if (!topic) return;
+      const topicName = String(topic.title || topic.id || "Chủ đề").replace(/^\d+\.\s*/, "");
+      if (Array.isArray(topic.basic)) {
+        topic.basic.forEach((v) => addEntry(v, `Chủ đề: ${topicName} • Cơ bản`));
+      }
+      if (Array.isArray(topic.extended)) {
+        topic.extended.forEach((v) => addEntry(v, `Chủ đề: ${topicName} • Mở rộng`));
+      }
+    });
+
+    cachedSearchIndex = entries;
+    return cachedSearchIndex;
+  }
+
+  function scoreSearchEntry(entry, queryLower, queryAscii) {
+    if (entry.wordLower === queryLower) return 100;
+    if (entry.wordLower.startsWith(queryLower)) return 85;
+    if (entry.meaningLower === queryLower) return 75;
+    if (entry.wordLower.includes(queryLower)) return 60;
+    if (entry.meaningLower.includes(queryLower)) return 45;
+    if (queryAscii && entry.meaningAscii.includes(queryAscii)) return 30;
+    return 0;
+  }
+
+  function clearGlobalSearch() {
+    if (els.globalSearchInput) els.globalSearchInput.value = "";
+    if (els.clearSearchBtn) els.clearSearchBtn.classList.add("hidden");
+    if (els.searchView) els.searchView.classList.add("hidden");
+    if (els.filterBarWrap && state.mainSection === "lessons") {
+      els.filterBarWrap.classList.remove("hidden");
+    }
+    if (state.inReviewMode) {
+      els.mistakeView.classList.remove("hidden");
+    } else if (state.mainSection === "topics" && els.topicsView) {
+      els.topicsView.classList.remove("hidden");
+    } else {
+      els.lessonView.classList.remove("hidden");
+    }
+  }
+
+  function runGlobalSearch(rawQuery) {
+    const trimmed = String(rawQuery || "").trim();
+    if (!trimmed) {
+      clearGlobalSearch();
+      return;
+    }
+
+    if (els.clearSearchBtn) els.clearSearchBtn.classList.remove("hidden");
+    if (els.filterBarWrap) els.filterBarWrap.classList.add("hidden");
+    els.lessonView.classList.add("hidden");
+    if (els.topicsView) els.topicsView.classList.add("hidden");
+    if (els.srsView) els.srsView.classList.add("hidden");
+    if (els.examView) els.examView.classList.add("hidden");
+    els.mistakeView.classList.add("hidden");
+    if (els.searchView) els.searchView.classList.remove("hidden");
+
+    const queryLower = trimmed.toLowerCase();
+    const queryAscii = stripVietnameseAccents(trimmed);
+    const index = buildGlobalSearchIndex();
+
+    const matched = [];
+    for (let i = 0; i < index.length; i++) {
+      const entry = index[i];
+      const rank = scoreSearchEntry(entry, queryLower, queryAscii);
+      if (rank > 0) {
+        matched.push({ entry, rank });
+      }
+    }
+
+    matched.sort((a, b) => b.rank - a.rank || a.entry.wordLower.length - b.entry.wordLower.length);
+
+    const totalFound = matched.length;
+    const topResults = matched.slice(0, 20);
+
+    if (els.searchSummaryText) {
+      if (totalFound === 0) {
+        els.searchSummaryText.textContent = `🔍 Không tìm thấy từ nào khớp với "${trimmed}"`;
+      } else if (totalFound > 20) {
+        els.searchSummaryText.textContent = `🔍 Hiển thị 20 / ${totalFound} kết quả khớp nhất cho "${trimmed}"`;
+      } else {
+        els.searchSummaryText.textContent = `🔍 Tìm thấy ${totalFound} từ vựng cho "${trimmed}"`;
+      }
+    }
+
+    if (!els.searchResultsGrid) return;
+    els.searchResultsGrid.innerHTML = "";
+    if (topResults.length === 0) {
+      els.searchResultsGrid.innerHTML = `
+        <div class="empty-state" style="grid-column: 1 / -1;">
+          Không tìm thấy từ vựng phù hợp. Thử nhập từ ngắn hơn (ví dụ: <strong>book</strong>, <strong>school</strong>, <strong>động vật</strong>) nhé!
+        </div>
+      `;
+      return;
+    }
+
+    topResults.forEach(({ entry }) => {
+      els.searchResultsGrid.appendChild(createVocabCard(entry.item, entry.sourceLabel));
+    });
+  }
+
   function switchMainSection(section) {
     state.mainSection = section;
+    if (els.globalSearchInput) els.globalSearchInput.value = "";
+    if (els.clearSearchBtn) els.clearSearchBtn.classList.add("hidden");
+    if (els.searchView) els.searchView.classList.add("hidden");
+    if (els.filterBarWrap) els.filterBarWrap.classList.toggle("hidden", section === "topics");
     if (els.mainTabLessonsBtn) els.mainTabLessonsBtn.classList.toggle("active", section === "lessons");
     if (els.mainTabTopicsBtn) els.mainTabTopicsBtn.classList.toggle("active", section === "topics");
     if (els.quickNavBar) els.quickNavBar.classList.toggle("hidden", section === "topics");
 
     els.mistakeView.classList.add("hidden");
     if (els.srsView) els.srsView.classList.add("hidden");
+    if (els.examView) els.examView.classList.add("hidden");
 
     if (section === "topics") {
       els.lessonView.classList.add("hidden");
@@ -2202,6 +2782,7 @@
     els.lessonView.classList.add("hidden");
     if (els.srsView) els.srsView.classList.add("hidden");
     if (els.topicsView) els.topicsView.classList.add("hidden");
+    if (els.examView) els.examView.classList.add("hidden");
     els.mistakeView.classList.remove("hidden");
     renderMistakeView();
   }
@@ -2210,6 +2791,7 @@
     state.inReviewMode = false;
     els.mistakeView.classList.add("hidden");
     if (els.srsView) els.srsView.classList.add("hidden");
+    if (els.examView) els.examView.classList.add("hidden");
     if (state.mainSection === "topics" && els.topicsView) {
       els.topicsView.classList.remove("hidden");
     } else {
@@ -2227,6 +2809,431 @@
   }
 
   // Event Listeners
+  // Comprehensive Exam Generator (15m / 45m)
+  let examTimerId = null;
+  let examSession = null;
+
+  function stopExamTimer() {
+    if (examTimerId) {
+      clearInterval(examTimerId);
+      examTimerId = null;
+    }
+  }
+
+  function formatCountdown(sec) {
+    const s = Math.max(0, sec);
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    return `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
+  }
+
+  function renderExamUnitsChecklist() {
+    if (!els.examUnitsChecklist || !els.examGradeSelect || !els.examModeSelect) return;
+    const grade = Number(els.examGradeSelect.value) || 1;
+    const modeChoice = els.examModeSelect.value || "both";
+    const gradeObj = getGradeData(grade);
+    els.examUnitsChecklist.innerHTML = "";
+
+    if (!gradeObj) {
+      els.examUnitsChecklist.innerHTML = '<div class="empty-state">Chưa có dữ liệu cho lớp này.</div>';
+      return;
+    }
+
+    const baseMode = modeChoice === "advanced" ? "advanced" : "global";
+    const units = (gradeObj[baseMode] && gradeObj[baseMode].units) || [];
+    units.forEach((u, idx) => {
+      const label = document.createElement("label");
+      label.className = "exam-unit-chip";
+      const checked = idx < 3 ? "checked" : "";
+      label.innerHTML = `
+        <input type="checkbox" value="${escapeHtml(u.id)}" ${checked} />
+        <span>${escapeHtml(u.title)}</span>
+      `;
+      els.examUnitsChecklist.appendChild(label);
+    });
+  }
+
+  function openExamView() {
+    stopExamTimer();
+    if (els.globalSearchInput) els.globalSearchInput.value = "";
+    if (els.clearSearchBtn) els.clearSearchBtn.classList.add("hidden");
+    if (els.searchView) els.searchView.classList.add("hidden");
+    if (els.filterBarWrap) els.filterBarWrap.classList.add("hidden");
+    els.lessonView.classList.add("hidden");
+    if (els.topicsView) els.topicsView.classList.add("hidden");
+    if (els.srsView) els.srsView.classList.add("hidden");
+    if (els.examView) els.examView.classList.add("hidden");
+    els.mistakeView.classList.add("hidden");
+
+    if (els.examGradeSelect) els.examGradeSelect.value = String(state.grade);
+    if (els.examSetupBox) els.examSetupBox.classList.remove("hidden");
+    if (els.examRunBox) els.examRunBox.classList.add("hidden");
+    if (els.examResultBox) els.examResultBox.classList.add("hidden");
+    if (els.examView) els.examView.classList.remove("hidden");
+
+    renderExamUnitsChecklist();
+  }
+
+  function closeExamView() {
+    stopExamTimer();
+    if (els.examView) els.examView.classList.add("hidden");
+    if (els.filterBarWrap && state.mainSection === "lessons") {
+      els.filterBarWrap.classList.remove("hidden");
+    }
+    if (state.mainSection === "topics" && els.topicsView) {
+      els.topicsView.classList.remove("hidden");
+    } else {
+      els.lessonView.classList.remove("hidden");
+    }
+  }
+
+  function startExamSession() {
+    const grade = Number(els.examGradeSelect.value) || 1;
+    const modeChoice = els.examModeSelect.value || "both";
+    const durationMin = Number(els.examTypeSelect.value) === 45 ? 45 : 15;
+    const targetCount = durationMin === 45 ? 30 : 15;
+
+    const selectedUnitIds = Array.from(
+      els.examUnitsChecklist.querySelectorAll('input[type="checkbox"]:checked')
+    ).map((cb) => cb.value);
+
+    if (!selectedUnitIds.length) {
+      alert("⚠️ Bạn hãy tích chọn ít nhất 1 Unit để tạo đề kiểm tra nhé!");
+      return;
+    }
+
+    const gradeObj = getGradeData(grade) || {};
+    const modesToPull = modeChoice === "both" ? ["global", "advanced"] : [modeChoice];
+    const pool = [];
+
+    modesToPull.forEach((mKey) => {
+      const mData = gradeObj[mKey];
+      if (!mData || !Array.isArray(mData.units)) return;
+      mData.units.forEach((u) => {
+        if (!selectedUnitIds.includes(u.id)) return;
+        (u.practice || []).forEach((q) => {
+          pool.push({
+            ...q,
+            _grade: grade,
+            _mode: mKey,
+            _unitTitle: u.title
+          });
+        });
+      });
+    });
+
+    if (!pool.length) {
+      alert("⚠️ Không tìm thấy câu hỏi nào trong các Unit đã chọn!");
+      return;
+    }
+
+    const chosen = shuffleArray(pool).slice(0, targetCount);
+    examSession = {
+      questions: chosen,
+      answers: {},
+      durationSec: durationMin * 60,
+      remainingSec: durationMin * 60,
+      submitted: false
+    };
+
+    els.examSetupBox.classList.add("hidden");
+    els.examResultBox.classList.add("hidden");
+    els.examRunBox.classList.remove("hidden");
+    els.examAnsweredText.textContent = `0/${chosen.length}`;
+    els.examTimerClock.textContent = formatCountdown(examSession.remainingSec);
+
+    els.examQuestionsList.innerHTML = "";
+    chosen.forEach((q, idx) => {
+      const card = document.createElement("div");
+      card.className = "question-card";
+      card.innerHTML = `
+        <div class="question-meta">
+          <span>Câu ${idx + 1}/${chosen.length} • ${q.type === "mcq" ? "Trắc nghiệm" : "Điền từ"}</span>
+          <span>${escapeHtml(q._unitTitle)} (${q._mode === "global" ? "SGK" : "Nâng cao"})</span>
+        </div>
+        <div class="question-prompt">${escapeHtml(q.prompt)}</div>
+        <div class="question-body"></div>
+      `;
+      const bodyEl = card.querySelector(".question-body");
+
+      const updateCount = () => {
+        const count = Object.values(examSession.answers).filter((v) => String(v || "").trim() !== "").length;
+        els.examAnsweredText.textContent = `${count}/${chosen.length}`;
+      };
+
+      if (q.type === "mcq") {
+        const grid = document.createElement("div");
+        grid.className = "options-grid";
+        (q.options || []).forEach((optText) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "option-btn";
+          btn.textContent = optText;
+          btn.addEventListener("click", () => {
+            if (examSession.submitted) return;
+            grid.querySelectorAll(".option-btn").forEach((b) => b.classList.remove("selected-correct"));
+            btn.classList.add("selected-correct");
+            examSession.answers[idx] = optText;
+            updateCount();
+          });
+          grid.appendChild(btn);
+        });
+        bodyEl.appendChild(grid);
+      } else {
+        const input = document.createElement("input");
+        input.type = "text";
+        input.className = "fill-input";
+        input.placeholder = "Nhập đáp án của bạn...";
+        input.autocomplete = "off";
+        input.addEventListener("input", () => {
+          if (examSession.submitted) return;
+          examSession.answers[idx] = input.value;
+          updateCount();
+        });
+        bodyEl.appendChild(input);
+      }
+
+      els.examQuestionsList.appendChild(card);
+    });
+
+    stopExamTimer();
+    examTimerId = setInterval(() => {
+      if (!examSession || examSession.submitted) return;
+      examSession.remainingSec -= 1;
+      els.examTimerClock.textContent = formatCountdown(examSession.remainingSec);
+      if (examSession.remainingSec <= 0) {
+        submitExamSession(true);
+      }
+    }, 1000);
+  }
+
+  function submitExamSession(autoSubmitted) {
+    if (!examSession || examSession.submitted) return;
+    examSession.submitted = true;
+    stopExamTimer();
+
+    const { questions, answers, durationSec, remainingSec } = examSession;
+    let correctCount = 0;
+    const wrongList = [];
+
+    questions.forEach((q, idx) => {
+      const userAns = String(answers[idx] || "").trim();
+      const isCorrect = userAns !== "" && isAnswerCorrect(q, userAns);
+      if (userAns !== "") {
+        recordDailyAnswer(isCorrect);
+      }
+      if (isCorrect) {
+        correctCount++;
+      } else {
+        wrongList.push({ q, userAns: userAns || "(Bỏ trống)", index: idx + 1 });
+        addMistake({
+          id: q.id,
+          type: q.type,
+          prompt: q.prompt,
+          options: q.options || null,
+          answer: q.answer,
+          acceptableAnswers: q.acceptableAnswers || null,
+          explanation: q.explanation,
+          grade: q._grade,
+          mode: q._mode,
+          unitTitle: q._unitTitle
+        });
+      }
+    });
+
+    const total = questions.length;
+    const score10 = ((correctCount / total) * 10).toFixed(1);
+    const spentSec = Math.max(0, durationSec - Math.max(0, remainingSec));
+
+    els.examRunBox.classList.add("hidden");
+    els.examResultBox.classList.remove("hidden");
+
+    const wrongHtml = wrongList.length
+      ? wrongList
+          .map(
+            (w) => `
+          <div class="exam-wrong-item">
+            <div><strong>Câu ${w.index}:</strong> ${escapeHtml(w.q.prompt)}</div>
+            <div>• Bạn chọn/gõ: <strong style="color:#dc2626;">${escapeHtml(w.userAns)}</strong> | Đáp án đúng: <strong style="color:#16a34a;">${escapeHtml(w.q.answer)}</strong></div>
+            <div>💡 <strong>Giải thích:</strong> ${escapeHtml(w.q.explanation)}</div>
+          </div>
+        `
+          )
+          .join("")
+      : '<div class="empty-state">🎉 Xuất sắc! Bạn làm đúng tất cả 100% câu hỏi trong đề thi!</div>';
+
+    els.examResultBox.innerHTML = `
+      <div class="exam-result-card">
+        <div class="exam-score-hero">
+          <div>${autoSubmitted ? "⏰ Hết giờ — Hệ thống đã tự động nộp bài!" : "🎉 Hoàn thành bài kiểm tra!"}</div>
+          <div class="exam-score-num">${score10} / 10 điểm</div>
+          <div>Đúng <strong>${correctCount}/${total}</strong> câu • Thời gian làm bài: <strong>${formatCountdown(spentSec)}</strong></div>
+          ${wrongList.length ? `<div style="margin-top:6px; font-size:0.86rem; color:#be123c;">📌 Đã tự động lưu ${wrongList.length} câu sai vào mục <strong>"🚨 Câu hay sai"</strong> để con ôn lại.</div>` : ""}
+        </div>
+        <h3 style="margin:0 0 10px;">📋 Chi tiết các câu làm sai (${wrongList.length} câu)</h3>
+        <div>${wrongHtml}</div>
+        <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:14px; flex-wrap:wrap;">
+          <button type="button" id="examRetrySetupBtn" class="btn-secondary">📝 Tạo đề khác</button>
+          <button type="button" id="examDoneBackBtn" class="btn-primary">⬅️ Quay lại bài học</button>
+        </div>
+      </div>
+    `;
+
+    const retryBtn = document.getElementById("examRetrySetupBtn");
+    const doneBtn = document.getElementById("examDoneBackBtn");
+    if (retryBtn) {
+      retryBtn.addEventListener("click", () => {
+        els.examResultBox.classList.add("hidden");
+        els.examSetupBox.classList.remove("hidden");
+      });
+    }
+    if (doneBtn) {
+      doneBtn.addEventListener("click", closeExamView);
+    }
+  }
+
+  // Family Reward Shop Modal
+  let editingRewardId = null;
+
+  function openRewardShop() {
+    if (!els.rewardShopModal) return;
+    editingRewardId = null;
+    resetRewardForm();
+    renderRewardShop();
+    els.rewardShopModal.classList.remove("hidden");
+  }
+
+  function closeRewardShop() {
+    if (!els.rewardShopModal) return;
+    els.rewardShopModal.classList.add("hidden");
+  }
+
+  function resetRewardForm() {
+    editingRewardId = null;
+    if (els.rewardFormTitle) els.rewardFormTitle.textContent = "➕ Phụ huynh thêm phần thưởng mới";
+    if (els.rewardNameInput) els.rewardNameInput.value = "";
+    if (els.rewardCostInput) els.rewardCostInput.value = "";
+    if (els.saveRewardItemBtn) els.saveRewardItemBtn.textContent = "💾 Lưu quà";
+    if (els.cancelRewardEditBtn) els.cancelRewardEditBtn.classList.add("hidden");
+  }
+
+  function renderRewardShop() {
+    const data = getRewardsData();
+    const available = getAvailableStars();
+    if (els.rewardAvailableStars) {
+      els.rewardAvailableStars.textContent = String(available);
+    }
+
+    if (els.rewardItemsList) {
+      els.rewardItemsList.innerHTML = "";
+      if (!data.items.length) {
+        els.rewardItemsList.innerHTML = '<div class="empty-state">Chưa có phần thưởng nào. Phụ huynh hãy thêm ở bên dưới nhé!</div>';
+      } else {
+        data.items.forEach((item) => {
+          const canAfford = available >= item.cost;
+          const card = document.createElement("div");
+          card.className = "reward-item-card";
+          card.innerHTML = `
+            <div>
+              <div class="reward-item-title">${escapeHtml(item.title)}</div>
+              <span class="reward-item-cost">⭐ ${item.cost} sao</span>
+            </div>
+            <div class="reward-item-actions">
+              <button type="button" class="btn-primary btn-redeem-reward" ${canAfford ? "" : "disabled"}>
+                ${canAfford ? "🎁 Đổi quà này" : `Thiếu ${item.cost - available} ⭐`}
+              </button>
+              <button type="button" class="btn-mini btn-edit-reward" title="Sửa phần thưởng">✏️ Sửa</button>
+              <button type="button" class="btn-mini btn-del-reward" title="Xóa phần thưởng">🗑️</button>
+            </div>
+          `;
+
+          card.querySelector(".btn-redeem-reward").addEventListener("click", () => {
+            if (getAvailableStars() < item.cost) return;
+            const ok = window.confirm(`Con muốn dùng ${item.cost} ⭐ để đổi phần thưởng "${item.title}" nhé?`);
+            if (!ok) return;
+            const latest = getRewardsData();
+            latest.spentStars = (latest.spentStars || 0) + Number(item.cost);
+            latest.history.unshift({
+              id: `red_${Date.now()}`,
+              title: item.title,
+              cost: Number(item.cost),
+              redeemedAt: Date.now()
+            });
+            saveRewardsData(latest);
+            renderRewardShop();
+            alert(`🎉 Chúc mừng! Con đã đổi thành công "${item.title}". Hãy khoe với ba mẹ để nhận thưởng nhé!`);
+          });
+
+          card.querySelector(".btn-edit-reward").addEventListener("click", () => {
+            editingRewardId = item.id;
+            if (els.rewardFormTitle) els.rewardFormTitle.textContent = "✏️ Sửa phần thưởng";
+            if (els.rewardNameInput) els.rewardNameInput.value = item.title;
+            if (els.rewardCostInput) els.rewardCostInput.value = String(item.cost);
+            if (els.saveRewardItemBtn) els.saveRewardItemBtn.textContent = "💾 Cập nhật";
+            if (els.cancelRewardEditBtn) els.cancelRewardEditBtn.classList.remove("hidden");
+          });
+
+          card.querySelector(".btn-del-reward").addEventListener("click", () => {
+            const ok = window.confirm(`Xóa phần thưởng "${item.title}" khỏi danh sách?`);
+            if (!ok) return;
+            const latest = getRewardsData();
+            latest.items = latest.items.filter((x) => x.id !== item.id);
+            saveRewardsData(latest);
+            renderRewardShop();
+          });
+
+          els.rewardItemsList.appendChild(card);
+        });
+      }
+    }
+
+    if (els.rewardHistoryList) {
+      if (!data.history.length) {
+        els.rewardHistoryList.innerHTML = '<div class="empty-state">Chưa có lịch sử đổi quà.</div>';
+      } else {
+        els.rewardHistoryList.innerHTML = data.history
+          .slice(0, 20)
+          .map((h) => {
+            const dt = new Date(h.redeemedAt || Date.now());
+            const timeStr = `${String(dt.getDate()).padStart(2, "0")}/${String(dt.getMonth() + 1).padStart(2, "0")}/${dt.getFullYear()} ${String(dt.getHours()).padStart(2, "0")}:${String(dt.getMinutes()).padStart(2, "0")}`;
+            return `
+              <div class="reward-history-item">
+                <div><strong>${escapeHtml(h.title)}</strong> <span style="color:#64748b;">(${timeStr})</span></div>
+                <strong style="color:#be185d;">-${h.cost} ⭐</strong>
+              </div>
+            `;
+          })
+          .join("");
+      }
+    }
+  }
+
+  function saveRewardFormItem() {
+    const title = (els.rewardNameInput && els.rewardNameInput.value.trim()) || "";
+    const cost = Number(els.rewardCostInput && els.rewardCostInput.value);
+    if (!title || !cost || cost < 1) {
+      alert("⚠️ Vui lòng nhập tên phần thưởng và số sao hợp lệ (>= 1).");
+      return;
+    }
+    const data = getRewardsData();
+    if (editingRewardId) {
+      const target = data.items.find((x) => x.id === editingRewardId);
+      if (target) {
+        target.title = title;
+        target.cost = Math.round(cost);
+      }
+    } else {
+      data.items.push({
+        id: `rew_${Date.now()}`,
+        title,
+        cost: Math.round(cost)
+      });
+    }
+    saveRewardsData(data);
+    resetRewardForm();
+    renderRewardShop();
+  }
+
   function bindEvents() {
     if (els.mainTabLessonsBtn) {
       els.mainTabLessonsBtn.addEventListener("click", () => switchMainSection("lessons"));
@@ -2375,6 +3382,7 @@
           localStorage.removeItem(STORAGE_KEYS.MISTAKES);
           localStorage.removeItem(STORAGE_KEYS.SRS);
           localStorage.removeItem(STORAGE_KEYS.MATCH_BEST);
+          localStorage.removeItem(STORAGE_KEYS.REWARDS);
         } catch (err) {
           // Ignore storage errors
         }
@@ -2396,6 +3404,24 @@
       els.googleLogoutBtn.addEventListener("click", handleGoogleLogout);
     }
 
+    if (els.globalSearchInput) {
+      els.globalSearchInput.addEventListener("input", () => {
+        if (searchDebounceTimer) clearTimeout(searchDebounceTimer);
+        searchDebounceTimer = setTimeout(() => {
+          runGlobalSearch(els.globalSearchInput.value);
+        }, 120);
+      });
+    }
+    if (els.clearSearchBtn) {
+      els.clearSearchBtn.addEventListener("click", () => {
+        clearGlobalSearch();
+        if (els.globalSearchInput) els.globalSearchInput.focus();
+      });
+    }
+    if (els.closeSearchViewBtn) {
+      els.closeSearchViewBtn.addEventListener("click", clearGlobalSearch);
+    }
+
     if (els.speedBtns && els.speedBtns.length) {
       els.speedBtns.forEach((btn) => {
         btn.addEventListener("click", () => {
@@ -2403,6 +3429,56 @@
         });
       });
     }
+
+    if (els.practiceModeBtns && els.practiceModeBtns.length) {
+      els.practiceModeBtns.forEach((btn) => {
+        btn.addEventListener("click", () => switchPracticeMode(btn.dataset.pmode));
+      });
+    }
+    if (els.resetDictationBtn) {
+      els.resetDictationBtn.addEventListener("click", () => {
+        const unit = getCurrentUnit();
+        if (unit) renderDictation(unit.vocab || []);
+      });
+    }
+    if (els.resetBuilderBtn) {
+      els.resetBuilderBtn.addEventListener("click", () => {
+        const unit = getCurrentUnit();
+        if (unit) renderSentenceBuilder(unit.vocab || []);
+      });
+    }
+
+    if (els.openExamBtn) els.openExamBtn.addEventListener("click", openExamView);
+    if (els.backFromExamBtn) els.backFromExamBtn.addEventListener("click", closeExamView);
+    if (els.examGradeSelect) els.examGradeSelect.addEventListener("change", renderExamUnitsChecklist);
+    if (els.examModeSelect) els.examModeSelect.addEventListener("change", renderExamUnitsChecklist);
+    if (els.examSelectAllUnitsBtn) {
+      els.examSelectAllUnitsBtn.addEventListener("click", () => {
+        els.examUnitsChecklist.querySelectorAll('input[type="checkbox"]').forEach((cb) => {
+          cb.checked = true;
+        });
+      });
+    }
+    if (els.examClearUnitsBtn) {
+      els.examClearUnitsBtn.addEventListener("click", () => {
+        els.examUnitsChecklist.querySelectorAll('input[type="checkbox"]').forEach((cb) => {
+          cb.checked = false;
+        });
+      });
+    }
+    if (els.startExamBtn) els.startExamBtn.addEventListener("click", startExamSession);
+    if (els.submitExamBtn) els.submitExamBtn.addEventListener("click", () => submitExamSession(false));
+
+    if (els.openRewardShopBtn) els.openRewardShopBtn.addEventListener("click", openRewardShop);
+    if (els.closeRewardShopBtn) els.closeRewardShopBtn.addEventListener("click", closeRewardShop);
+    if (els.closeRewardShopFooterBtn) els.closeRewardShopFooterBtn.addEventListener("click", closeRewardShop);
+    if (els.rewardShopModal) {
+      els.rewardShopModal.addEventListener("click", (e) => {
+        if (e.target === els.rewardShopModal) closeRewardShop();
+      });
+    }
+    if (els.saveRewardItemBtn) els.saveRewardItemBtn.addEventListener("click", saveRewardFormItem);
+    if (els.cancelRewardEditBtn) els.cancelRewardEditBtn.addEventListener("click", resetRewardForm);
 
     if (isSpeechSupported() && window.speechSynthesis.onvoiceschanged !== undefined) {
       window.speechSynthesis.onvoiceschanged = () => {

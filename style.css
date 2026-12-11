@@ -169,6 +169,105 @@ body {
   border-top: 1px solid #f1f5f9;
 }
 
+/* Global Vocabulary Search Bar & Results */
+.global-search-wrap {
+  margin-bottom: 10px;
+}
+
+.global-search-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: var(--bg-card);
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 4px 10px;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.global-search-box:focus-within {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.search-icon {
+  font-size: 1.05rem;
+  margin-right: 8px;
+  flex-shrink: 0;
+}
+
+.global-search-input {
+  width: 100%;
+  border: none;
+  background: transparent;
+  padding: 8px 4px;
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--text-main);
+  outline: none;
+  font-family: inherit;
+}
+
+.global-search-input::placeholder {
+  color: #94a3b8;
+  font-weight: 500;
+}
+
+.clear-search-btn {
+  border: none;
+  background: #e2e8f0;
+  color: var(--text-main);
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-left: 6px;
+}
+
+.clear-search-btn:hover {
+  background: #cbd5e1;
+}
+
+.search-results-banner {
+  background: linear-gradient(135deg, #eff6ff 0%, #f8fafc 100%);
+  border: 1px solid #bfdbfe;
+  border-radius: var(--radius);
+  padding: 10px 14px;
+  margin-bottom: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.search-summary-text {
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--primary-dark);
+}
+
+.vocab-source-badge {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1d4ed8;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
 /* Sleek 1-Row Filter Bar */
 .filter-bar-wrap {
   background: var(--bg-card);
@@ -1837,4 +1936,446 @@ body {
 
 .topic-practice-panel {
   margin-bottom: 16px;
+}
+
+/* Header Reward & Exam Pills */
+.btn-reward-shop {
+  min-height: 30px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1.5px solid #f9a8d4;
+  background: #fdf2f8;
+  color: #be185d;
+  font-weight: 700;
+  font-size: 0.78rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease;
+}
+
+.btn-reward-shop:hover {
+  background: #fce7f3;
+}
+
+.btn-exam {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  background: #eef2ff;
+  color: #4338ca;
+  border: 1.5px solid #a5b4fc;
+  border-radius: 999px;
+  padding: 5px 10px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease;
+}
+
+.btn-exam:hover {
+  background: #e0e7ff;
+}
+
+/* Step 3 Practice Mode Switcher, Dictation & Sentence Builder */
+.practice-mode-bar {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 6px;
+  margin-bottom: 12px;
+  background: #e2e8f0;
+  padding: 4px;
+  border-radius: 12px;
+}
+
+@media (min-width: 600px) {
+  .practice-mode-bar {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.practice-mode-btn {
+  min-height: 40px;
+  padding: 8px 10px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.practice-mode-btn.active {
+  background: #ffffff;
+  color: var(--primary);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+}
+
+.dictation-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.dictation-hint-box {
+  background: #fefce8;
+  border: 1px dashed #eab308;
+  color: #854d0e;
+  border-radius: 10px;
+  padding: 8px 12px;
+  margin-bottom: 10px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.sb-zone-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.sb-answer-zone {
+  min-height: 54px;
+  padding: 10px;
+  border: 2px dashed #93c5fd;
+  border-radius: 12px;
+  background: #f8fbff;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+  align-items: center;
+}
+
+.sb-bank-zone {
+  min-height: 48px;
+  padding: 10px;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  background: #f8fafc;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+  align-items: center;
+}
+
+.sb-chip {
+  min-height: 38px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  border: 1.5px solid #bfdbfe;
+  background: #ffffff;
+  color: var(--primary-dark);
+  font-size: 0.94rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgba(15, 23, 42, 0.05);
+  transition: transform 0.1s ease, background-color 0.15s ease;
+}
+
+.sb-chip:hover {
+  background: #eff6ff;
+  transform: translateY(-1px);
+}
+
+.sb-chip.in-answer {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+}
+
+.sb-placeholder {
+  color: #94a3b8;
+  font-size: 0.86rem;
+  font-style: italic;
+}
+
+/* Comprehensive Exam View */
+.exam-banner {
+  background: linear-gradient(135deg, #eef2ff 0%, #eff6ff 100%);
+  border: 1px solid #c7d2fe;
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  margin-bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+@media (min-width: 680px) {
+  .exam-banner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.exam-banner h2 {
+  margin: 0 0 4px;
+  font-size: 1.2rem;
+  color: #3730a3;
+}
+
+.exam-banner p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.exam-setup-card {
+  background: var(--bg-card);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: var(--shadow);
+}
+
+.exam-setup-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+@media (min-width: 680px) {
+  .exam-setup-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.exam-units-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.exam-unit-tools {
+  display: flex;
+  gap: 6px;
+}
+
+.btn-mini {
+  border: 1px solid var(--border);
+  background: #f8fafc;
+  color: var(--text-main);
+  border-radius: 8px;
+  padding: 4px 10px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-mini:hover {
+  background: #e2e8f0;
+}
+
+.exam-units-checklist {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  gap: 8px;
+  max-height: 240px;
+  overflow-y: auto;
+  padding: 10px;
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 14px;
+}
+
+.exam-unit-chip {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 10px;
+  background: #ffffff;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.exam-unit-chip input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--primary);
+}
+
+.exam-start-row {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.exam-timer-bar {
+  position: sticky;
+  top: 76px;
+  z-index: 40;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  border: 1.5px solid #c7d2fe;
+  border-radius: 14px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  box-shadow: var(--shadow);
+}
+
+.exam-timer-stats {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.exam-clock {
+  color: #dc2626;
+}
+
+.exam-result-card {
+  background: var(--bg-card);
+  border: 2px solid #bfdbfe;
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow);
+}
+
+.exam-score-hero {
+  text-align: center;
+  padding: 14px;
+  background: linear-gradient(135deg, #eff6ff 0%, #f0fdf4 100%);
+  border-radius: 12px;
+  margin-bottom: 14px;
+}
+
+.exam-score-num {
+  font-size: 2.2rem;
+  font-weight: 900;
+  color: var(--primary);
+}
+
+.exam-wrong-item {
+  background: #fff1f2;
+  border-left: 4px solid #dc2626;
+  border-radius: 0 10px 10px 0;
+  padding: 12px;
+  margin-bottom: 10px;
+  font-size: 0.92rem;
+}
+
+/* Family Reward Shop Modal */
+.reward-balance-banner {
+  background: linear-gradient(135deg, #fefce8 0%, #fdf2f8 100%);
+  border: 1.5px solid #fde047;
+  border-radius: 14px;
+  padding: 12px 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.reward-balance-value {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #854d0e;
+}
+
+.reward-parent-note {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.reward-items-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+@media (min-width: 560px) {
+  .reward-items-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.reward-item-card {
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 12px;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.reward-item-title {
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.reward-item-cost {
+  display: inline-block;
+  background: #fef9c3;
+  color: #854d0e;
+  font-weight: 800;
+  font-size: 0.84rem;
+  padding: 2px 9px;
+  border-radius: 999px;
+  margin-top: 4px;
+}
+
+.reward-item-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.reward-form-box {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.reward-form-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.reward-cost-input {
+  max-width: 150px;
+}
+
+.reward-history-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #f8fafc;
+  margin-bottom: 6px;
+  font-size: 0.86rem;
 }

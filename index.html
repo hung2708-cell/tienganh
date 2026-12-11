@@ -32,7 +32,8 @@
           </div>
 
           <div class="stats-bar" aria-label="Thống kê học tập nhanh">
-            <span class="stat-pill" title="Tổng số sao tích lũy">⭐ <strong id="totalStarsCount">0</strong></span>
+            <span class="stat-pill" title="Số sao hiện có">⭐ <strong id="totalStarsCount">0</strong></span>
+            <button id="openRewardShopBtn" class="btn-reward-shop" type="button" title="Cửa hàng đổi quà gia đình">🎁 <span class="hide-xs">Đổi quà</span></button>
             <span class="stat-pill streak" title="Chuỗi giữ lửa">🔥 <strong id="streakDaysCount">0</strong><span class="hide-xs"> ngày</span></span>
             <button id="openStatsBtn" class="btn-stats" type="button" title="Bảng thành tích">📊 <span class="hide-xs">Thành tích</span></button>
           </div>
@@ -64,6 +65,9 @@
             <span>🚨 Câu hay sai</span>
             <span id="mistakeCountBadge" class="badge-count">0</span>
           </button>
+          <button id="openExamBtn" class="btn-pill btn-exam" type="button" title="Tạo đề kiểm tra tổng hợp 15 phút hoặc 45 phút">
+            <span>📝 Thi thử / Kiểm tra</span>
+          </button>
         </div>
 
         <div class="speech-speed-bar" role="group" aria-label="Tốc độ đọc tiếng Anh">
@@ -90,6 +94,22 @@
         <button id="closeCelebrationBtn" type="button" class="btn-close-mini" aria-label="Đóng thông báo">✕</button>
       </div>
     </header>
+
+    <!-- Global Vocabulary Search Bar -->
+    <section class="global-search-wrap" aria-label="Tìm kiếm từ vựng">
+      <div class="global-search-box">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input
+          type="search"
+          id="globalSearchInput"
+          class="global-search-input"
+          placeholder="Tra nhanh từ tiếng Anh hoặc tiếng Việt... (VD: elephant, đồng phục)"
+          autocomplete="off"
+          aria-label="Tra nhanh từ tiếng Anh hoặc tiếng Việt"
+        />
+        <button type="button" id="clearSearchBtn" class="clear-search-btn hidden" aria-label="Xóa từ khóa">✕</button>
+      </div>
+    </section>
 
     <!-- Sleek 1-Row Lesson Filter Bar (with mobile collapse toggle) -->
     <section class="filter-bar-wrap" aria-label="Bộ lọc chọn bài">
@@ -134,6 +154,15 @@
 
     <!-- Main Content Area -->
     <main class="main-content">
+      <!-- Global Search Results View -->
+      <section id="searchView" class="hidden" aria-live="polite">
+        <div class="search-results-banner">
+          <div id="searchSummaryText" class="search-summary-text">🔍 Kết quả tìm kiếm</div>
+          <button id="closeSearchViewBtn" class="btn-secondary" type="button">✕ Quay lại bài học</button>
+        </div>
+        <div id="searchResultsGrid" class="vocab-grid"></div>
+      </section>
+
       <!-- Normal Lesson View -->
       <section id="lessonView">
         <div class="lesson-banner">
@@ -193,15 +222,47 @@
 
         <!-- Tab 3: Practice & Instant Error Correction -->
         <section id="tabPractice" class="tab-panel" role="tabpanel" aria-labelledby="tabBtnPractice">
-          <div class="practice-header">
-            <div class="practice-stats">
-              <span>Đúng: <strong id="practiceCorrectCount">0</strong>/<strong id="practiceTotalCount">0</strong></span>
-              <span class="stat-sep">•</span>
-              <span id="practiceStatusHint">Chọn hoặc điền đáp án để kiểm tra ngay tại chỗ</span>
-            </div>
-            <button id="resetPracticeBtn" class="btn-secondary" type="button">🔄 Làm lại bài này</button>
+          <div class="practice-mode-bar" role="group" aria-label="Dạng bài luyện tập">
+            <button type="button" class="practice-mode-btn active" data-pmode="quiz">📝 Trắc nghiệm &amp; Điền từ</button>
+            <button type="button" class="practice-mode-btn" data-pmode="dictation">🎧 Nghe chép chính tả</button>
+            <button type="button" class="practice-mode-btn" data-pmode="builder">🧩 Sắp xếp câu</button>
           </div>
-          <div id="practiceList" class="practice-list"></div>
+
+          <div id="practiceQuizPane">
+            <div class="practice-header">
+              <div class="practice-stats">
+                <span>Đúng: <strong id="practiceCorrectCount">0</strong>/<strong id="practiceTotalCount">0</strong></span>
+                <span class="stat-sep">•</span>
+                <span id="practiceStatusHint">Chọn hoặc điền đáp án để kiểm tra ngay tại chỗ</span>
+              </div>
+              <button id="resetPracticeBtn" class="btn-secondary" type="button">🔄 Làm lại bài này</button>
+            </div>
+            <div id="practiceList" class="practice-list"></div>
+          </div>
+
+          <div id="practiceDictationPane" class="hidden">
+            <div class="practice-header">
+              <div class="practice-stats">
+                <span>🎧 Nghe &amp; Gõ lại từ/câu trong bài</span>
+                <span class="stat-sep">•</span>
+                <span id="dictationScoreText">Đúng: 0/0</span>
+              </div>
+              <button id="resetDictationBtn" class="btn-secondary" type="button">🔀 Đổi bộ câu mới</button>
+            </div>
+            <div id="dictationList" class="practice-list"></div>
+          </div>
+
+          <div id="practiceBuilderPane" class="hidden">
+            <div class="practice-header">
+              <div class="practice-stats">
+                <span>🧩 Chạm từng từ để ghép thành câu đúng</span>
+                <span class="stat-sep">•</span>
+                <span id="builderScoreText">Đúng: 0/0</span>
+              </div>
+              <button id="resetBuilderBtn" class="btn-secondary" type="button">🔀 Xáo trộn lại</button>
+            </div>
+            <div id="builderList" class="practice-list"></div>
+          </div>
         </section>
 
         <!-- Tab 4: Mini-Game Match Cards -->
@@ -309,6 +370,78 @@
         </div>
         <div id="mistakeList" class="practice-list"></div>
       </section>
+
+      <!-- Comprehensive Exam View (15m / 45m) -->
+      <section id="examView" class="hidden">
+        <div class="exam-banner">
+          <div>
+            <h2>📝 Tạo Đề Kiểm Tra Tổng Hợp</h2>
+            <p>Chọn nhiều Unit để ôn thi giữa kỳ / cuối kỳ với đồng hồ đếm ngược và chấm điểm thang 10.</p>
+          </div>
+          <button id="backFromExamBtn" class="btn-primary" type="button">⬅️ Quay lại bài học</button>
+        </div>
+
+        <div id="examSetupBox" class="exam-setup-card">
+          <div class="exam-setup-grid">
+            <div class="nav-group">
+              <label for="examGradeSelect">1. Chọn Lớp</label>
+              <select id="examGradeSelect" class="nav-select">
+                <option value="1">Lớp 1</option>
+                <option value="2">Lớp 2</option>
+                <option value="3">Lớp 3</option>
+                <option value="4">Lớp 4</option>
+                <option value="5">Lớp 5</option>
+                <option value="6">Lớp 6</option>
+                <option value="7">Lớp 7</option>
+                <option value="8">Lớp 8</option>
+                <option value="9">Lớp 9</option>
+              </select>
+            </div>
+            <div class="nav-group">
+              <label for="examModeSelect">2. Chương trình</label>
+              <select id="examModeSelect" class="nav-select">
+                <option value="both">Trộn cả SGK &amp; Nâng cao</option>
+                <option value="global">Chỉ SGK Global Success</option>
+                <option value="advanced">Chỉ Nâng cao</option>
+              </select>
+            </div>
+            <div class="nav-group">
+              <label for="examTypeSelect">3. Thời gian &amp; Số câu</label>
+              <select id="examTypeSelect" class="nav-select">
+                <option value="15">Đề 15 phút (15 câu)</option>
+                <option value="45">Đề 45 phút (30 câu)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="exam-units-header">
+            <span class="nav-label">4. Tích chọn các Unit muốn kiểm tra:</span>
+            <div class="exam-unit-tools">
+              <button type="button" id="examSelectAllUnitsBtn" class="btn-mini">Chọn tất cả</button>
+              <button type="button" id="examClearUnitsBtn" class="btn-mini">Bỏ chọn</button>
+            </div>
+          </div>
+          <div id="examUnitsChecklist" class="exam-units-checklist"></div>
+
+          <div class="exam-start-row">
+            <button type="button" id="startExamBtn" class="btn-primary">🚀 Bắt đầu làm bài thi</button>
+          </div>
+        </div>
+
+        <div id="examRunBox" class="hidden">
+          <div class="exam-timer-bar">
+            <div class="exam-timer-stats">
+              <span>📋 Đã làm: <strong id="examAnsweredText">0/15</strong></span>
+              <span class="stat-sep">•</span>
+              <span class="exam-clock">⏱️ Còn lại: <strong id="examTimerClock">15:00</strong></span>
+            </div>
+            <button type="button" id="submitExamBtn" class="btn-primary">📩 Nộp bài ngay</button>
+          </div>
+          <div id="examQuestionsList" class="practice-list"></div>
+        </div>
+
+        <div id="examResultBox" class="hidden"></div>
+      </section>
     </main>
 
     <footer class="app-footer">
@@ -354,6 +487,49 @@
       <div class="modal-footer">
         <button id="resetAllStatsBtn" class="btn-outline-danger" type="button">🗑️ Xóa dữ liệu học tập</button>
         <button id="closeStatsFooterBtn" class="btn-primary" type="button">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Family Reward Shop Modal -->
+  <div id="rewardShopModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="rewardShopTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="rewardShopTitle">🎁 Cửa Hàng Đổi Quà Gia Đình</h2>
+        <button id="closeRewardShopBtn" class="modal-close" type="button" aria-label="Đóng cửa hàng quà">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="reward-balance-banner">
+          <div>
+            <span class="progress-label">Số sao hiện có để đổi quà</span>
+            <div class="reward-balance-value">⭐ <strong id="rewardAvailableStars">0</strong> sao</div>
+          </div>
+          <span class="reward-parent-note">Phụ huynh có thể tự thêm/sửa/xóa phần thưởng bên dưới</span>
+        </div>
+
+        <div class="modal-section">
+          <h3>🛍️ Danh sách phần thưởng</h3>
+          <div id="rewardItemsList" class="reward-items-grid"></div>
+        </div>
+
+        <div class="modal-section reward-form-box">
+          <h3 id="rewardFormTitle">➕ Phụ huynh thêm phần thưởng mới</h3>
+          <div class="reward-form-row">
+            <input type="text" id="rewardNameInput" class="fill-input" placeholder="Tên phần thưởng (VD: Đi công viên cuối tuần)" />
+            <input type="number" id="rewardCostInput" class="fill-input reward-cost-input" min="1" placeholder="Số sao (VD: 80)" />
+            <button type="button" id="saveRewardItemBtn" class="btn-primary">💾 Lưu quà</button>
+            <button type="button" id="cancelRewardEditBtn" class="btn-secondary hidden">Hủy sửa</button>
+          </div>
+        </div>
+
+        <div class="modal-section">
+          <h3>📜 Lịch sử đổi quà</h3>
+          <div id="rewardHistoryList"></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <span></span>
+        <button id="closeRewardShopFooterBtn" class="btn-primary" type="button">Đóng</button>
       </div>
     </div>
   </div>
