@@ -616,3 +616,442 @@ window.ENGLISH_DATA[9].advanced.units.push(
     ]
   }
 );
+
+// === ĐỢT 2: LỚP 9 - UNIT 7 ĐẾN UNIT 12 ===
+window.ENGLISH_DATA[9].global.units.push(
+  {
+    id: "unit7",
+    title: "Unit 7: Natural Wonders of the World",
+    description: "Kỳ quan thiên nhiên thế giới (coral reef, biodiversity, paradise, sustainable) và Câu tường thuật câu hỏi Yes/No.",
+    vocab: [
+      { word: "coral reef", pos: "cụm danh từ", ipa: "/ˈkɒrəl riːf/", meaning: "rạn san hô", example: "The Great Barrier Reef is the largest coral reef.", exampleVi: "Rạn san hô Great Barrier là rạn san hô lớn nhất." },
+      { word: "paradise", pos: "danh từ", ipa: "/ˈpærədaɪs/", meaning: "thiên đường", example: "Ha Long Bay is a paradise for tourists.", exampleVi: "Vịnh Hạ Long là thiên đường cho du khách." },
+      { word: "sustainable", pos: "tính từ", ipa: "/səˈsteɪnəbl/", meaning: "bền vững", example: "We should promote sustainable tourism.", exampleVi: "Chúng ta nên thúc đẩy du lịch bền vững." },
+      { word: "hesitate", pos: "động từ", ipa: "/ˈhezɪteɪt/", meaning: "do dự, ngần ngại", example: "Don't hesitate to visit Phong Nha Cave.", exampleVi: "Đừng ngần ngại đến thăm động Phong Nha." },
+      { word: "peak", pos: "danh từ", ipa: "/piːk/", meaning: "đỉnh (núi)", example: "Fansipan is the highest peak in Indochina.", exampleVi: "Fansipan là đỉnh núi cao nhất Đông Dương." },
+      { word: "annual", pos: "tính từ", ipa: "/ˈænjuəl/", meaning: "hàng năm, thường niên", example: "The festival is an annual event.", exampleVi: "Lễ hội này là một sự kiện thường niên." }
+    ],
+    grammar: [
+      {
+        title: "Câu tường thuật câu hỏi Yes/No (Reported Speech: Yes/No Questions)",
+        explanation: "Dùng 'asked (+ O) / wanted to know + if / whether + S + V(lùi thì)'.\nLưu ý: Bỏ 'do/does/did', không đảo trợ động từ lên trước chủ ngữ, và lùi thì (Hiện tại đơn -> Quá khứ đơn, Quá khứ đơn -> Quá khứ hoàn thành, will -> would, can -> could).",
+        formula: "S + asked (O) + if / whether + S + V(lùi thì).",
+        examples: ["'Is Ha Long Bay in Viet Nam?' -> She asked me if Ha Long Bay was in Viet Nam.", "'Did you see the waterfall?' -> He asked if I had seen the waterfall."],
+        mistakeWarning: "Không dùng 'that' thay cho 'if / whether' trong câu tường thuật câu hỏi Yes/No!"
+      },
+      {
+        title: "Cụm từ 'permission to V' (sự cho phép làm gì)",
+        explanation: "ask for permission to enter (xin phép được vào).",
+        formula: "permission to + V(nguyên mẫu)",
+        examples: ["Tourists need permission to explore the cave."],
+        mistakeWarning: "Không nhầm 'permit' (động từ: cho phép) với 'permission' (danh từ: sự cho phép)."
+      }
+    ],
+    practice: [
+      { id: "g9_gs_u7_q1", type: "mcq", prompt: "Chuyển sang câu tường thuật: 'Do you want to visit the Grand Canyon?' Lan asked me.", options: ["Lan asked me if I wanted to visit the Grand Canyon.", "Lan asked me if did I want to visit the Grand Canyon.", "Lan asked me that I wanted to visit the Grand Canyon.", "Lan asked me whether I want to visit the Grand Canyon."], answer: "Lan asked me if I wanted to visit the Grand Canyon.", explanation: "Câu hỏi Yes/No dùng 'if', bỏ 'do', giữ trật tự S + V và lùi 'want' -> 'wanted'." },
+      { id: "g9_gs_u7_q2", type: "mcq", prompt: "Tính từ 'sustainable' có nghĩa là gì?", options: ["hàng năm", "bền vững", "do dự", "nguy hiểm"], answer: "bền vững", explanation: "'sustainable' là bền vững." },
+      { id: "g9_gs_u7_q3", type: "fill", prompt: "Điền từ có nghĩa là 'thiên đường': p_r_dise (gõ cả từ)", answer: "paradise", explanation: "'paradise' là thiên đường." },
+      { id: "g9_gs_u7_q4", type: "mcq", prompt: "She asked the tour guide _____ she could take photos inside the cave.", options: ["that", "whether", "what", "did"], answer: "whether", explanation: "Tường thuật câu hỏi Yes/No dùng 'if' hoặc 'whether'." },
+      { id: "g9_gs_u7_q5", type: "fill", prompt: "Hoàn thành câu: Mount Everest is the highest _____ in the world. (đỉnh núi)", answer: "peak", explanation: "'peak' là đỉnh núi." }
+    ]
+  },
+  {
+    id: "unit8",
+    title: "Unit 8: Tourism",
+    description: "Du lịch (package tour, itinerary, self-guided, homestay) và Đại từ quan hệ (who, which, whose).",
+    vocab: [
+      { word: "package tour", pos: "cụm danh từ", ipa: "/ˈpækɪdʒ tʊə(r)/", meaning: "tour du lịch trọn gói", example: "My parents booked a package tour to Da Nang.", exampleVi: "Bố mẹ tớ đã đặt một tour trọn gói đi Đà Nẵng." },
+      { word: "itinerary", pos: "danh từ", ipa: "/aɪˈtɪnərəri/", meaning: "lịch trình (chuyến đi)", example: "The travel agency sent us the itinerary.", exampleVi: "Công ty du lịch đã gửi cho chúng tớ lịch trình." },
+      { word: "self-guided", pos: "tính từ", ipa: "/ˌself ˈɡaɪdɪd/", meaning: "tự túc, không có hướng dẫn viên", example: "Young people often prefer self-guided tours.", exampleVi: "Giới trẻ thường thích các chuyến du lịch tự túc." },
+      { word: "homestay", pos: "danh từ", ipa: "/ˈhəʊmsteɪ/", meaning: "nhà dân cho khách du lịch ở trọ", example: "We stayed at a cosy homestay in Sa Pa.", exampleVi: "Chúng tớ đã ở tại một homestay ấm cúng ở Sa Pa." },
+      { word: "ruinous", pos: "tính từ", ipa: "/ˈruːɪnəs/", meaning: "bị tàn phá, đổ nát", example: "They visited the ruinous site of the old palace.", exampleVi: "Họ đã thăm khu phế tích của cung điện cũ." },
+      { word: "smooth", pos: "tính từ", ipa: "/smuːð/", meaning: "suôn sẻ, êm đẹp", example: "We had a smooth flight to Bangkok.", exampleVi: "Chúng tớ có một chuyến bay suôn sẻ tới Bangkok." }
+    ],
+    grammar: [
+      {
+        title: "Đại từ quan hệ: 'who' (người), 'which' (vật/việc), 'whose' (sở hữu của người/vật)",
+        explanation: "- 'who': thay cho danh từ chỉ NGƯỜI làm chủ ngữ hoặc tân ngữ (The tour guide who helped us...).\n- 'which': thay cho danh từ chỉ VẬT/SỰ VIỆC (The itinerary which you sent...).\n- 'whose': chỉ SỞ HỮU (luôn có Danh từ đứng ngay sau 'whose': The tourist whose passport was lost...).",
+        formula: "Người + who + V/S  |  Vật + which + V/S  |  Người/Vật + whose + Danh từ",
+        examples: ["The homestay which we booked is near the beach.", "That is the man whose suitcase was missing."],
+        mistakeWarning: "Lỗi sai hay gặp nhất:\n1. Dùng cả đại từ quan hệ và đại từ lặp lại ('The hotel which we stayed in IT' -> SAI! Bỏ 'it' đi!).\n2. Nhầm 'who's' (who is) với 'whose' (của người mà)."
+      },
+      {
+        title: "Phát âm 'itinerary' (/aɪˈtɪnərəri/)",
+        explanation: "Trọng âm rơi vào âm tiết thứ 2: i-TI-ne-ra-ry.",
+        formula: "i'tinerary (âm 2)",
+        examples: ["Check your itinerary carefully."],
+        mistakeWarning: "Không nhầm 'tour' (chuyến đi) với 'tourist' (khách du lịch)."
+      }
+    ],
+    practice: [
+      { id: "g9_gs_u8_q1", type: "mcq", prompt: "Chọn đại từ quan hệ đúng: The travel agency _____ organised our trip is very reliable.", options: ["who", "which", "whose", "where"], answer: "which", explanation: "'The travel agency' (công ty du lịch) là tổ chức/vật -> dùng 'which'." },
+      { id: "g9_gs_u8_q2", type: "mcq", prompt: "That is the tourist _____ camera was stolen on the bus.", options: ["who", "which", "whose", "whom"], answer: "whose", explanation: "Ngay sau chỗ trống là danh từ 'camera' thuộc sở hữu của 'the tourist' -> dùng 'whose'." },
+      { id: "g9_gs_u8_q3", type: "fill", prompt: "Điền từ có nghĩa là 'lịch trình chuyến đi': it_n_rary (gõ cả từ)", answer: "itinerary", explanation: "'itinerary' là lịch trình chuyến đi." },
+      { id: "g9_gs_u8_q4", type: "mcq", prompt: "Chuyến du lịch đã bao gồm vé máy bay, khách sạn và hướng dẫn viên gọi là:", options: ["self-guided tour", "package tour", "homestay", "itinerary"], answer: "package tour", explanation: "'package tour' là tour du lịch trọn gói." },
+      { id: "g9_gs_u8_q5", type: "fill", prompt: "Điền đại từ quan hệ: The tour guide _____ showed us around Hue was very knowledgeable.", answer: "who", acceptableAnswers: ["who", "that"], explanation: "Thay cho danh từ chỉ người 'The tour guide' làm chủ ngữ -> dùng 'who' (hoặc 'that')." }
+    ]
+  },
+  {
+    id: "unit9",
+    title: "Unit 9: World Englishes",
+    description: "Tiếng Anh trên thế giới (bilingual, concentric, fluent, official language) và Mệnh đề quan hệ xác định (Defining relative clauses).",
+    vocab: [
+      { word: "bilingual", pos: "tính từ", ipa: "/ˌbaɪˈlɪŋɡwəl/", meaning: "song ngữ", example: "She is bilingual in English and Vietnamese.", exampleVi: "Cô ấy nói thông thạo cả tiếng Anh và tiếng Việt." },
+      { word: "fluent", pos: "tính từ", ipa: "/ˈfluːənt/", meaning: "trôi chảy, lưu loát", example: "He is fluent in spoken English.", exampleVi: "Cậu ấy nói tiếng Anh rất trôi chảy." },
+      { word: "concentric", pos: "tính từ", ipa: "/kənˈsentrɪk/", meaning: "đồng tâm", example: "Kachru proposed the three concentric circles of English.", exampleVi: "Kachru đã đề xuất mô hình ba vòng tròn đồng tâm của tiếng Anh." },
+      { word: "immigrant", pos: "danh từ", ipa: "/ˈɪmɪɡrənt/", meaning: "người nhập cư", example: "Immigrants bring diverse cultures to a country.", exampleVi: "Người nhập cư mang lại văn hóa đa dạng cho một quốc gia." },
+      { word: "look up", pos: "cụm động từ", ipa: "/lʊk ʌp/", meaning: "tra cứu (từ điển, thông tin)", example: "Look up new words in a dictionary.", exampleVi: "Hãy tra cứu từ mới trong từ điển." },
+      { word: "pick up", pos: "cụm động từ", ipa: "/pɪk ʌp/", meaning: "học lỏm, tiếp thu tự nhiên (ngôn ngữ)", example: "She picked up some Spanish while living in Madrid.", exampleVi: "Cô ấy học được chút tiếng Tây Ban Nha khi sống ở Madrid." }
+    ],
+    grammar: [
+      {
+        title: "Mệnh đề quan hệ xác định (Defining Relative Clauses)",
+        explanation: "Cung cấp thông tin BẮT BUỘC để xác định rõ danh từ đứng trước (KHÔNG có dấu phẩy!).\n- Có thể dùng 'that' thay cho 'who / which'.\n- Có thể lược bỏ đại từ quan hệ (who/which/that) khi nó làm TÂN NGỮ (tức là ngay sau nó có một Chủ ngữ + Động từ khác: 'The language (which) she speaks is English.').",
+        formula: "N + [who / which / that] + V... (làm chủ ngữ -> KHÔNG bỏ)\nN + [(who/which/that)] + S + V... (làm tân ngữ -> có thể bỏ)",
+        examples: ["The dictionary that I bought yesterday is very useful.", "English is a language spoken by millions of people."],
+        mistakeWarning: "Không bao giờ dùng dấu phẩy (,) trong mệnh đề quan hệ xác định, và KHÔNG bỏ đại từ quan hệ nếu ngay sau nó là Động từ!"
+      },
+      {
+        title: "Cụm từ 'be fluent in' (thành thạo ngôn ngữ) và 'translate ... into' (dịch sang)",
+        explanation: "fluent in English | translate a text from English into Vietnamese.",
+        formula: "fluent in + [ngôn ngữ] | translate [A] into [B]",
+        examples: ["Can you translate this sentence into Vietnamese?"],
+        mistakeWarning: "Dùng 'in' sau 'fluent' và 'into' sau 'translate'."
+      }
+    ],
+    practice: [
+      { id: "g9_gs_u9_q1", type: "mcq", prompt: "Chọn đáp án đúng: A person _____ speaks two languages fluently is called a bilingual.", options: ["which", "who", "whose", "whom"], answer: "who", explanation: "Thay cho danh từ chỉ người ('A person') làm chủ ngữ -> dùng 'who'." },
+      { id: "g9_gs_u9_q2", type: "mcq", prompt: "She _____ some French when she worked in Paris for six months.", options: ["looked up", "picked up", "copied into", "went over"], answer: "picked up", explanation: "'pick up' (một ngôn ngữ) nghĩa là học tự nhiên qua giao tiếp." },
+      { id: "g9_gs_u9_q3", type: "fill", prompt: "Điền tính từ có nghĩa là 'lưu loát, trôi chảy': fl_ent (gõ cả từ)", answer: "fluent", explanation: "'fluent' là lưu loát, trôi chảy." },
+      { id: "g9_gs_u9_q4", type: "mcq", prompt: "Trong câu nào đại từ quan hệ có thể lược bỏ?", options: ["The boy who sits next to me is from Singapore.", "The book which is on the desk is a dictionary.", "The English course which I joined last month is great.", "The girl whose accent is British is my classmate."], answer: "The English course which I joined last month is great.", explanation: "Sau 'which' là chủ ngữ 'I' + động từ 'joined' -> 'which' làm tân ngữ nên có thể lược bỏ." },
+      { id: "g9_gs_u9_q5", type: "fill", prompt: "Hoàn thành câu: If you don't know a word, _____ it up in an online dictionary. (tra cứu)", answer: "look", explanation: "'look up' là tra cứu." }
+    ]
+  },
+  {
+    id: "unit10",
+    title: "Unit 10: Planet Earth",
+    description: "Hệ sinh thái Trái Đất (flora and fauna, food chain, habitat loss) và Mệnh đề quan hệ không xác định (Non-defining relative clauses).",
+    vocab: [
+      { word: "flora and fauna", pos: "cụm danh từ", ipa: "/ˌflɔːrə ænd ˈfɔːnə/", meaning: "hệ thực vật và động vật", example: "Cuc Phuong has rich flora and fauna.", exampleVi: "Cúc Phương có hệ động thực vật phong phú." },
+      { word: "food chain", pos: "cụm danh từ", ipa: "/ˈfuːd tʃeɪn/", meaning: "chuỗi thức ăn", example: "Every species plays a role in the food chain.", exampleVi: "Mỗi loài đều đóng vai trò trong chuỗi thức ăn." },
+      { word: "habitat loss", pos: "cụm danh từ", ipa: "/ˈhæbɪtæt lɒs/", meaning: "sự mất môi trường sống", example: "Habitat loss threatens wild animals.", exampleVi: "Mất môi trường sống đe dọa động vật hoang dã." },
+      { word: "ecological balance", pos: "cụm danh từ", ipa: "/ˌiːkəˈlɒdʒɪkl ˈbæləns/", meaning: "cân bằng sinh thái", example: "We must protect the ecological balance.", exampleVi: "Chúng ta phải bảo vệ sự cân bằng sinh thái." },
+      { word: "liquid water", pos: "cụm danh từ", ipa: "/ˈlɪkwɪd ˈwɔːtə(r)/", meaning: "nước ở thể lỏng", example: "Earth has liquid water on its surface.", exampleVi: "Trái Đất có nước lỏng trên bề mặt." },
+      { word: "nature reserve", pos: "cụm danh từ", ipa: "/ˈneɪtʃə rɪˈzɜːv/", meaning: "khu bảo tồn thiên nhiên", example: "Animals are safe inside a nature reserve.", exampleVi: "Động vật được an toàn trong khu bảo tồn thiên nhiên." }
+    ],
+    grammar: [
+      {
+        title: "Mệnh đề quan hệ KHÔNG xác định (Non-defining Relative Clauses)",
+        explanation: "Cung cấp thêm thông tin phụ cho danh từ ĐÃ XÁC ĐỊNH (tên riêng: Ha Long Bay, Earth; hoặc có this/that/these/those/my/your...).\n- BẮT BUỘC có dấu phẩy (,) ngăn cách!\n- KHÔNG ĐƯỢC dùng 'that' và KHÔNG ĐƯỢC lược bỏ đại từ quan hệ!",
+        formula: "[Tên riêng / this / my + N], who / which / whose + ..., + V.",
+        examples: ["Planet Earth, which is the third planet from the Sun, supports life.", "My uncle, who is a biologist, studies rainforests."],
+        mistakeWarning: "Lỗi sai kinh điển thi vào 10: Thấy dấu phẩy (,) ở mệnh đề quan hệ mà vẫn chọn 'that' -> SAI 100%! Có dấu phẩy TUYỆT ĐỐI không dùng 'that'!"
+      },
+      {
+        title: "Phân biệt 'flora' (thực vật) và 'fauna' (động vật)",
+        explanation: "flora = plants (thực vật). fauna = animals (động vật).",
+        formula: "flora and fauna = plants and animals",
+        examples: ["The island's flora and fauna are unique."],
+        mistakeWarning: "Ghi nhớ cặp từ đồng bộ này."
+      }
+    ],
+    practice: [
+      { id: "g9_gs_u10_q1", type: "mcq", prompt: "Chọn đáp án đúng: The Pacific Ocean, _____ is the largest ocean on Earth, covers one-third of the planet.", options: ["that", "which", "who", "what"], answer: "which", explanation: "Đây là mệnh đề quan hệ không xác định (có dấu phẩy và tên riêng 'The Pacific Ocean') nên KHÔNG dùng 'that', phải dùng 'which'." },
+      { id: "g9_gs_u10_q2", type: "mcq", prompt: "Ms. Hoa, _____ teaches us Biology, loves planting trees.", options: ["that", "whom", "who", "whose"], answer: "who", explanation: "Thay cho người làm chủ ngữ sau dấu phẩy -> dùng 'who' (không dùng 'that')." },
+      { id: "g9_gs_u10_q3", type: "fill", prompt: "Điền từ còn thiếu: Protecting forests helps keep the ecological _____. (sự cân bằng)", answer: "balance", explanation: "'ecological balance' là cân bằng sinh thái." },
+      { id: "g9_gs_u10_q4", type: "mcq", prompt: "Cụm từ 'flora and fauna' có nghĩa là gì?", options: ["đất và nước", "rừng và biển", "hệ thực vật và động vật", "chuỗi thức ăn"], answer: "hệ thực vật và động vật", explanation: "'flora' là thực vật, 'fauna' là động vật." },
+      { id: "g9_gs_u10_q5", type: "fill", prompt: "Hoàn thành câu: Deforestation leads to _____ loss for wild animals. (môi trường sống)", answer: "habitat", explanation: "'habitat loss' là sự mất môi trường sống." }
+    ]
+  },
+  {
+    id: "unit11",
+    title: "Unit 11: Electronic Devices",
+    description: "Thiết bị điện tử hiện đại (camcorder, portable, smartwatch, e-reader) và Cấu trúc 'suggest / advise / recommend'.",
+    vocab: [
+      { word: "camcorder", pos: "danh từ", ipa: "/ˈkæmkɔːdə(r)/", meaning: "máy quay phim cầm tay", example: "He used a camcorder to record the trip.", exampleVi: "Cậu ấy dùng máy quay cầm tay để ghi lại chuyến đi." },
+      { word: "portable", pos: "tính từ", ipa: "/ˈpɔːtəbl/", meaning: "nhỏ gọn, có thể mang theo", example: "Laptops and tablets are portable devices.", exampleVi: "Laptop và máy tính bảng là những thiết bị di động nhỏ gọn." },
+      { word: "smartwatch", pos: "danh từ", ipa: "/ˈsmɑːtwɒtʃ/", meaning: "đồng hồ thông minh", example: "A smartwatch can track your heart rate.", exampleVi: "Đồng hồ thông minh có thể theo dõi nhịp tim." },
+      { word: "e-reader", pos: "danh từ", ipa: "/ˈiː riːdə(r)/", meaning: "máy đọc sách điện tử", example: "An e-reader can store thousands of books.", exampleVi: "Máy đọc sách có thể lưu trữ hàng nghìn cuốn sách." },
+      { word: "wireless", pos: "tính từ", ipa: "/ˈwaɪələs/", meaning: "không dây", example: "I bought a pair of wireless earbuds.", exampleVi: "Tớ đã mua một cặp tai nghe không dây." },
+      { word: "touchscreen", pos: "danh từ", ipa: "/ˈtʌtʃskriːn/", meaning: "màn hình cảm ứng", example: "Most smartphones have a touchscreen.", exampleVi: "Hầu hết điện thoại thông minh đều có màn hình cảm ứng." }
+    ],
+    grammar: [
+      {
+        title: "Cấu trúc 'suggest / advise / recommend' (Đề nghị / Khuyên bảo)",
+        explanation: "1. Không có chủ ngữ người thực hiện ở sau -> dùng V-ing:\n   S + suggest / advise / recommend + V-ing.\n2. Có mệnh đề 'that + S' ở sau -> dùng '(should) + V(nguyên mẫu)':\n   S + suggest / advise / recommend + (that) + S + (should) + V(nguyên mẫu).",
+        formula: "suggest / recommend + V-ing\nsuggest / recommend + (that) + S + (should) + V(nguyên mẫu)",
+        examples: ["I suggest buying a portable laptop.", "The doctor recommended that he (should) use an e-reader less at night."],
+        mistakeWarning: "2 lỗi hay sai nhất:\n1. Viết 'suggest to buy' -> SAI! 'suggest' KHÔNG đi với 'to-V', chỉ đi với 'V-ing' hoặc 'that S (should) V'!\n2. Trong mệnh đề 'that S (should) V', dù chủ ngữ là 'he/she' thì động từ vẫn giữ NGUYÊN MẪU ('suggest that he buy...', KHÔNG thêm 's'!)."
+      },
+      {
+        title: "Phân biệt 'advise + O + to-V' vs 'advise + V-ing'",
+        explanation: "Nếu sau 'advise' có tân ngữ ('advise me / us') thì dùng 'to-V' ('He advised me to buy a tablet').",
+        formula: "advise + O + to-V  |  advise + V-ing",
+        examples: ["She advised me to turn off notifications."],
+        mistakeWarning: "Riêng 'suggest' KHÔNG có cấu trúc 'suggest someone to V'!"
+      }
+    ],
+    practice: [
+      { id: "g9_gs_u11_q1", type: "mcq", prompt: "Chọn đáp án đúng: My teacher suggested _____ an e-reader for reading English books.", options: ["buy", "to buy", "buying", "bought"], answer: "buying", explanation: "Sau 'suggest' (không có mệnh đề 'that') dùng V-ing -> 'buying'." },
+      { id: "g9_gs_u11_q2", type: "mcq", prompt: "The technician recommended that Nam _____ the battery of his laptop.", options: ["replaces", "replace", "to replace", "replacing"], answer: "replace", explanation: "Cấu trúc giả định 'recommend that + S + (should) + V(nguyên mẫu)' -> 'replace'." },
+      { id: "g9_gs_u11_q3", type: "fill", prompt: "Điền tính từ có nghĩa là 'nhỏ gọn, dễ mang theo': p_rt_ble (gõ cả từ)", answer: "portable", explanation: "'portable' là nhỏ gọn, có thể mang theo." },
+      { id: "g9_gs_u11_q4", type: "mcq", prompt: "Thiết bị nào giúp theo dõi bước chân và nhịp tim trên cổ tay?", options: ["camcorder", "e-reader", "smartwatch", "touchscreen"], answer: "smartwatch", explanation: "'smartwatch' là đồng hồ thông minh." },
+      { id: "g9_gs_u11_q5", type: "fill", prompt: "Hoàn thành câu: She advised me _____ buy a 3D printer. (từ nối)", answer: "to", explanation: "Cấu trúc 'advise + O + to + V'." }
+    ]
+  },
+  {
+    id: "unit12",
+    title: "Unit 12: Career Choices",
+    description: "Định hướng nghề nghiệp (career path, vocational, bartender, mechanic) và Mệnh đề trạng ngữ chỉ nhượng bộ, kết quả, nguyên nhân.",
+    vocab: [
+      { word: "career path", pos: "cụm danh từ", ipa: "/kəˈrɪə pɑːθ/", meaning: "con đường sự nghiệp", example: "Choosing a career path is important for teens.", exampleVi: "Chọn con đường sự nghiệp rất quan trọng với tuổi teen." },
+      { word: "vocational", pos: "tính từ", ipa: "/vəʊˈkeɪʃənl/", meaning: "thuộc về hướng nghiệp, dạy nghề", example: "He attended a vocational college.", exampleVi: "Cậu ấy theo học một trường cao đẳng nghề." },
+      { word: "mechanic", pos: "danh từ", ipa: "/məˈkænɪk/", meaning: "thợ cơ khí, thợ sửa máy", example: "My uncle works as a car mechanic.", exampleVi: "Chú tớ làm thợ sửa ô tô." },
+      { word: "bartender", pos: "danh từ", ipa: "/ˈbɑːtendə(r)/", meaning: "nhân viên pha chế đồ uống", example: "A bartender needs good communication skills.", exampleVi: "Nhân viên pha chế cần kỹ năng giao tiếp tốt." },
+      { word: "demanding", pos: "tính từ", ipa: "/dɪˈmɑːndɪŋ/", meaning: "đòi hỏi cao, vất vả", example: "Being a surgeon is a demanding job.", exampleVi: "Làm bác sĩ phẫu thuật là một công việc đòi hỏi cao." },
+      { word: "rewarding", pos: "tính từ", ipa: "/rɪˈwɔːdɪŋ/", meaning: "xứng đáng, bổ ích", example: "Teaching is a rewarding career.", exampleVi: "Dạy học là một nghề nghiệp rất xứng đáng/ý nghĩa." }
+    ],
+    grammar: [
+      {
+        title: "Mệnh đề trạng ngữ chỉ Kết quả: 'so ... that' và 'such ... that' (Quá ... đến nỗi mà...)",
+        explanation: "- 'so + adj/adv + that + S + V': The job was so demanding that he felt exhausted.\n- 'such + (a/an) + adj + Danh từ + that + S + V': It was such a demanding job that he felt exhausted.",
+        formula: "so + adj/adv + that  |  such + (a/an) + adj + N + that",
+        examples: ["She spoke so fast that I couldn't understand.", "He is such a skilled mechanic that everyone trusts him."],
+        mistakeWarning: "Phân biệt: Nếu sau chỗ trống chỉ có tính từ/trạng từ -> dùng 'so'. Nếu có cụm danh từ (có Danh từ ở cuối) -> dùng 'such'!"
+      },
+      {
+        title: "Mệnh đề chỉ Nguyên nhân (because/since) & Nhượng bộ (although/though)",
+        explanation: "Because / Since + S + V (Bởi vì...). Although / Though + S + V (Mặc dù...).",
+        formula: "Because / Since + S + V  |  Although / Though + S + V",
+        examples: ["Since she loves fashion, she wants to be a garment worker."],
+        mistakeWarning: "'since' ở đầu câu có thể mang nghĩa 'Bởi vì' (= because)!"
+      }
+    ],
+    practice: [
+      { id: "g9_gs_u12_q1", type: "mcq", prompt: "Chọn đáp án đúng: Being a firefighter is _____ a dangerous job that you must be very brave.", options: ["so", "such", "too", "very"], answer: "such", explanation: "Phía sau là cụm danh từ ('a dangerous job') -> dùng 'such'." },
+      { id: "g9_gs_u12_q2", type: "mcq", prompt: "The career fair was _____ informative that all students learned a lot.", options: ["such", "so", "too", "enough"], answer: "so", explanation: "Phía sau chỉ có tính từ ('informative', không có danh từ) -> dùng 'so'." },
+      { id: "g9_gs_u12_q3", type: "fill", prompt: "Điền từ có nghĩa là 'thợ sửa máy / cơ khí': m_ch_nic (gõ cả từ)", answer: "mechanic", explanation: "'mechanic' là thợ cơ khí/sửa máy." },
+      { id: "g9_gs_u12_q4", type: "mcq", prompt: "Tính từ 'demanding' khi nói về nghề nghiệp có nghĩa là:", options: ["nhàn hạ", "đòi hỏi cao, vất vả", "lương thấp", "nhàm chán"], answer: "đòi hỏi cao, vất vả", explanation: "'demanding' là đòi hỏi nhiều công sức/kỹ năng." },
+      { id: "g9_gs_u12_q5", type: "fill", prompt: "Hoàn thành câu: He attended a _____ school to learn how to repair cars. (dạy nghề)", answer: "vocational", explanation: "'vocational school' là trường dạy nghề." }
+    ]
+  }
+);
+
+window.ENGLISH_DATA[9].advanced.units.push(
+  {
+    id: "unit7",
+    title: "Unit 7 (Nâng cao): Ôn thi vào 10 & PET - Reported Yes/No Questions & Natural Wonders",
+    description: "Luyện chuyên sâu câu tường thuật câu hỏi Yes/No với 'whether...or not', trọng âm và từ vựng học thuật thi vào 10.",
+    vocab: [
+      { word: "biodiversity", pos: "danh từ", ipa: "/ˌbaɪəʊdaɪˈvɜːsəti/", meaning: "đa dạng sinh học", example: "Amazon Rainforest has incredible biodiversity.", exampleVi: "Rừng mưa Amazon có sự đa dạng sinh học đáng kinh ngạc." },
+      { word: "limestone", pos: "danh từ", ipa: "/ˈlaɪmstəʊn/", meaning: "đá vôi", example: "Ha Long Bay is famous for its limestone karsts.", exampleVi: "Vịnh Hạ Long nổi tiếng với các núi đá vôi." },
+      { word: "ecosystem", pos: "danh từ", ipa: "/ˈiːkəʊsɪstəm/", meaning: "hệ sinh thái", example: "Coral reefs support a rich marine ecosystem.", exampleVi: "Rạn san hô nuôi dưỡng hệ sinh thái biển phong phú." },
+      { word: "breathtaking", pos: "tính từ", ipa: "/ˈbreθteɪkɪŋ/", meaning: "ngoạn mục, đẹp nín thở", example: "The view from the mountain peak is breathtaking.", exampleVi: "Cảnh nhìn từ đỉnh núi thật ngoạn mục." },
+      { word: "locate", pos: "động từ", ipa: "/ləʊˈkeɪt/", meaning: "tọa lạc, nằm ở", example: "Son Doong Cave is located in Quang Binh.", exampleVi: "Động Sơn Đoòng nằm ở Quảng Bình." },
+      { word: "erode", pos: "động từ", ipa: "/ɪˈrəʊd/", meaning: "xói mòn", example: "Wind and water eroded the rocks over centuries.", exampleVi: "Gió và nước đã làm xói mòn đá qua nhiều thế kỷ." }
+    ],
+    grammar: [
+      {
+        title: "Phân biệt 'if' và 'whether' trong câu tường thuật",
+        explanation: "Trong câu hỏi Yes/No, 'if' và 'whether' thường thay thế cho nhau, NHƯNG bắt buộc dùng 'WHETHER' khi có 'or not' đi liền kề ('whether or not') hoặc sau giới từ.",
+        formula: "asked + whether + or not  |  asked + if/whether + S + V + (or not)",
+        examples: ["She asked whether or not the cave was open to tourists."],
+        mistakeWarning: "Không viết 'asked if or not' -> SAI! Chỉ có 'whether or not'!"
+      },
+      {
+        title: "Bị động chỉ vị trí: 'be located in / situated in'",
+        explanation: "Thay vì nói 'is in', bài đọc/viết nâng cao dùng 'is located in' hoặc 'is situated in'.",
+        formula: "S + is/are + located / situated + in + [nơi].",
+        examples: ["Ban Gioc Waterfall is located in Cao Bang."],
+        mistakeWarning: "Nhớ dùng dạng bị động 'is located', không viết 'locates in'."
+      }
+    ],
+    practice: [
+      { id: "g9_adv_u7_q1", type: "mcq", prompt: "[Thi vào 10] The tourist asked the guide _____ the boat trip would be cancelled due to the storm.", options: ["whether or not", "if or not", "that", "what"], answer: "whether or not", explanation: "Khi có 'or not' đứng liền kề phải dùng 'whether or not' (không dùng 'if or not')." },
+      { id: "g9_adv_u7_q2", type: "mcq", prompt: "[PET] Phong Nha - Ke Bang National Park is _____ in Quang Binh Province.", options: ["locating", "located", "locate", "location"], answer: "located", explanation: "Cấu trúc bị động chỉ vị trí là 'be located in'." },
+      { id: "g9_adv_u7_q3", type: "fill", prompt: "Điền tính từ có nghĩa là 'đẹp ngoạn mục': br_atht_king (gõ cả từ)", answer: "breathtaking", explanation: "'breathtaking' là ngoạn mục." },
+      { id: "g9_adv_u7_q4", type: "mcq", prompt: "[Tìm lỗi sai] 'He asked me if had I ever visited the Great Barrier Reef.'", options: ["asked me", "if", "had I", "visited"], answer: "had I", explanation: "Trong câu tường thuật không đảo ngữ -> sửa thành 'I had'." },
+      { id: "g9_adv_u7_q5", type: "fill", prompt: "Hoàn thành câu: Ha Long Bay is famous for thousands of _____ islands. (đá vôi)", answer: "limestone", explanation: "'limestone' là đá vôi." }
+    ]
+  },
+  {
+    id: "unit8",
+    title: "Unit 8 (Nâng cao): Ôn thi vào 10 & PET - Relative Clauses & Word Stress '-ic / -ious'",
+    description: "Trọng âm đuôi '-ic / -ious', Mệnh đề quan hệ với 'whom / that' và Giới từ trước Đại từ quan hệ (in which, for whom).",
+    vocab: [
+      { word: "expedition", pos: "danh từ", ipa: "/ˌekspəˈdɪʃn/", meaning: "chuyến thám hiểm", example: "They went on an expedition to the North Pole.", exampleVi: "Họ đã thực hiện chuyến thám hiểm Bắc Cực." },
+      { word: "destination", pos: "danh từ", ipa: "/ˌdestɪˈneɪʃn/", meaning: "điểm đến", example: "Hoi An is a must-visit destination.", exampleVi: "Hội An là một điểm đến nhất định phải ghé." },
+      { word: "hospitality", pos: "danh từ", ipa: "/ˌhɒspɪˈtæləti/", meaning: "lòng hiếu khách", example: "Tourists praised the local hospitality.", exampleVi: "Du khách khen ngợi lòng hiếu khách của người dân." },
+      { word: "unspoilt", pos: "tính từ", ipa: "/ˌʌnˈspɔɪlt/", meaning: "hoang sơ, chưa bị tàn phá", example: "Phu Quoc still has some unspoilt beaches.", exampleVi: "Phú Quốc vẫn còn vài bãi biển hoang sơ." },
+      { word: "book in advance", pos: "cụm động từ", ipa: "/bʊk ɪn ədˈvɑːns/", meaning: "đặt trước (vé, phòng)", example: "You should book your hotel room in advance.", exampleVi: "Bạn nên đặt phòng khách sạn trước." },
+      { word: "jet lag", pos: "danh từ", ipa: "/ˈdʒet læɡ/", meaning: "chứng mệt mỏi do lệch múi giờ", example: "He suffered from jet lag after the long flight.", exampleVi: "Cậu ấy bị mệt do lệch múi giờ sau chuyến bay dài." }
+    ],
+    grammar: [
+      {
+        title: "Giới từ đứng trước Đại từ quan hệ: 'in which / on which / at which / to whom'",
+        explanation: "Chỉ dùng giới từ trước 'which' (vật) và 'whom' (người). TUYỆT ĐỐI KHÔNG đặt giới từ trước 'who' hoặc 'that'!",
+        formula: "[Giới từ] + which / whom  (KHÔNG dùng: [giới từ] + that / who)",
+        examples: ["The hotel in which we stayed was very modern. (= The hotel where we stayed...)"],
+        mistakeWarning: "Bẫy kinh điển thi vào 10: thấy giới từ (in, on, at, for, with) ngay trước chỗ trống -> loại ngay 'that' và 'who', chỉ chọn 'which' (vật) hoặc 'whom' (người)!"
+      },
+      {
+        title: "Quy tắc trọng âm đuôi '-ic', '-ious', '-tion'",
+        explanation: "Trọng âm rơi vào âm tiết NGAY TRƯỚC đuôi -ic / -ious / -tion: fan-'tas-tic, his-'tor-ic, ex-pe-'di-tion, des-ti-'na-tion, am-'bi-tious.",
+        formula: "-ic / -ious / -tion -> nhấn âm ngay trước nó",
+        examples: ["'terrific (âm 2), expe'dition (âm 3)"],
+        mistakeWarning: "Chú ý ngoại lệ đuôi '-ic': 'Catholic, 'politics, a'rithmetic."
+      }
+    ],
+    practice: [
+      { id: "g9_adv_u8_q1", type: "mcq", prompt: "[Thi vào 10] The homestay in _____ we stayed last summer overlooks a peaceful river.", options: ["that", "where", "which", "whom"], answer: "which", explanation: "Sau giới từ 'in' chỉ nơi chốn (vật) chỉ dùng 'which' (không dùng 'that' hay 'where')." },
+      { id: "g9_adv_u8_q2", type: "mcq", prompt: "[Trọng âm] Chọn từ có trọng âm rơi vào âm tiết thứ 3:", options: ["hospitality", "itinerary", "destination", "accessible"], answer: "destination", explanation: "'destination' (đuôi -tion) nhấn âm 3 (/ˌdestɪˈneɪʃn/)." },
+      { id: "g9_adv_u8_q3", type: "fill", prompt: "Điền tính từ có nghĩa là 'hoang sơ, nguyên vẹn': unsp_ilt (gõ cả từ)", answer: "unspoilt", acceptableAnswers: ["unspoilt", "unspoiled"], explanation: "'unspoilt' là hoang sơ, chưa bị khai thác quá mức." },
+      { id: "g9_adv_u8_q4", type: "mcq", prompt: "[Tìm lỗi sai] 'The travel agent with who we booked the package tour was very helpful.'", options: ["with who", "booked", "package tour", "helpful"], answer: "with who", explanation: "Sau giới từ 'with' chỉ người phải dùng 'whom' ('with whom'), không dùng 'who'." },
+      { id: "g9_adv_u8_q5", type: "fill", prompt: "Hoàn thành câu: To get cheaper tickets, you should book your flight in _____. (đặt trước)", answer: "advance", explanation: "'book in advance' là đặt trước." }
+    ]
+  },
+  {
+    id: "unit9",
+    title: "Unit 9 (Nâng cao): Ôn thi vào 10 & PET - Defining Relative Clauses & Word Stress '-ity / -ion'",
+    description: "Trọng âm đuôi '-ity / -ion', rút gọn Mệnh đề quan hệ (V-ing / V3-ed) và từ vựng ngôn ngữ học chuẩn thi vào 10.",
+    vocab: [
+      { word: "mother tongue", pos: "cụm danh từ", ipa: "/ˈmʌðə tʌŋ/", meaning: "tiếng mẹ đẻ (= first language)", example: "Vietnamese is my mother tongue.", exampleVi: "Tiếng Việt là tiếng mẹ đẻ của tôi." },
+      { word: "linguist", pos: "danh từ", ipa: "/ˈlɪŋɡwɪst/", meaning: "nhà ngôn ngữ học", example: "Linguists study how languages evolve.", exampleVi: "Các nhà ngôn ngữ học nghiên cứu cách ngôn ngữ phát triển." },
+      { word: "dominance", pos: "danh từ", ipa: "/ˈdɒmɪnəns/", meaning: "sự thống trị, ưu thế", example: "The global dominance of English is clear.", exampleVi: "Ưu thế toàn cầu của tiếng Anh là rất rõ ràng." },
+      { word: "multilingual", pos: "tính từ", ipa: "/ˌmʌltiˈlɪŋɡwəl/", meaning: "đa ngôn ngữ", example: "Singapore is a multilingual country.", exampleVi: "Singapore là một quốc gia đa ngôn ngữ." },
+      { word: "master", pos: "động từ", ipa: "/ˈmɑːstə(r)/", meaning: "làm chủ, thông thạo", example: "It takes practice to master a foreign language.", exampleVi: "Cần luyện tập để thông thạo một ngoại ngữ." },
+      { word: "go over", pos: "cụm động từ", ipa: "/ɡəʊ ˈəʊvə(r)/", meaning: "ôn lại, xem lại", example: "Go over your notes before the test.", exampleVi: "Hãy xem lại ghi chú trước bài kiểm tra." }
+    ],
+    grammar: [
+      {
+        title: "Rút gọn Mệnh đề quan hệ (Reduced Relative Clauses - Hay ra thi vào 10)",
+        explanation: "1. Chủ động -> bỏ đại từ quan hệ + dùng V-ing: 'The girl who speaks English -> The girl speaking English...'\n2. Bị động -> bỏ đại từ quan hệ + tobe, dùng V3/ed: 'English is a language which is spoken worldwide -> English is a language spoken worldwide.'",
+        formula: "Chủ động: V-ing  |  Bị động: V3/V-ed",
+        examples: ["The dictionary published in 2025 is very accurate."],
+        mistakeWarning: "Xác định xem danh từ đứng trước tự làm hành động (chủ động -> V-ing) hay bị tác động (bị động -> V3/ed)!"
+      },
+      {
+        title: "Trọng âm đuôi '-ity' và '-ion': nhấn âm NGAY TRƯỚC nó",
+        explanation: "va-'ri-e-ty, pop-u-'lar-i-ty, com-mu-ni-'ca-tion, trans-'la-tion.",
+        formula: "-ity / -ion -> âm ngay trước nó",
+        examples: ["'fluent (âm 1) vs. popu'larity (âm 3)"],
+        mistakeWarning: "Không nhầm 'bilingual' (2 ngôn ngữ) với 'multilingual' (nhiều ngôn ngữ)."
+      }
+    ],
+    practice: [
+      { id: "g9_adv_u9_q1", type: "mcq", prompt: "[Thi vào 10] English is a global language _____ by over 1.5 billion people.", options: ["speaking", "spoke", "spoken", "which speaks"], answer: "spoken", explanation: "Ngôn ngữ 'được nói' (nghĩa bị động) -> rút gọn mệnh đề quan hệ dùng V3 'spoken'." },
+      { id: "g9_adv_u9_q2", type: "mcq", prompt: "[PET] The students _____ in the English speaking contest come from Class 9A.", options: ["participate", "participating", "participated", "are participating"], answer: "participating", explanation: "Học sinh 'tham gia' (nghĩa chủ động) -> rút gọn dùng V-ing 'participating'." },
+      { id: "g9_adv_u9_q3", type: "fill", prompt: "Điền tính từ có nghĩa là 'đa ngôn ngữ': m_lt_l_ngual (gõ cả từ)", answer: "multilingual", explanation: "'multilingual' là đa ngôn ngữ." },
+      { id: "g9_adv_u9_q4", type: "mcq", prompt: "Cụm từ 'go over' có nghĩa là gì?", options: ["tra từ điển", "ôn lại, xem lại", "học lỏm", "dịch sang"], answer: "ôn lại, xem lại", explanation: "'go over' = review (ôn lại, kiểm tra lại)." },
+      { id: "g9_adv_u9_q5", type: "fill", prompt: "Hoàn thành câu: Vietnamese is my _____ tongue. (tiếng mẹ đẻ)", answer: "mother", explanation: "'mother tongue' là tiếng mẹ đẻ." }
+    ]
+  },
+  {
+    id: "unit10",
+    title: "Unit 10 (Nâng cao): Ôn thi vào 10 & PET - Non-defining Relative Clauses & 'which' thay cả mệnh đề",
+    description: "Mệnh đề quan hệ dùng ', which' thay thế cho cả mệnh đề đứng trước, phân biệt 'that' vs 'which' và từ vựng sinh thái.",
+    vocab: [
+      { word: "degradation", pos: "danh từ", ipa: "/ˌdeɡrəˈdeɪʃn/", meaning: "sự suy thoái (môi trường, đất)", example: "Soil degradation affects farming.", exampleVi: "Suy thoái đất ảnh hưởng đến nông nghiệp." },
+      { word: "carnivore", pos: "danh từ", ipa: "/ˈkɑːnɪvɔː(r)/", meaning: "động vật ăn thịt", example: "Lions and tigers are carnivores.", exampleVi: "Sư tử và hổ là động vật ăn thịt." },
+      { word: "herbivore", pos: "danh từ", ipa: "/ˈhɜːbɪvɔː(r)/", meaning: "động vật ăn cỏ", example: "Elephants and deer are herbivores.", exampleVi: "Voi và hươu là động vật ăn cỏ." },
+      { word: "vital", pos: "tính từ", ipa: "/ˈvaɪtl/", meaning: "thiết yếu, sống còn", example: "Oceans play a vital role in regulating climate.", exampleVi: "Đại dương đóng vai trò sống còn trong việc điều hòa khí hậu." },
+      { word: "fertiliser", pos: "danh từ", ipa: "/ˈfɜːtəlaɪzə(r)/", meaning: "phân bón", example: "Overuse of chemical fertilisers harms the soil.", exampleVi: "Lạm dụng phân bón hóa học gây hại cho đất." },
+      { word: "threaten", pos: "động từ", ipa: "/ˈθretn/", meaning: "đe dọa", example: "Climate change threatens polar bears.", exampleVi: "Biến đổi khí hậu đe dọa gấu Bắc Cực." }
+    ],
+    grammar: [
+      {
+        title: "Mệnh đề quan hệ nối tiếp: ', which + V(số ít)' thay thế cho CẢ MỆNH ĐỀ phía trước",
+        explanation: "Khi muốn nhận xét về cả sự việc ở mệnh đề trước, ta dùng dấu phẩy (,) + 'which' + động từ chia SỐ ÍT.",
+        formula: "S + V ..., which + V(số ít) (makes / causes / surprises / helps...).",
+        examples: ["People cut down too many trees, which causes habitat loss."],
+        mistakeWarning: "Không dùng 'that' hay 'what' để thay cho cả mệnh đề sau dấu phẩy! Phải dùng ', which' và động từ chia SỐ ÍT!"
+      },
+      {
+        title: "Phân biệt 'affect' (động từ: ảnh hưởng) và 'effect' (danh từ: sự ảnh hưởng)",
+        explanation: "Pollution affects (V) our health. = Pollution has a bad effect (N) on our health.",
+        formula: "affect + N (động từ) | have an effect on + N (danh từ)",
+        examples: ["Global warming affects the food chain."],
+        mistakeWarning: "Không viết 'affect on'!"
+      }
+    ],
+    practice: [
+      { id: "g9_adv_u10_q1", type: "mcq", prompt: "[Thi vào 10] Factories dump untreated waste into rivers, _____ severely pollutes the water.", options: ["that", "what", "which", "who"], answer: "which", explanation: "Thay thế cho cả mệnh đề đứng trước và sau dấu phẩy -> dùng ', which'." },
+      { id: "g9_adv_u10_q2", type: "mcq", prompt: "[PET] Animals that only eat plants are called _____.", options: ["carnivores", "herbivores", "predators", "habitats"], answer: "herbivores", explanation: "'herbivores' là động vật ăn cỏ ('carnivores' là động vật ăn thịt)." },
+      { id: "g9_adv_u10_q3", type: "fill", prompt: "Điền từ có nghĩa là 'sống còn, thiết yếu': v_t_l (gõ cả từ)", answer: "vital", explanation: "'vital' là thiết yếu, sống còn." },
+      { id: "g9_adv_u10_q4", type: "mcq", prompt: "[Tìm lỗi sai] 'Earth, that is home to millions of species, needs our protection.'", options: ["Earth", "that", "millions of", "needs"], answer: "that", explanation: "Mệnh đề quan hệ không xác định (có dấu phẩy) không được dùng 'that' -> sửa thành 'which'." },
+      { id: "g9_adv_u10_q5", type: "fill", prompt: "Hoàn thành câu: Chemical _____ can contaminate underground water. (phân bón - số nhiều)", answer: "fertilisers", acceptableAnswers: ["fertilisers", "fertilizers"], explanation: "'fertilisers' là phân bón." }
+    ]
+  },
+  {
+    id: "unit11",
+    title: "Unit 11 (Nâng cao): Ôn thi vào 10 & PET - Subjunctive Mood (suggest/recommend) & Tech Vocab",
+    description: "Luyện chuyên sâu câu giả định (suggest/recommend/insist/essential that S + V nguyên mẫu) và biến đổi câu đề nghị.",
+    vocab: [
+      { word: "obsolete", pos: "tính từ", ipa: "/ˌɒbsəˈliːt/", meaning: "lỗi thời, cổ lỗ", example: "CD players have become obsolete.", exampleVi: "Máy nghe đĩa CD đã trở nên lỗi thời." },
+      { word: "versatile", pos: "tính từ", ipa: "/ˈvɜːsətaɪl/", meaning: "đa năng, nhiều công dụng", example: "A smartphone is a versatile device.", exampleVi: "Điện thoại thông minh là một thiết bị đa năng." },
+      { word: "rechargeable", pos: "tính từ", ipa: "/ˌriːˈtʃɑːdʒəbl/", meaning: "có thể sạc lại", example: "Use rechargeable batteries to reduce waste.", exampleVi: "Hãy dùng pin sạc lại được để giảm rác thải." },
+      { word: "malfunction", pos: "danh từ / động từ", ipa: "/ˌmælˈfʌŋkʃn/", meaning: "sự trục trặc / hoạt động sai", example: "The tablet stopped working due to a software malfunction.", exampleVi: "Máy tính bảng ngừng chạy do lỗi phần mềm." },
+      { word: "compact", pos: "tính từ", ipa: "/kəmˈpækt/", meaning: "gọn nhẹ, nhỏ gọn", example: "This camcorder is compact enough to fit in a pocket.", exampleVi: "Chiếc máy quay này đủ gọn để bỏ túi." },
+      { word: "upgrade", pos: "động từ", ipa: "/ˌʌpˈɡreɪd/", meaning: "nâng cấp", example: "You should upgrade your computer's memory.", exampleVi: "Bạn nên nâng cấp bộ nhớ máy tính." }
+    ],
+    grammar: [
+      {
+        title: "Biến đổi câu đề nghị (Thi vào 10): 'Why don't we / Let's / How about' <-> 'suggest'",
+        explanation: "- Why don't we + V? / Let's + V. / How about + V-ing? -> S + suggest + V-ing.\n- 'You should buy an e-reader,' he said. -> He suggested (that) I (should) buy an e-reader.",
+        formula: "Let's V = Why don't we V? = I suggest V-ing / that we (should) V.",
+        examples: ["'Why don't we buy a wireless printer?' -> Nam suggested buying a wireless printer."],
+        mistakeWarning: "Khi đổi 'Why don't you...' (khuyên người khác) sang 'suggest', dùng 'suggest that + người đó + (should) V' hoặc 'advise + người đó + to-V'!"
+      },
+      {
+        title: "Thể giả định với tính từ: 'It is essential / important / necessary that S + (should) + V(nguyên mẫu)'",
+        explanation: "Động từ trong mệnh đề 'that' luôn ở dạng nguyên mẫu không 'to' (kể cả khi S là he/she/it).",
+        formula: "It is essential that + S + V(nguyên mẫu).",
+        examples: ["It is important that every student bring a portable device."],
+        mistakeWarning: "Không chia 'brings' ở ví dụ trên!"
+      }
+    ],
+    practice: [
+      { id: "g9_adv_u11_q1", type: "mcq", prompt: "[Thi vào 10 - Viết lại câu] 'Why don't we upgrade our school's computer lab?' said Minh.", options: ["Minh suggested to upgrade our school's computer lab.", "Minh suggested upgrading our school's computer lab.", "Minh suggested us upgrade our school's computer lab.", "Minh advised upgrading our school's computer lab."], answer: "Minh suggested upgrading our school's computer lab.", explanation: "'Why don't we + V?' đồng nghĩa với 'suggest + V-ing'." },
+      { id: "g9_adv_u11_q2", type: "mcq", prompt: "[PET] It is essential that he _____ his password regularly for security.", options: ["changes", "changed", "change", "to change"], answer: "change", explanation: "Thể giả định sau 'It is essential that...' dùng động từ nguyên mẫu 'change'." },
+      { id: "g9_adv_u11_q3", type: "fill", prompt: "Điền tính từ có nghĩa là 'đa năng': v_rs_tile (gõ cả từ)", answer: "versatile", explanation: "'versatile' là đa năng, linh hoạt." },
+      { id: "g9_adv_u11_q4", type: "mcq", prompt: "Tính từ 'obsolete' có nghĩa là gì?", options: ["hiện đại nhất", "nhỏ gọn", "lỗi thời, không còn dùng nữa", "sạc lại được"], answer: "lỗi thời, không còn dùng nữa", explanation: "'obsolete' là lỗi thời, lạc hậu." },
+      { id: "g9_adv_u11_q5", type: "fill", prompt: "Hoàn thành câu: Using _____ batteries is better for the environment. (sạc lại được)", answer: "rechargeable", explanation: "'rechargeable' là có thể sạc lại." }
+    ]
+  },
+  {
+    id: "unit12",
+    title: "Unit 12 (Nâng cao): Ôn thi vào 10 & PET - Adverbial Clauses & Total Grade 9 Review",
+    description: "Biến đổi câu nâng cao 'so...that / such...that / too...to / enough...to', 'Although / Despite' và Tổng ôn thi vào Lớp 10.",
+    vocab: [
+      { word: "qualification", pos: "danh từ", ipa: "/ˌkwɒlɪfɪˈkeɪʃn/", meaning: "bằng cấp, trình độ chuyên môn", example: "What qualifications do you need for this job?", exampleVi: "Bạn cần bằng cấp gì cho công việc này?" },
+      { word: "apprenticeship", pos: "danh từ", ipa: "/əˈprentɪʃɪp/", meaning: "kỳ học nghề, tập sự", example: "He completed a two-year apprenticeship as a mechanic.", exampleVi: "Cậu ấy hoàn thành kỳ học nghề hai năm làm thợ máy." },
+      { word: "prospect", pos: "danh từ", ipa: "/ˈprɒspekt/", meaning: "triển vọng (nghề nghiệp)", example: "IT offers great career prospects.", exampleVi: "Ngành CNTT mang lại triển vọng nghề nghiệp lớn." },
+      { word: "adaptable", pos: "tính từ", ipa: "/əˈdæptəbl/", meaning: "có khả năng thích nghi", example: "Workers must be adaptable to new technology.", exampleVi: "Người lao động phải biết thích nghi với công nghệ mới." },
+      { word: "fulfilling", pos: "tính từ", ipa: "/fʊlˈfɪlɪŋ/", meaning: "mang lại cảm giác thỏa mãn, viên mãn", example: "She finds volunteering a fulfilling experience.", exampleVi: "Cô ấy thấy làm tình nguyện là trải nghiệm đầy ý nghĩa." },
+      { word: "orientation", pos: "danh từ", ipa: "/ˌɔːriənˈteɪʃn/", meaning: "sự định hướng", example: "Career orientation helps students choose wisely.", exampleVi: "Định hướng nghề nghiệp giúp học sinh lựa chọn sáng suốt." }
+    ],
+    grammar: [
+      {
+        title: "Chuyển đổi 'so ... that' <-> 'such ... that' <-> 'too ... to' <-> 'enough ... to' (Đề thi vào 10)",
+        explanation: "1. The job was so hard that he couldn't do it.\n= It was such a hard job that he couldn't do it.\n= The job was too hard for him to do.\n= The job wasn't easy enough for him to do.",
+        formula: "too + adj + (for O) + to-V  |  adj + enough + (for O) + to-V",
+        examples: ["He is too young to drive a car. = He is not old enough to drive a car."],
+        mistakeWarning: "Lỗi sai hay gặp: Giữ lại đại từ 'it' ở cuối câu 'too...to' ('The job was too hard for him to do IT' -> SAI! Bỏ 'it' vì chủ ngữ đầu câu đã là 'The job'!)."
+      },
+      {
+        title: "Cấu trúc 'because' (S+V) vs 'because of' (N/V-ing)",
+        explanation: "Because + Mệnh đề (S+V) | Because of + Danh từ / Cụm Danh từ / V-ing.",
+        formula: "Because it rained = Because of the rain",
+        examples: ["Because of her qualifications, she got the job easily."],
+        mistakeWarning: "Không dùng 'because of' trước một mệnh đề có động từ chia thì!"
+      }
+    ],
+    practice: [
+      { id: "g9_adv_u12_q1", type: "mcq", prompt: "[Thi vào 10 - Viết lại câu] The vocational course was so expensive that Nam couldn't afford it.", options: ["The vocational course was too expensive for Nam to afford it.", "The vocational course was too expensive for Nam to afford.", "It was so expensive vocational course that Nam couldn't afford.", "The vocational course was enough cheap for Nam to afford."], answer: "The vocational course was too expensive for Nam to afford.", explanation: "Khi chuyển sang 'too...to', bỏ đại từ tân ngữ 'it' ở cuối câu." },
+      { id: "g9_adv_u12_q2", type: "mcq", prompt: "[PET] _____ his lack of formal qualifications, he became a successful mechanic.", options: ["Although", "Because", "Despite", "However"], answer: "Despite", explanation: "Phía sau là cụm danh từ ('his lack of...') -> dùng 'Despite' (Mặc dù)." },
+      { id: "g9_adv_u12_q3", type: "fill", prompt: "Điền từ có nghĩa là 'bằng cấp, trình độ chuyên môn' (số nhiều): qu_l_fications (gõ cả từ)", answer: "qualifications", explanation: "'qualifications' là bằng cấp, trình độ chuyên môn." },
+      { id: "g9_adv_u12_q4", type: "mcq", prompt: "Tính từ 'adaptable' có nghĩa là gì?", options: ["dễ thích nghi", "cứng nhắc", "đòi hỏi cao", "lỗi thời"], answer: "dễ thích nghi", explanation: "'adaptable' là có khả năng thích nghi." },
+      { id: "g9_adv_u12_q5", type: "fill", prompt: "Hoàn thành câu: Career _____ sessions at school help Grade 9 students choose their future path. (định hướng)", answer: "orientation", explanation: "'career orientation' là định hướng nghề nghiệp." }
+    ]
+  }
+);

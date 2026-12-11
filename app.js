@@ -4,7 +4,8 @@
   const STORAGE_KEYS = {
     STATE: "eng19_app_state_v1",
     MISTAKES: "eng19_mistakes_v1",
-    PROGRESS: "eng19_progress_v1"
+    PROGRESS: "eng19_progress_v1",
+    DAILY: "eng19_daily_v1"
   };
 
   const state = {
@@ -24,6 +25,18 @@
     unitSelect: document.getElementById("unitSelect"),
     reviewMistakesBtn: document.getElementById("reviewMistakesBtn"),
     mistakeCountBadge: document.getElementById("mistakeCountBadge"),
+    totalStarsCount: document.getElementById("totalStarsCount"),
+    streakDaysCount: document.getElementById("streakDaysCount"),
+    openStatsBtn: document.getElementById("openStatsBtn"),
+    statsModal: document.getElementById("statsModal"),
+    closeStatsBtn: document.getElementById("closeStatsBtn"),
+    closeStatsFooterBtn: document.getElementById("closeStatsFooterBtn"),
+    modalTotalStars: document.getElementById("modalTotalStars"),
+    modalStreakDays: document.getElementById("modalStreakDays"),
+    modalCompletedUnits: document.getElementById("modalCompletedUnits"),
+    gradeProgressList: document.getElementById("gradeProgressList"),
+    dailyHistoryContainer: document.getElementById("dailyHistoryContainer"),
+    resetAllStatsBtn: document.getElementById("resetAllStatsBtn"),
 
     lessonView: document.getElementById("lessonView"),
     mistakeView: document.getElementById("mistakeView"),
@@ -84,12 +97,103 @@
     return readJSON(STORAGE_KEYS.PROGRESS, {});
   }
 
+  function calculateStars(correct, total) {
+    if (!total || total <= 0) return 0;
+    const pct = (correct / total) * 100;
+    if (pct >= 80) return 3;
+    if (pct >= 50) return 2;
+    return 1;
+  }
+
+  function formatStars(count) {
+    if (!count || count <= 0) return "";
+    return "⭐".repeat(count);
+  }
+
+  function getLocalDateKey(dateObj) {
+    const d = dateObj || new Date();
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, "0");
+    const day = String(d.getDate()).padStart(2, "0");
+    return `${y}-${m}-${day}`;
+  }
+
+  function getDailyMap() {
+    return readJSON(STORAGE_KEYS.DAILY, {});
+  }
+
+  function recordDailyAnswer(isCorrect) {
+    const map = getDailyMap();
+    const key = getLocalDateKey();
+    const entry = map[key] || { total: 0, correct: 0 };
+    entry.total += 1;
+    if (isCorrect) entry.correct += 1;
+    map[key] = entry;
+    writeJSON(STORAGE_KEYS.DAILY, map);
+    updateHeaderStats();
+  }
+
+  function getTotalStars() {
+    const map = getProgressMap();
+    return Object.values(map).reduce((sum, rec) => sum + (rec && rec.stars ? rec.stars : 0), 0);
+  }
+
+  function calculateStreak() {
+    const daily = getDailyMap();
+    const today = new Date();
+    const todayKey = getLocalDateKey(today);
+    const yesterday = new Date(today);
+    yesterday.setDate(today.getDate() - 1);
+    const yesterdayKey = getLocalDateKey(yesterday);
+
+    let cursor = null;
+    if (daily[todayKey] && daily[todayKey].total > 0) {
+      cursor = new Date(today);
+    } else if (daily[yesterdayKey] && daily[yesterdayKey].total > 0) {
+      cursor = new Date(yesterday);
+    } else {
+      return 0;
+    }
+
+    let streak = 0;
+    while (true) {
+      const k = getLocalDateKey(cursor);
+      if (daily[k] && daily[k].total > 0) {
+        streak += 1;
+        cursor.setDate(cursor.getDate() - 1);
+      } else {
+        break;
+      }
+    }
+    return streak;
+  }
+
+  function updateHeaderStats() {
+    if (els.totalStarsCount) {
+      els.totalStarsCount.textContent = String(getTotalStars());
+    }
+    if (els.streakDaysCount) {
+      els.streakDaysCount.textContent = String(calculateStreak());
+    }
+  }
+
   function saveUnitProgress(grade, mode, unitId, correct, total) {
     const map = getProgressMap();
     const key = `${grade}_${mode}_${unitId}`;
-    map[key] = { correct, total, updatedAt: Date.now() };
+    const existing = map[key] || {};
+    const newStars = calculateStars(correct, total);
+    const bestStars = Math.max(existing.stars || 0, newStars);
+    map[key] = {
+      correct,
+      total,
+      stars: bestStars,
+      latestStars: newStars,
+      updatedAt: Date.now()
+    };
     writeJSON(STORAGE_KEYS.PROGRESS, map);
+    populateUnits();
     updateUnitScoreDisplay();
+    updateHeaderStats();
   }
 
   function updateMistakeBadge() {
@@ -182,10 +286,13 @@
       return;
     }
 
+    const progressMap = getProgressMap();
     modeData.units.forEach((unit) => {
       const opt = document.createElement("option");
       opt.value = unit.id;
-      opt.textContent = unit.title;
+      const rec = progressMap[`${state.grade}_${state.mode}_${unit.id}`];
+      const stars = rec && rec.stars ? ` ${formatStars(rec.stars)}` : "";
+      opt.textContent = `${unit.title}${stars}`;
       els.unitSelect.appendChild(opt);
     });
 
@@ -201,7 +308,9 @@
     const key = `${state.grade}_${state.mode}_${state.unitId}`;
     const record = map[key];
     if (record && record.total > 0) {
-      els.unitScoreText.textContent = `${record.correct}/${record.total} câu đúng`;
+      const pct = Math.round((record.correct / record.total) * 100);
+      const stars = record.stars || calculateStars(record.correct, record.total);
+      els.unitScoreText.textContent = `${record.correct}/${record.total} câu đúng (${pct}%) ${formatStars(stars)}`;
     } else {
       els.unitScoreText.textContent = "Chưa hoàn thành";
     }
@@ -495,13 +604,16 @@
       const card = createQuestionCard(q, idx, {
         isReviewMode: false,
         onAnswered: (qId, isCorrect) => {
+          recordDailyAnswer(isCorrect);
           state.sessionAnswers[qId] = isCorrect;
           const answeredCount = Object.keys(state.sessionAnswers).length;
           const correctCount = Object.values(state.sessionAnswers).filter(Boolean).length;
           els.practiceCorrectCount.textContent = String(correctCount);
 
           if (answeredCount === practiceList.length) {
-            els.practiceStatusHint.textContent = `Hoàn thành! Bạn đúng ${correctCount}/${practiceList.length} câu.`;
+            const pct = Math.round((correctCount / practiceList.length) * 100);
+            const stars = calculateStars(correctCount, practiceList.length);
+            els.practiceStatusHint.textContent = `Hoàn thành! Đúng ${correctCount}/${practiceList.length} câu (${pct}%) ${formatStars(stars)}`;
             saveUnitProgress(state.grade, state.mode, state.unitId, correctCount, practiceList.length);
           }
         }
@@ -527,10 +639,127 @@
 
     mistakes.forEach((m, idx) => {
       const card = createQuestionCard(m, idx, {
-        isReviewMode: true
+        isReviewMode: true,
+        onAnswered: (_qId, isCorrect) => {
+          recordDailyAnswer(isCorrect);
+        }
       });
       els.mistakeList.appendChild(card);
     });
+  }
+
+  // Stats & Progress Modal
+  function formatDisplayDate(dateKey) {
+    const parts = dateKey.split("-");
+    if (parts.length !== 3) return dateKey;
+    return `${parts[2]}/${parts[1]}/${parts[0]}`;
+  }
+
+  function renderStatsModal() {
+    const progressMap = getProgressMap();
+    const dailyMap = getDailyMap();
+    const allData = window.ENGLISH_DATA || {};
+
+    let totalUnitsAllGrades = 0;
+    let totalCompletedAllGrades = 0;
+    els.gradeProgressList.innerHTML = "";
+
+    for (let g = 1; g <= 9; g++) {
+      const gd = allData[g];
+      if (!gd) continue;
+      const globalUnits = (gd.global && gd.global.units) || [];
+      const advUnits = (gd.advanced && gd.advanced.units) || [];
+      const gradeTotal = globalUnits.length + advUnits.length;
+
+      let globalDone = 0;
+      let advDone = 0;
+      let gradeStars = 0;
+
+      globalUnits.forEach((u) => {
+        const rec = progressMap[`${g}_global_${u.id}`];
+        if (rec && rec.total > 0) {
+          globalDone += 1;
+          gradeStars += rec.stars || 0;
+        }
+      });
+
+      advUnits.forEach((u) => {
+        const rec = progressMap[`${g}_advanced_${u.id}`];
+        if (rec && rec.total > 0) {
+          advDone += 1;
+          gradeStars += rec.stars || 0;
+        }
+      });
+
+      const gradeDone = globalDone + advDone;
+      totalUnitsAllGrades += gradeTotal;
+      totalCompletedAllGrades += gradeDone;
+      const pct = gradeTotal > 0 ? Math.round((gradeDone / gradeTotal) * 100) : 0;
+
+      const item = document.createElement("div");
+      item.className = "grade-progress-item";
+      item.innerHTML = `
+        <div class="grade-progress-top">
+          <strong>Lớp ${g}</strong>
+          <span>${gradeDone}/${gradeTotal} phần • ${gradeStars} ⭐</span>
+        </div>
+        <div class="grade-progress-track">
+          <div class="grade-progress-fill" style="width: ${pct}%"></div>
+        </div>
+        <div class="grade-progress-sub">SGK: ${globalDone}/${globalUnits.length} Unit • Nâng cao: ${advDone}/${advUnits.length} Unit</div>
+      `;
+      els.gradeProgressList.appendChild(item);
+    }
+
+    els.modalTotalStars.textContent = `${getTotalStars()} ⭐`;
+    els.modalStreakDays.textContent = `${calculateStreak()} ngày 🔥`;
+    els.modalCompletedUnits.textContent = `${totalCompletedAllGrades} / ${totalUnitsAllGrades}`;
+
+    const dateKeys = Object.keys(dailyMap).sort((a, b) => b.localeCompare(a));
+    if (dateKeys.length === 0) {
+      els.dailyHistoryContainer.innerHTML = '<div class="empty-state">Chưa có lịch sử làm bài. Hãy làm bài tập ở Tab 3 để bắt đầu tích sao nhé!</div>';
+      return;
+    }
+
+    const rowsHtml = dateKeys
+      .map((dk) => {
+        const d = dailyMap[dk];
+        const acc = d.total > 0 ? Math.round((d.correct / d.total) * 100) : 0;
+        return `
+          <tr>
+            <td><strong>${escapeHtml(formatDisplayDate(dk))}</strong></td>
+            <td>${d.total} câu</td>
+            <td>${d.correct} câu</td>
+            <td><strong>${acc}%</strong></td>
+          </tr>
+        `;
+      })
+      .join("");
+
+    els.dailyHistoryContainer.innerHTML = `
+      <div class="history-table-wrap">
+        <table class="history-table">
+          <thead>
+            <tr>
+              <th>Ngày học</th>
+              <th>Số câu đã làm</th>
+              <th>Số câu đúng</th>
+              <th>Tỷ lệ đúng</th>
+            </tr>
+          </thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+      </div>
+    `;
+  }
+
+  function openStatsModal() {
+    renderStatsModal();
+    els.statsModal.classList.remove("hidden");
+  }
+
+  function closeStatsModal() {
+    els.statsModal.classList.add("hidden");
   }
 
   function switchTab(tabName) {
@@ -624,6 +853,41 @@
       renderMistakeView();
     });
 
+    if (els.openStatsBtn) {
+      els.openStatsBtn.addEventListener("click", openStatsModal);
+    }
+    if (els.closeStatsBtn) {
+      els.closeStatsBtn.addEventListener("click", closeStatsModal);
+    }
+    if (els.closeStatsFooterBtn) {
+      els.closeStatsFooterBtn.addEventListener("click", closeStatsModal);
+    }
+    if (els.statsModal) {
+      els.statsModal.addEventListener("click", (e) => {
+        if (e.target === els.statsModal) closeStatsModal();
+      });
+    }
+    if (els.resetAllStatsBtn) {
+      els.resetAllStatsBtn.addEventListener("click", () => {
+        const ok = window.confirm(
+          "Bạn có chắc chắn muốn xóa toàn bộ số sao, chuỗi ngày học, lịch sử và tiến độ các lớp để làm lại từ đầu không?"
+        );
+        if (!ok) return;
+        try {
+          localStorage.removeItem(STORAGE_KEYS.PROGRESS);
+          localStorage.removeItem(STORAGE_KEYS.DAILY);
+          localStorage.removeItem(STORAGE_KEYS.MISTAKES);
+        } catch (err) {
+          // Ignore storage errors
+        }
+        updateMistakeBadge();
+        updateHeaderStats();
+        populateUnits();
+        renderLesson();
+        renderStatsModal();
+      });
+    }
+
     if (isSpeechSupported() && window.speechSynthesis.onvoiceschanged !== undefined) {
       window.speechSynthesis.onvoiceschanged = () => {
         pickEnUSVoice();
@@ -642,6 +906,7 @@
     }
 
     updateMistakeBadge();
+    updateHeaderStats();
     populateUnits();
     switchTab(state.activeTab);
     renderLesson();

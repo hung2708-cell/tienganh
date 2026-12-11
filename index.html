@@ -18,10 +18,38 @@
             <p class="brand-subtitle">Bám sát SGK Global Success &amp; Bồi dưỡng Nâng cao</p>
           </div>
         </div>
-        <button id="reviewMistakesBtn" class="btn-mistakes" type="button" title="Làm lại các câu đã từng trả lời sai">
-          <span>🚨 Ôn lại các câu hay sai</span>
-          <span id="mistakeCountBadge" class="badge-count">0</span>
-        </button>
+        <div class="header-actions">
+          <div class="stats-bar" aria-label="Thống kê học tập nhanh">
+            <span class="stat-pill" title="Tổng số sao tích lũy">⭐ <strong id="totalStarsCount">0</strong></span>
+            <span class="stat-pill streak" title="Chuỗi giữ lửa">🔥 Chuỗi giữ lửa: <strong id="streakDaysCount">0</strong> ngày</span>
+            <button id="openStatsBtn" class="btn-stats" type="button">📊 Bảng thành tích</button>
+          </div>
+          <div class="action-buttons-row">
+            <button id="openSrsBtn" class="btn-srs" type="button" title="Ôn tập từ vựng đến hạn theo phương pháp lặp lại ngắt quãng">
+              <span>⏰ Từ vựng đến giờ ôn</span>
+              <span id="srsDueBadge" class="badge-srs">0</span>
+            </button>
+            <button id="reviewMistakesBtn" class="btn-mistakes" type="button" title="Làm lại các câu đã từng trả lời sai">
+              <span>🚨 Ôn lại các câu hay sai</span>
+              <span id="mistakeCountBadge" class="badge-count">0</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Daily Goal Progress Strip -->
+      <div class="daily-goal-strip" aria-label="Mục tiêu học tập mỗi ngày">
+        <div class="daily-goal-info">
+          <span>🎯 Mục tiêu hôm nay: <strong id="dailyGoalText">0/10</strong> câu đúng</span>
+          <span id="dailyGoalDoneTag" class="goal-done-tag hidden">✅ Đã hoàn thành!</span>
+        </div>
+        <div class="daily-goal-track">
+          <div id="dailyGoalFill" class="daily-goal-fill" style="width: 0%"></div>
+        </div>
+      </div>
+      <div id="goalCelebrationBanner" class="goal-celebration hidden">
+        <span>🎉 Chúc mừng! Bạn đã hoàn thành mục tiêu 10 câu đúng hôm nay và giữ vững chuỗi lửa 🔥!</span>
+        <button id="closeCelebrationBtn" type="button" class="btn-close-mini" aria-label="Đóng thông báo">✕</button>
       </div>
 
       <nav class="quick-nav" aria-label="Chọn lớp, chế độ và bài học">
@@ -75,28 +103,35 @@
           </div>
         </div>
 
-        <!-- 3-Step Tabs -->
+        <!-- 4-Step Tabs -->
         <div class="tabs-bar" role="tablist" aria-label="Các bước học bài">
           <button class="tab-btn active" role="tab" aria-selected="true" data-tab="vocab" id="tabBtnVocab">
             <span class="tab-step">Bước 1</span>
-            <span class="tab-name">Từ vựng &amp; Phát âm</span>
+            <span class="tab-name">Từ vựng &amp; Nói</span>
           </button>
           <button class="tab-btn" role="tab" aria-selected="false" data-tab="grammar" id="tabBtnGrammar">
             <span class="tab-step">Bước 2</span>
-            <span class="tab-name">Ngữ pháp &amp; Lỗi hay sai</span>
+            <span class="tab-name">Ngữ pháp &amp; Lỗi sai</span>
           </button>
           <button class="tab-btn" role="tab" aria-selected="false" data-tab="practice" id="tabBtnPractice">
             <span class="tab-step">Bước 3</span>
-            <span class="tab-name">Luyện tập &amp; Sửa lỗi</span>
+            <span class="tab-name">Luyện tập</span>
+          </button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="match" id="tabBtnMatch">
+            <span class="tab-step">Bước 4</span>
+            <span class="tab-name">🎮 Game nối từ</span>
           </button>
         </div>
 
         <!-- Tab 1: Vocabulary & Pronunciation -->
         <section id="tabVocab" class="tab-panel active" role="tabpanel" aria-labelledby="tabBtnVocab">
           <div class="panel-intro">
-            <p>Bấm <strong>🔊 Đọc chuẩn (1.0x)</strong> để nghe tốc độ tự nhiên, hoặc <strong>🐢 Đọc chậm (0.7x)</strong> để nghe rõ âm cuối.</p>
+            <p>Bấm <strong>🔊 Đọc chuẩn (1.0x)</strong>, <strong>🐢 Đọc chậm (0.65x)</strong> để nghe kỹ, và bấm <strong>🎙️ Luyện đọc</strong> để chấm điểm phát âm trực tiếp!</p>
             <div id="speechWarning" class="speech-warning hidden">
               Trình duyệt của bạn chưa hỗ trợ đọc giọng nói Web Speech API. Bạn vẫn có thể xem phiên âm IPA để tự luyện đọc nhé!
+            </div>
+            <div id="micWarning" class="speech-warning hidden">
+              Trình duyệt của bạn chưa hỗ trợ nhận diện giọng nói (SpeechRecognition). Hãy dùng Chrome/Edge để luyện chấm điểm phát âm nhé!
             </div>
           </div>
           <div id="vocabGrid" class="vocab-grid"></div>
@@ -119,6 +154,32 @@
           </div>
           <div id="practiceList" class="practice-list"></div>
         </section>
+
+        <!-- Tab 4: Mini-Game Match Cards -->
+        <section id="tabMatch" class="tab-panel" role="tabpanel" aria-labelledby="tabBtnMatch">
+          <div class="practice-header">
+            <div class="practice-stats">
+              <span>⏱️ Thời gian: <strong id="matchTimerText">0.0s</strong></span>
+              <span class="stat-sep">•</span>
+              <span>🏆 Kỷ lục: <strong id="matchBestText">Chưa có</strong></span>
+            </div>
+            <button id="restartMatchBtn" class="btn-secondary" type="button">🔀 Chơi ván mới</button>
+          </div>
+          <div id="matchFeedback" class="match-feedback hidden"></div>
+          <div id="matchBoard" class="match-board"></div>
+        </section>
+      </section>
+
+      <!-- SRS Golden-Time Review View -->
+      <section id="srsView" class="hidden">
+        <div class="srs-banner">
+          <div>
+            <h2>⏰ Ôn tập Thời điểm vàng (Lặp lại ngắt quãng)</h2>
+            <p>Các từ bạn vừa học hoặc hay đọc sai sẽ được tự động nhắc lại đúng lúc sau 1 ngày, 3 ngày, 7 ngày để nhớ lâu dài.</p>
+          </div>
+          <button id="backFromSrsBtn" class="btn-primary" type="button">⬅️ Quay lại bài học</button>
+        </div>
+        <div id="srsContainer" class="srs-container"></div>
       </section>
 
       <!-- Mistake Review View -->
@@ -140,6 +201,48 @@
     <footer class="app-footer">
       <p>Ứng dụng tự học tiếng Anh Lớp 1–9 • Chạy trực tiếp trên trình duyệt, dữ liệu lưu tại máy bạn (localStorage).</p>
     </footer>
+  </div>
+
+  <!-- Stats & Progress Modal -->
+  <div id="statsModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="statsModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="statsModalTitle">📊 Bảng thành tích học tập</h2>
+        <button id="closeStatsBtn" class="modal-close" type="button" aria-label="Đóng bảng thành tích">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-summary-grid">
+          <div class="summary-box stars">
+            <span class="summary-label">Tổng sao tích lũy</span>
+            <strong id="modalTotalStars" class="summary-value">0 ⭐</strong>
+          </div>
+          <div class="summary-box streak">
+            <span class="summary-label">Chuỗi ngày học</span>
+            <strong id="modalStreakDays" class="summary-value">0 ngày 🔥</strong>
+          </div>
+          <div class="summary-box units">
+            <span class="summary-label">Bài đã hoàn thành</span>
+            <strong id="modalCompletedUnits" class="summary-value">0 / 280</strong>
+          </div>
+        </div>
+
+        <div class="modal-section">
+          <h3>📚 Tiến độ hoàn thành từng lớp</h3>
+          <div id="gradeProgressList" class="grade-progress-list"></div>
+        </div>
+
+        <div class="modal-section">
+          <h3>📅 Lịch sử học tập theo ngày</h3>
+          <div id="dailyHistoryContainer"></div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button id="resetAllStatsBtn" class="btn-outline-danger" type="button">🗑️ Xóa dữ liệu học tập</button>
+        <button id="closeStatsFooterBtn" class="btn-primary" type="button">Đóng</button>
+      </div>
+    </div>
   </div>
 
   <!-- Load 9 grade data files (works seamlessly on file:// without a server) -->
