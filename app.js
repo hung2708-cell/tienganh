@@ -36,6 +36,20 @@
   const els = {
     mainTabLessonsBtn: document.getElementById("mainTabLessonsBtn"),
     mainTabTopicsBtn: document.getElementById("mainTabTopicsBtn"),
+    mainTabIpaBtn: document.getElementById("mainTabIpaBtn"),
+    ipaView: document.getElementById("ipaView"),
+    ipaQuizStartBtn: document.getElementById("ipaQuizStartBtn"),
+    ipaQuizPanel: document.getElementById("ipaQuizPanel"),
+    ipaQuizScore: document.getElementById("ipaQuizScore"),
+    ipaQuizRestartBtn: document.getElementById("ipaQuizRestartBtn"),
+    ipaQuizCloseBtn: document.getElementById("ipaQuizCloseBtn"),
+    ipaQuizList: document.getElementById("ipaQuizList"),
+    ipaChartContainer: document.getElementById("ipaChartContainer"),
+    ipaDetailModal: document.getElementById("ipaDetailModal"),
+    closeIpaDetailBtn: document.getElementById("closeIpaDetailBtn"),
+    closeIpaDetailFooterBtn: document.getElementById("closeIpaDetailFooterBtn"),
+    ipaDetailTitle: document.getElementById("ipaDetailTitle"),
+    ipaDetailBody: document.getElementById("ipaDetailBody"),
     quickNavBar: document.getElementById("quickNavBar"),
     gradeSelect: document.getElementById("gradeSelect"),
     speedBtns: document.querySelectorAll(".speed-btn"),
@@ -2387,6 +2401,7 @@
     els.lessonView.classList.add("hidden");
     els.mistakeView.classList.add("hidden");
     if (els.topicsView) els.topicsView.classList.add("hidden");
+    if (els.ipaView) els.ipaView.classList.add("hidden");
     if (els.examView) els.examView.classList.add("hidden");
     els.srsView.classList.remove("hidden");
     renderSrsView();
@@ -2712,6 +2727,7 @@
     if (els.filterBarWrap) els.filterBarWrap.classList.add("hidden");
     els.lessonView.classList.add("hidden");
     if (els.topicsView) els.topicsView.classList.add("hidden");
+    if (els.ipaView) els.ipaView.classList.add("hidden");
     if (els.srsView) els.srsView.classList.add("hidden");
     if (els.examView) els.examView.classList.add("hidden");
     els.mistakeView.classList.add("hidden");
@@ -2766,21 +2782,27 @@
     if (els.globalSearchInput) els.globalSearchInput.value = "";
     if (els.clearSearchBtn) els.clearSearchBtn.classList.add("hidden");
     if (els.searchView) els.searchView.classList.add("hidden");
-    if (els.filterBarWrap) els.filterBarWrap.classList.toggle("hidden", section === "topics");
+    if (els.filterBarWrap) els.filterBarWrap.classList.toggle("hidden", section !== "lessons");
     if (els.mainTabLessonsBtn) els.mainTabLessonsBtn.classList.toggle("active", section === "lessons");
     if (els.mainTabTopicsBtn) els.mainTabTopicsBtn.classList.toggle("active", section === "topics");
-    if (els.quickNavBar) els.quickNavBar.classList.toggle("hidden", section === "topics");
+    if (els.mainTabIpaBtn) els.mainTabIpaBtn.classList.toggle("active", section === "ipa");
+    if (els.quickNavBar) els.quickNavBar.classList.toggle("hidden", section !== "lessons");
 
     els.mistakeView.classList.add("hidden");
     if (els.srsView) els.srsView.classList.add("hidden");
     if (els.examView) els.examView.classList.add("hidden");
+    if (els.topicsView) els.topicsView.classList.add("hidden");
+    if (els.ipaView) els.ipaView.classList.add("hidden");
+    if (els.ipaView) els.ipaView.classList.add("hidden");
+    els.lessonView.classList.add("hidden");
 
     if (section === "topics") {
-      els.lessonView.classList.add("hidden");
       if (els.topicsView) els.topicsView.classList.remove("hidden");
       renderTopicsView();
+    } else if (section === "ipa") {
+      if (els.ipaView) els.ipaView.classList.remove("hidden");
+      renderIpaChart();
     } else {
-      if (els.topicsView) els.topicsView.classList.add("hidden");
       els.lessonView.classList.remove("hidden");
       renderLesson();
     }
@@ -2804,6 +2826,7 @@
     els.lessonView.classList.add("hidden");
     if (els.srsView) els.srsView.classList.add("hidden");
     if (els.topicsView) els.topicsView.classList.add("hidden");
+    if (els.ipaView) els.ipaView.classList.add("hidden");
     if (els.examView) els.examView.classList.add("hidden");
     els.mistakeView.classList.remove("hidden");
     renderMistakeView();
@@ -2883,6 +2906,7 @@
     if (els.filterBarWrap) els.filterBarWrap.classList.add("hidden");
     els.lessonView.classList.add("hidden");
     if (els.topicsView) els.topicsView.classList.add("hidden");
+    if (els.ipaView) els.ipaView.classList.add("hidden");
     if (els.srsView) els.srsView.classList.add("hidden");
     if (els.examView) els.examView.classList.add("hidden");
     els.mistakeView.classList.add("hidden");
@@ -3722,12 +3746,244 @@
     }
   }
 
+  // Interactive 44-Sound IPA Chart & Grade 10 Pronunciation Quiz
+  function formatIpaHighlightedWord(word, highlight) {
+    const w = String(word || "");
+    const h = String(highlight || "");
+    if (!h) return escapeHtml(w);
+    const idx = w.toLowerCase().indexOf(h.toLowerCase());
+    if (idx === -1) return escapeHtml(w);
+    const before = escapeHtml(w.slice(0, idx));
+    const mid = escapeHtml(w.slice(idx, idx + h.length));
+    const after = escapeHtml(w.slice(idx + h.length));
+    return `${before}<span class="ipa-hl">${mid}</span>${after}`;
+  }
+
+  function formatQuizUnderlinedWord(word, underline) {
+    const w = String(word || "");
+    const u = String(underline || "");
+    if (!u) return escapeHtml(w);
+    const idx = w.toLowerCase().lastIndexOf(u.toLowerCase());
+    if (idx === -1) return escapeHtml(w);
+    const before = escapeHtml(w.slice(0, idx));
+    const mid = escapeHtml(w.slice(idx, idx + u.length));
+    const after = escapeHtml(w.slice(idx + u.length));
+    return `${before}<span class="ipa-underline">${mid}</span>${after}`;
+  }
+
+  function renderIpaChart() {
+    if (!els.ipaChartContainer) return;
+    const ipaData = window.ENGLISH_IPA;
+    if (!ipaData) {
+      els.ipaChartContainer.innerHTML = '<div class="empty-state">Chưa nạp được dữ liệu Bảng IPA.</div>';
+      return;
+    }
+
+    const groups = [
+      {
+        title: "1. Nguyên âm đơn (Monophthongs - 12 âm)",
+        items: ipaData.monophthongs || [],
+        tileClass: () => "vowel-mono",
+        legendHtml: ""
+      },
+      {
+        title: "2. Nguyên âm đôi (Diphthongs - 8 âm)",
+        items: ipaData.diphthongs || [],
+        tileClass: () => "vowel-diph",
+        legendHtml: ""
+      },
+      {
+        title: "3. Phụ âm (Consonants - 24 âm)",
+        items: ipaData.consonants || [],
+        tileClass: (item) => (item.voicing === "voiceless" ? "cons-voiceless" : "cons-voiced"),
+        legendHtml: `
+          <div class="ipa-legend">
+            <span class="ipa-legend-pill voiceless">Vô thanh (Không rung cổ họng)</span>
+            <span class="ipa-legend-pill voiced">Hữu thanh (Rung cổ họng)</span>
+          </div>
+        `
+      }
+    ];
+
+    els.ipaChartContainer.innerHTML = "";
+    groups.forEach((grp) => {
+      const card = document.createElement("div");
+      card.className = "ipa-group-card";
+      card.innerHTML = `
+        <div class="ipa-group-head">
+          <h3 class="ipa-group-title">${escapeHtml(grp.title)}</h3>
+          ${grp.legendHtml}
+        </div>
+        <div class="ipa-grid"></div>
+      `;
+      const grid = card.querySelector(".ipa-grid");
+      grp.items.forEach((sound) => {
+        const tile = document.createElement("button");
+        tile.type = "button";
+        tile.className = `ipa-tile ${grp.tileClass(sound)}`;
+        tile.innerHTML = `
+          <span class="ipa-symbol">${escapeHtml(sound.symbol)}</span>
+          <span class="ipa-sample-word">${escapeHtml(sound.soundWord)}</span>
+        `;
+        tile.addEventListener("click", () => openIpaDetailModal(sound));
+        grid.appendChild(tile);
+      });
+      els.ipaChartContainer.appendChild(card);
+    });
+  }
+
+  function openIpaDetailModal(sound) {
+    if (!els.ipaDetailModal || !els.ipaDetailBody || !sound) return;
+    if (els.ipaDetailTitle) {
+      els.ipaDetailTitle.textContent = `🔤 Âm ${sound.symbol} — ${sound.type}`;
+    }
+
+    els.ipaDetailBody.innerHTML = `
+      <div class="ipa-modal-hero">
+        <div class="ipa-modal-symbol">${escapeHtml(sound.symbol)}</div>
+        <div class="ipa-tip-box">
+          <div><strong>Khẩu hình miệng &amp; mẹo đọc:</strong></div>
+          <div>${escapeHtml(sound.tip)}</div>
+          <div style="margin-top:6px;">
+            <button type="button" id="ipaHeroSpeakBtn" class="btn-mini">🔊 Nghe từ mồi "${escapeHtml(sound.soundWord)}"</button>
+          </div>
+        </div>
+      </div>
+      <div class="modal-section">
+        <h3>📚 3 từ ví dụ quen thuộc</h3>
+        <div id="ipaExamplesContainer" style="display:flex; flex-direction:column; gap:10px;"></div>
+      </div>
+    `;
+
+    const heroSpeak = document.getElementById("ipaHeroSpeakBtn");
+    if (heroSpeak) {
+      heroSpeak.addEventListener("click", () => speakText(sound.soundWord, getPreferredSpeechRate()));
+    }
+
+    const exContainer = document.getElementById("ipaExamplesContainer");
+    (sound.examples || []).forEach((ex) => {
+      const row = document.createElement("div");
+      row.className = "ipa-example-row";
+      row.innerHTML = `
+        <div class="ipa-example-top">
+          <div>
+            <span class="ipa-ex-word">${formatIpaHighlightedWord(ex.word, ex.highlight)}</span>
+            <span class="vocab-ipa" style="margin-left:6px;">${escapeHtml(ex.ipa)}</span>
+            <span style="margin-left:6px; color:#475569; font-weight:600;">• ${escapeHtml(ex.vi)}</span>
+          </div>
+          <div class="ipa-ex-actions">
+            <button type="button" class="btn-mini ipa-play-norm">🔊 Chuẩn</button>
+            <button type="button" class="btn-mini ipa-play-slow">🐢 Chậm (0.7x)</button>
+            <button type="button" class="btn-mini ipa-mic-try" style="background:#fdf2f8; border-color:#fbcfe8; color:#be185d;">🎙️ Luyện đọc</button>
+          </div>
+        </div>
+        <div class="speak-result hidden"></div>
+      `;
+
+      const resEl = row.querySelector(".speak-result");
+      const micBtn = row.querySelector(".ipa-mic-try");
+      row.querySelector(".ipa-play-norm").addEventListener("click", () => speakText(ex.word, getPreferredSpeechRate(), row));
+      row.querySelector(".ipa-play-slow").addEventListener("click", () => speakText(ex.word, 0.7, row));
+      micBtn.addEventListener("click", () => startPronunciationCheck(ex.word, micBtn, resEl));
+      exContainer.appendChild(row);
+    });
+
+    els.ipaDetailModal.classList.remove("hidden");
+    speakText(sound.soundWord, getPreferredSpeechRate());
+  }
+
+  function closeIpaDetailModal() {
+    if (els.ipaDetailModal) els.ipaDetailModal.classList.add("hidden");
+  }
+
+  function startIpaQuiz() {
+    const ipaData = window.ENGLISH_IPA;
+    if (!ipaData || !Array.isArray(ipaData.oddOneOutQuiz) || !els.ipaQuizPanel || !els.ipaQuizList) return;
+
+    const questions = shuffleArray(ipaData.oddOneOutQuiz).slice(0, 10);
+    let answered = 0;
+    let correctCount = 0;
+    els.ipaQuizScore.textContent = `0/${questions.length}`;
+    els.ipaQuizList.innerHTML = "";
+    els.ipaQuizPanel.classList.remove("hidden");
+
+    questions.forEach((q, idx) => {
+      const card = document.createElement("div");
+      card.className = "question-card";
+      card.innerHTML = `
+        <div class="question-meta">
+          <span>Câu ${idx + 1}/${questions.length} • Chuẩn đề thi vào Lớp 10</span>
+          <span>Tìm từ phát âm khác</span>
+        </div>
+        <div class="question-prompt">Chọn từ có phần gạch chân phát âm khác với các từ còn lại:</div>
+        <div class="options-grid"></div>
+        <div class="feedback-box hidden"></div>
+      `;
+
+      const grid = card.querySelector(".options-grid");
+      const fb = card.querySelector(".feedback-box");
+      const labels = ["A", "B", "C", "D"];
+
+      q.options.forEach((opt, optIdx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+        btn.innerHTML = `<strong>${labels[optIdx]}.</strong> ${formatQuizUnderlinedWord(opt.word, opt.underline)}`;
+        btn.addEventListener("click", () => {
+          const isCorrect = optIdx === q.answerIndex;
+          answered++;
+          if (isCorrect) correctCount++;
+          recordDailyAnswer(isCorrect);
+          els.ipaQuizScore.textContent = `${correctCount}/${questions.length}`;
+
+          grid.querySelectorAll(".option-btn").forEach((b, bIdx) => {
+            b.disabled = true;
+            if (bIdx === q.answerIndex) b.classList.add("selected-correct");
+          });
+          if (!isCorrect) btn.classList.add("selected-wrong");
+
+          const ipaBreakdown = q.options
+            .map((o, i) => `<strong>${labels[i]}.</strong> ${escapeHtml(o.word)} (${escapeHtml(o.ipa)})`)
+            .join(" • ");
+          fb.innerHTML = `
+            <div class="feedback-box ${isCorrect ? "correct" : "wrong"}">
+              <div><strong>${isCorrect ? "✅ Chính xác!" : `❌ Chưa đúng! Đáp án đúng là ${labels[q.answerIndex]}. ${escapeHtml(q.options[q.answerIndex].word)}`}</strong></div>
+              <div style="margin-top:4px;">🔤 Phiên âm: ${ipaBreakdown}</div>
+              <div style="margin-top:4px;">💡 <strong>Giải thích:</strong> ${escapeHtml(q.explanation)}</div>
+            </div>
+          `;
+          fb.classList.remove("hidden");
+        });
+        grid.appendChild(btn);
+      });
+
+      els.ipaQuizList.appendChild(card);
+    });
+
+    els.ipaQuizPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
   function bindEvents() {
     if (els.mainTabLessonsBtn) {
       els.mainTabLessonsBtn.addEventListener("click", () => switchMainSection("lessons"));
     }
     if (els.mainTabTopicsBtn) {
       els.mainTabTopicsBtn.addEventListener("click", () => switchMainSection("topics"));
+    }
+    if (els.mainTabIpaBtn) {
+      els.mainTabIpaBtn.addEventListener("click", () => switchMainSection("ipa"));
+    }
+    if (els.ipaQuizStartBtn) els.ipaQuizStartBtn.addEventListener("click", startIpaQuiz);
+    if (els.ipaQuizRestartBtn) els.ipaQuizRestartBtn.addEventListener("click", startIpaQuiz);
+    if (els.ipaQuizCloseBtn && els.ipaQuizPanel) {
+      els.ipaQuizCloseBtn.addEventListener("click", () => els.ipaQuizPanel.classList.add("hidden"));
+    }
+    if (els.closeIpaDetailBtn) els.closeIpaDetailBtn.addEventListener("click", closeIpaDetailModal);
+    if (els.closeIpaDetailFooterBtn) els.closeIpaDetailFooterBtn.addEventListener("click", closeIpaDetailModal);
+    if (els.ipaDetailModal) {
+      els.ipaDetailModal.addEventListener("click", (e) => {
+        if (e.target === els.ipaDetailModal) closeIpaDetailModal();
+      });
     }
     if (els.topicSelect) {
       els.topicSelect.addEventListener("change", () => {

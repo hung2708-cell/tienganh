@@ -1057,40 +1057,294 @@ window.ENGLISH_DATA[6].advanced.units.push(
   }
 );
 
-// Role-play Dialogues for Units 1-3 (Global Success Grade 6)
+// Role-play Dialogues for All 12 Units (Global Success Grade 6: Getting Started & Communication)
 (function () {
   const dlgMap = {
     unit1: [
       {
-        title: "Hội thoại 1: Ngày đầu ở trường mới",
+        title: "Hội thoại 1 (Getting Started): Ngày đầu ở trường mới",
         turns: [
-          { speaker: "Phong", role: "A", en: "Hi, Vy. Are you ready for the new school year?", vi: "Chào Vy. Bạn đã sẵn sàng cho năm học mới chưa?", ipa: "/haɪ viː ɑːr juː ˈredi fɔːr ðə njuː skuːl jɪər/" },
-          { speaker: "Vy", role: "B", en: "Yes, I am so excited! I have new books and a smart uniform.", vi: "Rồi, mình hào hứng lắm! Mình có sách mới và đồng phục đẹp.", ipa: "/jes aɪ æm səʊ ɪkˈsaɪtɪd aɪ hæv njuː bʊks ænd ə smɑːt ˈjuːnɪfɔːm/" },
-          { speaker: "Phong", role: "A", en: "Look! Who is that girl with Duy?", vi: "Nhìn kìa! Bạn nữ đi cùng Duy là ai thế?", ipa: "/lʊk huː ɪz ðæt ɡɜːl wɪð zuːi/" },
-          { speaker: "Vy", role: "B", en: "That is our new classmate, Mi. Let us say hello!", vi: "Đó là bạn cùng lớp mới của chúng ta, Mi. Cùng ra chào bạn ấy đi!", ipa: "/ðæt ɪz ˈaʊər njuː ˈklɑːsmeɪt miː lets seɪ həˈləʊ/" },
-          { speaker: "Phong", role: "A", en: "Great! We can show her around the school.", vi: "Tuyệt! Chúng mình có thể dẫn bạn ấy đi tham quan trường.", ipa: "/ɡreɪt wiː kæn ʃəʊ hɜːr əˈraʊnd ðə skuːl/" }
+          { speaker: "Phong", role: "A", en: "Hi, Vy! Are you ready for our new school year?", vi: "Chào Vy! Bạn đã sẵn sàng cho năm học mới chưa?", ipa: "/haɪ viː ɑːr juː ˈredi fɔːr ˈaʊər njuː skuːl jɪər/" },
+          { speaker: "Vy", role: "B", en: "Yes, I am! Look, I'm wearing my smart uniform and carrying a new calculator.", vi: "Rồi chứ! Nhìn nè, mình mặc đồng phục đẹp và mang máy tính bỏ túi mới.", ipa: "/jes aɪ æm lʊk aɪm ˈweərɪŋ maɪ smɑːt ˈjuːnɪfɔːm ænd ˈkæriɪŋ ə njuː ˈkælkjuleɪtər/" },
+          { speaker: "Phong", role: "A", en: "Cool! Do you always have a compass and textbooks in your school bag?", vi: "Ngầu đấy! Bạn có luôn mang compa và sách giáo khoa trong cặp không?", ipa: "/kuːl duː juː ˈɔːlweɪz hæv ə ˈkʌmpəs ænd ˈtekstbʊks ɪn jɔːr skuːl bæɡ/" },
+          { speaker: "Vy", role: "B", en: "Of course! By the way, that's Duy's new friend, Mi.", vi: "Tất nhiên rồi! Nhân tiện, kia là bạn mới của Duy, bạn Mi.", ipa: "/ɒv kɔːs baɪ ðə weɪ ðæts zuːiz njuː frend miː/" },
+          { speaker: "Phong", role: "A", en: "Let's walk over and say hello to her!", vi: "Chúng mình cùng đi tới chào bạn ấy đi!", ipa: "/lets wɔːk ˈəʊvər ænd seɪ həˈləʊ tuː hɜːr/" },
+          { speaker: "Vy", role: "B", en: "Great idea! She usually studies hard and likes English too.", vi: "Ý hay đấy! Bạn ấy thường học rất chăm và cũng thích tiếng Anh nữa.", ipa: "/ɡreɪt aɪˈdɪə ʃiː ˈjuːʒuəli ˈstʌdiz hɑːd ænd laɪks ˈɪŋɡlɪʃ tuː/" }
+        ]
+      },
+      {
+        title: "Hội thoại 2 (Communication): Giới thiệu trường & Thói quen học tập",
+        turns: [
+          { speaker: "Nick", role: "A", en: "Phong, what's your new school like? Is it a boarding school?", vi: "Phong ơi, trường mới của bạn thế nào? Có phải trường nội trú không?", ipa: "/fɒŋ wɒts jɔːr njuː skuːl laɪk ɪz ɪt ə ˈbɔːdɪŋ skuːl/" },
+          { speaker: "Phong", role: "B", en: "No, it isn't. It's a big day school with a green playground.", vi: "Không phải đâu. Đó là trường bán trú lớn với sân chơi xanh mát.", ipa: "/nəʊ ɪt ˈɪznt ɪts ə bɪɡ deɪ skuːl wɪð ə ɡriːn ˈpleɪɡraʊnd/" },
+          { speaker: "Nick", role: "A", en: "How do you often go to school?", vi: "Bạn thường đi học bằng gì?", ipa: "/haʊ duː juː ˈɒfn ɡəʊ tuː skuːl/" },
+          { speaker: "Phong", role: "B", en: "I usually ride my bike with Duy, and I'm never late for class.", vi: "Mình thường đạp xe cùng Duy và mình không bao giờ đi học muộn.", ipa: "/aɪ ˈjuːʒuəli raɪd maɪ baɪk wɪð zuːi ænd aɪm ˈnevər leɪt fɔːr klɑːs/" },
+          { speaker: "Nick", role: "A", en: "What subjects do you have on Mondays?", vi: "Thứ Hai bạn có những môn học nào?", ipa: "/wɒt ˈsʌbdʒɪkts duː juː hæv ɒn ˈmʌndeɪz/" },
+          { speaker: "Phong", role: "B", en: "We have Maths, Science, and English. I love English!", vi: "Bọn mình có Toán, Khoa học và Tiếng Anh. Mình rất thích Tiếng Anh!", ipa: "/wiː hæv mæθs ˈsaɪəns ænd ˈɪŋɡlɪʃ aɪ lʌv ˈɪŋɡlɪʃ/" }
         ]
       }
     ],
     unit2: [
       {
-        title: "Hội thoại 1: Ngôi nhà của Mi",
+        title: "Hội thoại 1 (Getting Started): Ngôi nhà của Mi",
         turns: [
-          { speaker: "Nick", role: "A", en: "Wow, your house is lovely, Mi! Where do you live?", vi: "Ồ, nhà bạn dễ thương quá Mi ơi! Bạn sống ở đâu thế?", ipa: "/waʊ jɔːr haʊs ɪz ˈlʌvli miː weər duː juː lɪv/" },
-          { speaker: "Mi", role: "B", en: "I live in a town house with my parents and my brother.", vi: "Mình sống trong một căn nhà phố cùng bố mẹ và anh trai.", ipa: "/aɪ lɪv ɪn ə taʊn haʊs wɪð maɪ ˈpeərənts ænd maɪ ˈbrʌðər/" },
-          { speaker: "Nick", role: "A", en: "How many rooms are there in your house?", vi: "Nhà bạn có bao nhiêu phòng?", ipa: "/haʊ ˈmeni ruːmz ɑːr ðeər ɪn jɔːr haʊs/" },
-          { speaker: "Mi", role: "B", en: "There are six rooms, including a big living room and a kitchen.", vi: "Có sáu phòng, gồm một phòng khách lớn và một nhà bếp.", ipa: "/ðeər ɑːr sɪks ruːmz ɪnˈkluːdɪŋ ə bɪɡ ˈlɪvɪŋ ruːm ænd ə ˈkɪtʃɪn/" }
+          { speaker: "Nick", role: "A", en: "Your house is so lovely, Mi! Do you live in a town house?", vi: "Nhà bạn dễ thương quá Mi ơi! Bạn sống trong nhà phố phải không?", ipa: "/jɔːr haʊs ɪz səʊ ˈlʌvli miː duː juː lɪv ɪn ə taʊn haʊs/" },
+          { speaker: "Mi", role: "B", en: "Yes, I do. My cousin's family lives in a country house.", vi: "Đúng rồi. Còn gia đình anh họ mình sống ở nhà nông thôn.", ipa: "/jes aɪ duː maɪ ˈkʌznz ˈfæməli lɪvz ɪn ə ˈkʌntri haʊs/" },
+          { speaker: "Nick", role: "A", en: "How many rooms are there in Mi's house?", vi: "Nhà của Mi có bao nhiêu phòng vậy?", ipa: "/haʊ ˈmeni ruːmz ɑːr ðeər ɪn miːz haʊs/" },
+          { speaker: "Mi", role: "B", en: "There are six rooms: a living room, a kitchen, two bedrooms, and two bathrooms.", vi: "Có sáu phòng: một phòng khách, một bếp, hai phòng ngủ và hai phòng tắm.", ipa: "/ðeər ɑːr sɪks ruːmz ə ˈlɪvɪŋ ruːm ə ˈkɪtʃɪn tuː ˈbedruːmz ænd tuː ˈbɑːθruːmz/" },
+          { speaker: "Nick", role: "A", en: "Look! Where's your cat sleeping?", vi: "Nhìn kìa! Con mèo của bạn đang ngủ ở đâu thế?", ipa: "/lʊk weəz jɔːr kæt ˈsliːpɪŋ/" },
+          { speaker: "Mi", role: "B", en: "It's sleeping under the sofa, right next to the bookshelf.", vi: "Nó đang ngủ dưới ghế sô-pha, ngay bên cạnh giá sách đấy.", ipa: "/ɪts ˈsliːpɪŋ ˈʌndər ðə ˈsəʊfə raɪt nekst tuː ðə ˈbʊkʃelf/" }
+        ]
+      },
+      {
+        title: "Hội thoại 2 (Communication): Sắp xếp đồ đạc trong phòng",
+        turns: [
+          { speaker: "Chau", role: "A", en: "What's inside your bedroom, Phong?", vi: "Trong phòng ngủ của bạn có gì thế Phong?", ipa: "/wɒts ˌɪnˈsaɪd jɔːr ˈbedruːm fɒŋ/" },
+          { speaker: "Phong", role: "B", en: "There's a big bed, a desk, and a wooden chest of drawers.", vi: "Có một chiếc giường lớn, một bàn học và một tủ ngăn kéo bằng gỗ.", ipa: "/ðeəz ə bɪɡ bed ə desk ænd ə ˈwʊdn tʃest ɒv drɔːz/" },
+          { speaker: "Chau", role: "A", en: "Is your computer on the desk or in front of the window?", vi: "Máy tính của bạn ở trên bàn hay trước cửa sổ?", ipa: "/ɪz jɔːr kəmˈpjuːtər ɒn ðə desk ɔːr ɪn frʌnt ɒv ðə ˈwɪndəʊ/" },
+          { speaker: "Phong", role: "B", en: "It's on the desk, between the lamp and my pencil case.", vi: "Nó ở trên bàn, giữa chiếc đèn và hộp bút của mình.", ipa: "/ɪts ɒn ðə desk bɪˈtwiːn ðə læmp ænd maɪ ˈpensl keɪs/" },
+          { speaker: "Chau", role: "A", en: "What about your kitchen? Do you have a dishwasher?", vi: "Thế còn nhà bếp thì sao? Nhà bạn có máy rửa bát không?", ipa: "/wɒt əˈbaʊt jɔːr ˈkɪtʃɪn duː juː hæv ə ˈdɪʃwɒʃər/" },
+          { speaker: "Phong", role: "B", en: "Yes, the dishwasher is next to the cupboard!", vi: "Có chứ, máy rửa bát đặt ngay cạnh tủ chén bát!", ipa: "/jes ðə ˈdɪʃwɒʃər ɪz nekst tuː ðə ˈkʌbəd/" }
         ]
       }
     ],
     unit3: [
       {
-        title: "Hội thoại 1: Miêu tả bạn thân",
+        title: "Hội thoại 1 (Getting Started): Một buổi dã ngoại cùng bạn bè",
         turns: [
-          { speaker: "Chau", role: "A", en: "Can you pass me the biscuits, please?", vi: "Bạn đưa giúp mình gói bánh quy nhé?", ipa: "/kæn juː pɑːs miː ðə ˈbɪskɪts pliːz/" },
-          { speaker: "Phuc", role: "B", en: "Here you are! Look, Mai and Minh are coming.", vi: "Của bạn đây! Nhìn kìa, Mai và Minh đang tới.", ipa: "/hɪər juː ɑːr lʊk maɪ ænd mɪŋ ɑːr ˈkʌmɪŋ/" },
-          { speaker: "Chau", role: "A", en: "What is Mai like?", vi: "Tính cách của Mai thế nào?", ipa: "/wɒt ɪz maɪ laɪk/" },
-          { speaker: "Phuc", role: "B", en: "She is kind, creative, and always helps her friends.", vi: "Bạn ấy tốt bụng, sáng tạo và luôn giúp đỡ bạn bè.", ipa: "/ʃiː ɪz kaɪnd kriˈeɪtɪv ænd ˈɔːlweɪz helps hɜːr frendz/" }
+          { speaker: "Nam", role: "A", en: "Can you pass me the biscuits, please, Chau?", vi: "Bạn đưa giúp mình gói bánh quy nhé, Châu?", ipa: "/kæn juː pɑːs miː ðə ˈbɪskɪts pliːz tʃaʊ/" },
+          { speaker: "Chau", role: "B", en: "Sure, here you are! Look, Mai and Minh are coming.", vi: "Chắc chắn rồi, của bạn đây! Nhìn kìa, Mai và Minh đang tới.", ipa: "/ʃʊər hɪər juː ɑːr lʊk maɪ ænd mɪŋ ɑːr ˈkʌmɪŋ/" },
+          { speaker: "Nam", role: "A", en: "Let's invite them to join our picnic!", vi: "Chúng mình cùng mời hai bạn ấy tham gia buổi dã ngoại nhé!", ipa: "/lets ɪnˈvaɪt ðem tuː dʒɔɪn ˈaʊər ˈpɪknɪk/" },
+          { speaker: "Chau", role: "B", en: "What are they doing right now?", vi: "Bây giờ hai bạn ấy đang làm gì thế?", ipa: "/wɒt ɑːr ðeɪ ˈduːɪŋ raɪt naʊ/" },
+          { speaker: "Nam", role: "A", en: "They're carrying fruit and taking photos near the lake.", vi: "Họ đang mang trái cây và chụp ảnh gần bờ hồ.", ipa: "/ðeər ˈkæriɪŋ fruːt ænd ˈteɪkɪŋ ˈfəʊtəʊz nɪər ðə leɪk/" },
+          { speaker: "Chau", role: "B", en: "Awesome! I'm baking a chocolate cake for everyone tomorrow.", vi: "Tuyệt quá! Ngày mai mình sẽ nướng một chiếc bánh sô-cô-la cho cả nhóm.", ipa: "/ˈɔːsəm aɪm ˈbeɪkɪŋ ə ˈtʃɒklət keɪk fɔːr ˈevriwʌn təˈmɒrəʊ/" }
+        ]
+      },
+      {
+        title: "Hội thoại 2 (Communication): Ngoại hình & Tính cách bạn thân",
+        turns: [
+          { speaker: "Mi", role: "A", en: "Who's your best friend at school, Duy?", vi: "Ai là bạn thân nhất của bạn ở trường thế Duy?", ipa: "/huːz jɔːr best frend æt skuːl zuːi/" },
+          { speaker: "Duy", role: "B", en: "It's Phong. He has short black hair and big brown eyes.", vi: "Là Phong. Cậu ấy có mái tóc đen ngắn và đôi mắt nâu to.", ipa: "/ɪts fɒŋ hiː hæz ʃɔːt blæk heər ænd bɪɡ braʊn aɪz/" },
+          { speaker: "Mi", role: "A", en: "What's he like? Is he talkative or shy?", vi: "Tính cách cậu ấy thế nào? Cậu ấy hay nói hay nhút nhát?", ipa: "/wɒts hiː laɪk ɪz hiː ˈtɔːkətɪv ɔːr ʃaɪ/" },
+          { speaker: "Duy", role: "B", en: "He's very confident, creative, and hard-working.", vi: "Cậu ấy rất tự tin, sáng tạo và chăm chỉ.", ipa: "/hiːz ˈveri ˈkɒnfɪdənt kriˈeɪtɪv ænd hɑːd ˈwɜːkɪŋ/" },
+          { speaker: "Mi", role: "A", en: "Does he like helping classmates with homework?", vi: "Cậu ấy có thích giúp bạn cùng lớp làm bài tập không?", ipa: "/dʌz hiː laɪk ˈhelpɪŋ ˈklɑːsmeɪts wɪð ˈhəʊmwɜːk/" },
+          { speaker: "Duy", role: "B", en: "Yes! That's why everyone loves his friendly personality.", vi: "Có chứ! Đó là lý do ai cũng quý tính cách thân thiện của cậu ấy.", ipa: "/jes ðæts waɪ ˈevriwʌn lʌvz hɪz ˈfrendli ˌpɜːsəˈnæləti/" }
+        ]
+      }
+    ],
+    unit4: [
+      {
+        title: "Hội thoại 1 (Getting Started): Khu phố của chúng mình",
+        turns: [
+          { speaker: "Phong", role: "A", en: "Welcome to my neighbourhood, Nick! Let's go to the art gallery first.", vi: "Chào mừng đến khu phố của mình, Nick! Trước tiên cùng đi phòng trưng bày nghệ thuật nhé.", ipa: "/ˈwelkəm tuː maɪ ˈneɪbəhʊd nɪk lets ɡəʊ tuː ði ɑːt ˈɡæləri fɜːst/" },
+          { speaker: "Nick", role: "B", en: "Great! Shall we go by bike or walk there?", vi: "Tuyệt! Chúng mình đi xe đạp hay đi bộ tới đó?", ipa: "/ɡreɪt ʃæl wiː ɡəʊ baɪ baɪk ɔːr wɔːk ðeər/" },
+          { speaker: "Phong", role: "A", en: "It's convenient to walk because it's closer than the railway station.", vi: "Đi bộ rất tiện vì nó gần hơn nhà ga xe lửa.", ipa: "/ɪts kənˈviːniənt tuː wɔːk bɪˈkɒz ɪts ˈkləʊsər ðæn ðə ˈreɪlweɪ ˈsteɪʃn/" },
+          { speaker: "Nick", role: "B", en: "Is your neighbourhood quieter than the city centre?", vi: "Khu phố của bạn có yên tĩnh hơn trung tâm thành phố không?", ipa: "/ɪz jɔːr ˈneɪbəhʊd ˈkwaɪətər ðæn ðə ˈsɪti ˈsentər/" },
+          { speaker: "Phong", role: "A", en: "Yes, it's much more peaceful, and the streets are wider too.", vi: "Có, yên bình hơn nhiều, và đường phố cũng rộng rãi hơn.", ipa: "/jes ɪts mʌtʃ mɔːr ˈpiːsfl ænd ðə striːts ɑːr ˈwaɪdər tuː/" },
+          { speaker: "Nick", role: "B", en: "I love it! Let's visit the big square after that.", vi: "Mình thích nơi này! Sau đó chúng mình ghé quảng trường lớn nhé.", ipa: "/aɪ lʌv ɪt lets ˈvɪzɪt ðə bɪɡ skweər ˈɑːftər ðæt/" }
+        ]
+      },
+      {
+        title: "Hội thoại 2 (Communication): Hỏi đường đến nhà thờ lớn",
+        turns: [
+          { speaker: "Trang", role: "A", en: "Excuse me, could you tell me the way to the cathedral?", vi: "Xin lỗi, bạn có thể chỉ cho mình đường đến nhà thờ lớn không?", ipa: "/ɪkˈskjuːz miː kʊd juː tel miː ðə weɪ tuː ðə kəˈθiːdrəl/" },
+          { speaker: "Minh", role: "B", en: "Sure! Go straight ahead, then take the second turning on the left.", vi: "Chắc chắn rồi! Bạn đi thẳng, sau đó rẽ ở ngã rẽ thứ hai bên trái.", ipa: "/ʃʊər ɡəʊ streɪt əˈhed ðen teɪk ðə ˈsekənd ˈtɜːnɪŋ ɒn ðə left/" },
+          { speaker: "Trang", role: "A", en: "Is it far from the post office?", vi: "Nó có xa bưu điện không?", ipa: "/ɪz ɪt fɑːr frɒm ðə pəʊst ˈɒfɪs/" },
+          { speaker: "Minh", role: "B", en: "No, it's right opposite the park, just five minutes on foot.", vi: "Không xa đâu, nó nằm ngay đối diện công viên, chỉ mất 5 phút đi bộ.", ipa: "/nəʊ ɪts raɪt ˈɒpəzɪt ðə pɑːk dʒʌst faɪv ˈmɪnɪts ɒn fʊt/" },
+          { speaker: "Trang", role: "A", en: "Thank you so much! Is there a supermarket nearby?", vi: "Cảm ơn bạn rất nhiều! Gần đó có siêu thị không?", ipa: "/θæŋk juː səʊ mʌtʃ ɪz ðeər ə ˈsuːpəmɑːkɪt ˈnɪəbaɪ/" },
+          { speaker: "Minh", role: "B", en: "Yes, there's a modern supermarket right next to the square.", vi: "Có đấy, có một siêu thị hiện đại ngay cạnh quảng trường.", ipa: "/jes ðeəz ə ˈmɒdn ˈsuːpəmɑːkɪt raɪt nekst tuː ðə skweər/" }
+        ]
+      }
+    ],
+    unit5: [
+      {
+        title: "Hội thoại 1 (Getting Started): Kỳ quan thiên nhiên Việt Nam",
+        turns: [
+          { speaker: "Mi", role: "A", en: "Look at these photos! Viet Nam has so many natural wonders.", vi: "Nhìn những bức ảnh này xem! Việt Nam có thật nhiều kỳ quan thiên nhiên.", ipa: "/lʊk æt ðiːz ˈfəʊtəʊz ˌvjetˈnæm hæz səʊ ˈmeni ˈnætʃrəl ˈwʌndəz/" },
+          { speaker: "Phong", role: "B", en: "Yes! Ha Long Bay has thousands of islands, and Son Doong is a huge cave.", vi: "Đúng vậy! Vịnh Hạ Long có hàng nghìn hòn đảo, còn Sơn Đoòng là hang động khổng lồ.", ipa: "/jes hɑː lɒŋ beɪ hæz ˈθaʊzndz ɒv ˈaɪləndz ænd sɜːn duːŋ ɪz ə hjuːdʒ keɪv/" },
+          { speaker: "Mi", role: "A", en: "What about Mui Ne? I heard it looks like a small desert!", vi: "Thế còn Mũi Né? Mình nghe nói ở đó trông như một sa mạc nhỏ!", ipa: "/wɒt əˈbaʊt muːi neɪ aɪ hɜːd ɪt lʊks laɪk ə smɔːl ˈdezət/" },
+          { speaker: "Phong", role: "B", en: "That's right! And Fansipan is on the Hoang Lien Son mountain range.", vi: "Đúng rồi! Còn đỉnh Fansipan nằm trên dãy núi Hoàng Liên Sơn.", ipa: "/ðæts raɪt ænd fænsɪpæn ɪz ɒn ðə hwɑːŋ lɪen sɜːn ˈmaʊntən reɪndʒ/" },
+          { speaker: "Mi", role: "A", en: "If we go hiking there, what items must we bring?", vi: "Nếu chúng mình đi leo núi ở đó, cần phải mang theo những đồ gì?", ipa: "/ɪf wiː ɡəʊ ˈhaɪkɪŋ ðeər wɒt ˈaɪtəmz mʌst wiː brɪŋ/" },
+          { speaker: "Phong", role: "B", en: "We must bring a compass, some water, and a few plasters.", vi: "Chúng ta phải mang la bàn, một ít nước và vài miếng băng cá nhân.", ipa: "/wiː mʌst brɪŋ ə ˈkʌmpəs sʌm ˈwɔːtər ænd ə fjuː ˈplɑːstəz/" }
+        ]
+      },
+      {
+        title: "Hội thoại 2 (Communication): Nội quy khi đi du lịch sinh thái",
+        turns: [
+          { speaker: "Nick", role: "A", en: "Tomorrow we're visiting a national park. What are the rules?", vi: "Ngày mai lớp mình đi tham quan vườn quốc gia. Có những quy tắc gì thế?", ipa: "/təˈmɒrəʊ wɪər ˈvɪzɪtɪŋ ə ˈnæʃnəl pɑːk wɒt ɑːr ðə ruːlz/" },
+          { speaker: "Chau", role: "B", en: "First, you mustn't drop litter or pick wild flowers.", vi: "Đầu tiên, bạn không được vứt rác hay hái hoa dại.", ipa: "/fɜːst juː ˈmʌsnt drɒp ˈlɪtər ɔːr pɪk waɪld ˈflaʊəz/" },
+          { speaker: "Nick", role: "A", en: "Got it! Must we wear warm clothes in the mountain area?", vi: "Hiểu rồi! Chúng mình có phải mặc áo ấm ở vùng núi không?", ipa: "/ɡɒt ɪt mʌst wiː weər wɔːm kləʊðz ɪn ðə ˈmaʊntən ˈeəriə/" },
+          { speaker: "Chau", role: "B", en: "Yes, you must bring a waterproof coat and some suncream too.", vi: "Có chứ, bạn phải mang áo khoác chống nước và thêm ít kem chống nắng.", ipa: "/jes juː mʌst brɪŋ ə ˈwɔːtəpruːf kəʊt ænd sʌm ˈsʌnkriːm tuː/" },
+          { speaker: "Nick", role: "A", en: "Can we light a fire in the forest?", vi: "Chúng mình có được đốt lửa trong rừng không?", ipa: "/kæn wiː laɪt ə ˈfaɪər ɪn ðə ˈfɒrɪst/" },
+          { speaker: "Chau", role: "B", en: "No! Visitors mustn't make a fire because it's dangerous for trees.", vi: "Không đâu! Du khách bị cấm đốt lửa vì rất nguy hiểm cho cây rừng.", ipa: "/nəʊ ˈvɪzɪtəz ˈmʌsnt meɪk ə ˈfaɪər bɪˈkɒz ɪts ˈdeɪndʒərəs fɔːr triːz/" }
+        ]
+      }
+    ],
+    unit6: [
+      {
+        title: "Hội thoại 1 (Getting Started): Chuẩn bị đón Tết",
+        turns: [
+          { speaker: "Phong", role: "A", en: "Tet is coming soon! How does your family prepare for Tet, Mi?", vi: "Tết sắp đến rồi! Gia đình bạn chuẩn bị Tết thế nào, Mi?", ipa: "/tet ɪz ˈkʌmɪŋ suːn haʊ dʌz jɔːr ˈfæməli prɪˈpeər fɔːr tet miː/" },
+          { speaker: "Mi", role: "B", en: "We clean the furniture, decorate our house, and buy some peach flowers.", vi: "Nhà mình lau dọn đồ đạc, trang trí nhà cửa và mua vài cành hoa đào.", ipa: "/wiː kliːn ðə ˈfɜːnɪtʃər ˈdekəreɪt ˈaʊər haʊs ænd baɪ sʌm piːtʃ ˈflaʊəz/" },
+          { speaker: "Phong", role: "A", en: "Do you have any special food for Tet?", vi: "Nhà bạn có món ăn đặc biệt nào cho ngày Tết không?", ipa: "/duː juː hæv ˈeni ˈspeʃl fuːd fɔːr tet/" },
+          { speaker: "Mi", role: "B", en: "Yes, we always make banh chung and gather for a big family dinner.", vi: "Có chứ, nhà mình luôn gói bánh chưng và sum họp ăn bữa tối gia đình.", ipa: "/jes wiː ˈɔːlweɪz meɪk bɑːn tʃʊŋ ænd ˈɡæðər fɔːr ə bɪɡ ˈfæməli ˈdɪnər/" },
+          { speaker: "Phong", role: "A", en: "Should we visit our grandparents on the first day of Tet?", vi: "Chúng ta có nên đi thăm ông bà vào ngày mùng 1 Tết không?", ipa: "/ʃʊd wiː ˈvɪzɪt ˈaʊər ˈɡrænpeərənts ɒn ðə fɜːst deɪ ɒv tet/" },
+          { speaker: "Mi", role: "B", en: "Definitely! We should wish them good health and a happy new year.", vi: "Chắc chắn rồi! Chúng ta nên chúc ông bà sức khỏe và năm mới vui vẻ.", ipa: "/ˈdefɪnətli wiː ʃʊd wɪʃ ðem ɡʊd helθ ænd ə ˈhæpi njuː jɪər/" }
+        ]
+      },
+      {
+        title: "Hội thoại 2 (Communication): Nên và Không nên làm ngày Tết",
+        turns: [
+          { speaker: "Nick", role: "A", en: "It's my first Tet in Viet Nam! What should I do?", vi: "Đây là cái Tết đầu tiên của mình ở Việt Nam! Mình nên làm gì?", ipa: "/ɪts maɪ fɜːst tet ɪn ˌvjetˈnæm wɒt ʃʊd aɪ duː/" },
+          { speaker: "Chau", role: "B", en: "You should behave politely, smile a lot, and give lucky money to kids.", vi: "Bạn nên cư xử lịch sự, cười thật nhiều và lì xì cho trẻ nhỏ.", ipa: "/juː ʃʊd bɪˈheɪv pəˈlaɪtli smaɪl ə lɒt ænd ɡɪv ˈlʌki ˈmʌni tuː kɪdz/" },
+          { speaker: "Nick", role: "A", en: "And what shouldn't I do during Tet?", vi: "Và mình không nên làm gì trong dịp Tết?", ipa: "/ænd wɒt ˈʃʊdnt aɪ duː ˈdjʊərɪŋ tet/" },
+          { speaker: "Chau", role: "B", en: "You shouldn't break things or throw rubbish on the street.", vi: "Bạn không nên làm vỡ đồ đạc hay vứt rác ra đường.", ipa: "/juː ˈʃʊdnt breɪk θɪŋz ɔːr θrəʊ ˈrʌbɪʃ ɒn ðə striːt/" },
+          { speaker: "Nick", role: "A", en: "Should I ask for lucky money from adults?", vi: "Mình có nên xin tiền lì xì từ người lớn không?", ipa: "/ʃʊd aɪ ɑːsk fɔːr ˈlʌki ˈmʌni frɒm ˈædʌlts/" },
+          { speaker: "Chau", role: "B", en: "No, you shouldn't! Just say nice New Year wishes instead.", vi: "Không nên đâu! Hãy nói những lời chúc năm mới tốt đẹp nhé.", ipa: "/nəʊ juː ˈʃʊdnt dʒʌst seɪ naɪs njuː jɪər ˈwɪʃɪz ɪnˈsted/" }
+        ]
+      }
+    ],
+    unit7: [
+      {
+        title: "Hội thoại 1 (Getting Started): Chương trình TV yêu thích",
+        turns: [
+          { speaker: "Phong", role: "A", en: "What are you watching on TV, Hung?", vi: "Bạn đang xem gì trên TV thế Hùng?", ipa: "/wɒt ɑːr juː ˈwɒtʃɪŋ ɒn ˌtiːˈviː hʊŋ/" },
+          { speaker: "Hung", role: "B", en: "I'm watching an animated film. It's funny and educational!", vi: "Mình đang xem một bộ phim hoạt hình. Nó vừa vui vừa mang tính giáo dục!", ipa: "/aɪm ˈwɒtʃɪŋ ən ˈænɪmeɪtɪd fɪlm ɪts ˈfʌni ænd ˌedʒuˈkeɪʃənl/" },
+          { speaker: "Phong", role: "A", en: "Which channel is it on?", vi: "Nó chiếu trên kênh nào thế?", ipa: "/wɪtʃ ˈtʃænl ɪz ɪt ɒn/" },
+          { speaker: "Hung", role: "B", en: "It's on VTV7, so many students watch it after school.", vi: "Trên kênh VTV7, vì vậy nhiều học sinh xem sau giờ học.", ipa: "/ɪts ɒn viː tiː viː ˈsevn səʊ ˈmeni ˈstjuːdnts wɒtʃ ɪt ˈɑːftər skuːl/" },
+          { speaker: "Phong", role: "A", en: "I like comedies, but I don't have much time on weekdays.", vi: "Mình thích phim hài, nhưng ngày thường mình không có nhiều thời gian.", ipa: "/aɪ laɪk ˈkɒmədiz bʌt aɪ dəʊnt hæv mʌtʃ taɪm ɒn ˈwiːkdeɪz/" },
+          { speaker: "Hung", role: "B", en: "Let's watch a talent show together this Saturday evening!", vi: "Tối thứ Bảy này chúng mình cùng xem chương trình tài năng nhé!", ipa: "/lets wɒtʃ ə ˈtælənt ʃəʊ təˈɡeðər ðɪs ˈsætədeɪ ˈiːvnɪŋ/" }
+        ]
+      },
+      {
+        title: "Hội thoại 2 (Communication): Hỏi đáp về thói quen xem TV",
+        turns: [
+          { speaker: "Mai", role: "A", en: "How often do you watch television, Duy?", vi: "Bạn xem TV thường xuyên thế nào, Duy?", ipa: "/haʊ ˈɒfn duː juː wɒtʃ ˈtelɪvɪʒn zuːi/" },
+          { speaker: "Duy", role: "B", en: "I watch it for an hour a day, and I love wildlife programmes.", vi: "Mình xem một tiếng mỗi ngày và rất thích chương trình động vật hoang dã.", ipa: "/aɪ wɒtʃ ɪt fɔːr ən ˈaʊər ə deɪ ænd aɪ lʌv ˈwaɪldlaɪf ˈprəʊɡræmz/" },
+          { speaker: "Mai", role: "A", en: "Why do you enjoy wildlife programmes?", vi: "Tại sao bạn lại thích chương trình động vật hoang dã?", ipa: "/waɪ duː juː ɪnˈdʒɔɪ ˈwaɪldlaɪf ˈprəʊɡræmz/" },
+          { speaker: "Duy", role: "B", en: "Because viewers can learn amazing facts about animals in nature.", vi: "Vì người xem có thể học được nhiều sự thật thú vị về động vật tự nhiên.", ipa: "/bɪˈkɒz ˈvjuːəz kæn lɜːn əˈmeɪzɪŋ fækts əˈbaʊt ˈænɪmlz ɪn ˈneɪtʃər/" },
+          { speaker: "Mai", role: "A", en: "Is your sister a fan of game shows too?", vi: "Em gái bạn cũng thích trò chơi truyền hình chứ?", ipa: "/ɪz jɔːr ˈsɪstər ə fæn ɒv ɡeɪm ʃəʊz tuː/" },
+          { speaker: "Duy", role: "B", en: "Yes, she loves music shows, so we take turns with the remote control.", vi: "Có, em ấy thích ca nhạc, nên bọn mình thay phiên nhau cầm điều khiển.", ipa: "/jes ʃiː lʌvz ˈmjuːzɪk ʃəʊz səʊ wiː teɪk tɜːnz wɪð ðə rɪˈməʊt kənˈtrəʊl/" }
+        ]
+      }
+    ],
+    unit8: [
+      {
+        title: "Hội thoại 1 (Getting Started): Ở trung tâm thể thao",
+        turns: [
+          { speaker: "Duong", role: "A", en: "Hi, Mai! Did you go to the gym yesterday?", vi: "Chào Mai! Hôm qua bạn có đi phòng tập thể dục không?", ipa: "/haɪ maɪ dɪd juː ɡəʊ tuː ðə dʒɪm ˈjestədeɪ/" },
+          { speaker: "Mai", role: "B", en: "Yes, I did! I practised aerobics and felt super energetic.", vi: "Có chứ! Mình đã tập thể dục nhịp điệu và thấy tràn đầy năng lượng.", ipa: "/jes aɪ dɪd aɪ ˈpræktɪst eəˈrəʊbɪks ænd felt ˈsuːpər ˌenəˈdʒetɪk/" },
+          { speaker: "Duong", role: "A", en: "What sports equipment do you need for swimming?", vi: "Đi bơi thì bạn cần những dụng cụ thể thao gì?", ipa: "/wɒt spɔːts ɪˈkwɪpmənt duː juː niːd fɔːr ˈswɪmɪŋ/" },
+          { speaker: "Mai", role: "B", en: "You need a pair of goggles to protect your eyes.", vi: "Bạn cần một chiếc kính bơi để bảo vệ mắt.", ipa: "/juː niːd ə peər ɒv ˈɡɒɡlz tuː prəˈtekt jɔːr aɪz/" },
+          { speaker: "Duong", role: "A", en: "I played table tennis last Sunday, and I bought a new racket!", vi: "Chủ nhật trước mình chơi bóng bàn và đã mua một chiếc vợt mới!", ipa: "/aɪ pleɪd ˈteɪbl ˈtenɪs lɑːst ˈsʌndeɪ ænd aɪ bɔːt ə njuː ˈrækɪt/" },
+          { speaker: "Mai", role: "B", en: "Awesome! Don't forget to warm up before we play a match!", vi: "Tuyệt vời! Đừng quên khởi động trước khi chúng mình đấu một trận nhé!", ipa: "/ˈɔːsəm dəʊnt fəˈɡet tuː wɔːm ʌp bɪˈfɔːr wiː pleɪ ə mætʃ/" }
+        ]
+      },
+      {
+        title: "Hội thoại 2 (Communication): Trò chuyện về vận động viên & luật chơi",
+        turns: [
+          { speaker: "Phong", role: "A", en: "Who's your favourite sportsperson, Nick?", vi: "Vận động viên yêu thích của bạn là ai, Nick?", ipa: "/huːz jɔːr ˈfeɪvərɪt ˈspɔːtspɜːsn nɪk/" },
+          { speaker: "Nick", role: "B", en: "It's Pelé! He scored over a thousand goals and was a great footballer.", vi: "Là Pelé! Ông ấy ghi hơn một nghìn bàn thắng và là cầu thủ vĩ đại.", ipa: "/ɪts peˈleɪ hiː skɔːd ˈəʊvər ə ˈθaʊznd ɡəʊlz ænd wɒz ə ɡreɪt ˈfʊtbɔːlər/" },
+          { speaker: "Phong", role: "A", en: "Did you watch the marathon race on TV last night?", vi: "Tối qua bạn có xem cuộc đua ma-ra-tông trên TV không?", ipa: "/dɪd juː wɒtʃ ðə ˈmærəθən reɪs ɒn ˌtiːˈviː lɑːst naɪt/" },
+          { speaker: "Nick", role: "B", en: "Yes, the runners were so fast! What about karate?", vi: "Có, các vận động viên chạy nhanh lắm! Thế còn môn võ ka-ra-tê thì sao?", ipa: "/jes ðə ˈrʌnəz wɜːr səʊ fɑːst wɒt əˈbaʊt kəˈrɑːti/" },
+          { speaker: "Phong", role: "A", en: "I started karate last month. Practice every day to get stronger!", vi: "Mình mới tập ka-ra-tê tháng trước. Hãy luyện tập mỗi ngày để khỏe hơn nhé!", ipa: "/aɪ ˈstɑːtɪd kəˈrɑːti lɑːst mʌnθ ˈpræktɪs ˈevri deɪ tuː ɡet ˈstrɒŋɡər/" },
+          { speaker: "Nick", role: "B", en: "And never give up when a game is tough!", vi: "Và đừng bao giờ bỏ cuộc khi trận đấu khó khăn nhé!", ipa: "/ænd ˈnevər ɡɪv ʌp wen ə ɡeɪm ɪz tʌf/" }
+        ]
+      }
+    ],
+    unit9: [
+      {
+        title: "Hội thoại 1 (Getting Started): Những thành phố nổi tiếng",
+        turns: [
+          { speaker: "Mai", role: "A", en: "Look at these holiday photos from London, Tom!", vi: "Nhìn những bức ảnh kỳ nghỉ ở Luân Đôn này xem, Tom!", ipa: "/lʊk æt ðiːz ˈhɒlədeɪ ˈfəʊtəʊz frɒm ˈlʌndən tɒm/" },
+          { speaker: "Tom", role: "B", en: "What a wonderful city! Is that Big Ben, the famous landmark?", vi: "Thành phố tuyệt vời quá! Kia có phải tháp đồng hồ Big Ben, địa danh nổi tiếng không?", ipa: "/wɒt ə ˈwʌndəfl ˈsɪti ɪz ðæt bɪɡ ben ðə ˈfeɪməs ˈlændmɑːk/" },
+          { speaker: "Mai", role: "A", en: "Yes! And this is a photo of a royal palace. Whose camera is this?", vi: "Đúng rồi! Còn đây là ảnh cung điện hoàng gia. Máy ảnh này của ai thế?", ipa: "/jes ænd ðɪs ɪz ə ˈfəʊtəʊ ɒv ə ˈrɔɪəl ˈpælɪs huːz ˈkæmrə ɪz ðɪs/" },
+          { speaker: "Tom", role: "B", en: "It's mine! Your photos are nice, and ours are clear too.", vi: "Của mình đấy! Ảnh của bạn đẹp lắm, ảnh của tụi mình cũng rất rõ nét.", ipa: "/ɪts maɪn jɔːr ˈfəʊtəʊz ɑːr naɪs ænd ˈaʊəz ɑːr klɪər tuː/" },
+          { speaker: "Mai", role: "A", en: "How were the people in Sydney?", vi: "Con người ở Sydney thế nào?", ipa: "/haʊ wɜːr ðə ˈpiːpl ɪn ˈsɪdni/" },
+          { speaker: "Tom", role: "B", en: "They were friendly and helpful, and the weather was sunny!", vi: "Họ rất thân thiện và hay giúp đỡ, thời tiết lại nắng đẹp nữa!", ipa: "/ðeɪ wɜːr ˈfrendli ænd ˈhelpfl ænd ðə ˈweðər wɒz ˈsʌni/" }
+        ]
+      },
+      {
+        title: "Hội thoại 2 (Communication): Khám phá ẩm thực đường phố",
+        turns: [
+          { speaker: "Chau", role: "A", en: "Have you ever visited a floating market in Viet Nam, Nick?", vi: "Bạn đã bao giờ đi chợ nổi ở Việt Nam chưa, Nick?", ipa: "/hæv juː ˈevər ˈvɪzɪtɪd ə ˈfləʊtɪŋ ˈmɑːkɪt ɪn ˌvjetˈnæm nɪk/" },
+          { speaker: "Nick", role: "B", en: "Yes! Boats sell fresh fruit and delicious street food.", vi: "Rồi chứ! Các chiếc thuyền bán trái cây tươi và đồ ăn đường phố rất ngon.", ipa: "/jes bəʊts sel freʃ fruːt ænd dɪˈlɪʃəs striːt fuːd/" },
+          { speaker: "Chau", role: "A", en: "Look at that food stall over there! What a colourful market!", vi: "Nhìn quầy hàng ăn đằng kia kìa! Khu chợ đầy màu sắc quá!", ipa: "/lʊk æt ðæt fuːd stɔːl ˈəʊvər ðeər wɒt ə ˈkʌləfl ˈmɑːkɪt/" },
+          { speaker: "Nick", role: "B", en: "Is that blue backpack yours?", vi: "Chiếc ba lô màu xanh kia có phải của bạn không?", ipa: "/ɪz ðæt bluː ˈbækpæk jɔːz/" },
+          { speaker: "Chau", role: "A", en: "No, mine is red. That blue one is Phong's.", vi: "Không, cái của mình màu đỏ. Cái màu xanh đó là của Phong.", ipa: "/nəʊ maɪn ɪz red ðæt bluː wʌn ɪz fɒŋz/" },
+          { speaker: "Nick", role: "B", en: "Let's buy a postcard as a souvenir for my sister!", vi: "Chúng mình mua một tấm bưu thiếp làm quà lưu niệm cho em gái mình nhé!", ipa: "/lets baɪ ə ˈpəʊstkɑːd æz ə ˌsuːvəˈnɪər fɔːr maɪ ˈsɪstər/" }
+        ]
+      }
+    ],
+    unit10: [
+      {
+        title: "Hội thoại 1 (Getting Started): Ngôi nhà trong tương lai",
+        turns: [
+          { speaker: "Nick", role: "A", en: "What are you drawing, Phong? It looks like a UFO!", vi: "Bạn đang vẽ gì thế Phong? Trông giống đĩa bay quá!", ipa: "/wɒt ɑːr juː ˈdrɔːɪŋ fɒŋ ɪt lʊks laɪk ə ˌjuː ef ˈəʊ/" },
+          { speaker: "Phong", role: "B", en: "Haha, it's my future house! It will be in the mountains.", vi: "Haha, đó là ngôi nhà tương lai của mình! Nó sẽ ở trên núi.", ipa: "/ˈhɑːhɑː ɪts maɪ ˈfjuːtʃər haʊs ɪt wɪl biː ɪn ðə ˈmaʊntɪnz/" },
+          { speaker: "Nick", role: "A", en: "Where will your future house be, and what energy will it use?", vi: "Nhà tương lai của bạn sẽ ở đâu và dùng năng lượng gì?", ipa: "/weər wɪl jɔːr ˈfjuːtʃər haʊs biː ænd wɒt ˈenədʒi wɪl ɪt juːz/" },
+          { speaker: "Phong", role: "B", en: "It will use solar energy and have twenty smart rooms.", vi: "Nó sẽ dùng năng lượng mặt trời và có hai mươi phòng thông minh.", ipa: "/ɪt wɪl juːz ˈsəʊlər ˈenədʒi ænd hæv ˈtwenti smɑːt ruːmz/" },
+          { speaker: "Nick", role: "A", en: "Will you have a wireless TV in space?", vi: "Bạn sẽ có TV không dây ngoài không gian chứ?", ipa: "/wɪl juː hæv ə ˈwaɪələs ˌtiːˈviː ɪn speɪs/" },
+          { speaker: "Phong", role: "B", en: "Maybe! A robot might help me clean the house too.", vi: "Có lẽ vậy! Một chú rô-bốt có thể sẽ giúp mình dọn nhà nữa.", ipa: "/ˈmeɪbi ə ˈrəʊbɒt maɪt help miː kliːn ðə haʊs tuː/" }
+        ]
+      },
+      {
+        title: "Hội thoại 2 (Communication): Thiết bị công nghệ cao trong nhà",
+        turns: [
+          { speaker: "Mi", role: "A", en: "What hi-tech appliances might we have in 2050, Chau?", vi: "Năm 2050 chúng ta có thể có những thiết bị công nghệ cao nào thế Châu?", ipa: "/wɒt ˈhaɪtek əˈplaɪənsɪz maɪt wiː hæv ɪn ˈtwenti ˈfɪfti tʃaʊ/" },
+          { speaker: "Chau", role: "B", en: "We might have a smart fridge that orders food automatically.", vi: "Chúng ta có thể có tủ lạnh thông minh tự động đặt đồ ăn.", ipa: "/wiː maɪt hæv ə smɑːt frɪdʒ ðæt ˈɔːdəz fuːd ˌɔːtəˈmætɪkli/" },
+          { speaker: "Mi", role: "A", en: "Will you live in a house on the ocean?", vi: "Bạn có định sống trong ngôi nhà trên đại dương không?", ipa: "/wɪl juː lɪv ɪn ə haʊs ɒn ði ˈəʊʃn/" },
+          { speaker: "Chau", role: "B", en: "I'm not sure. I might live by the sea to watch the waves.", vi: "Mình chưa chắc. Mình có lẽ sẽ sống gần biển để ngắm sóng.", ipa: "/aɪm nɒt ʃʊər aɪ maɪt lɪv baɪ ðə siː tuː wɒtʃ ðə weɪvz/" },
+          { speaker: "Mi", role: "A", en: "Will our future appliances save electricity?", vi: "Các thiết bị tương lai sẽ tiết kiệm điện chứ?", ipa: "/wɪl ˈaʊər ˈfjuːtʃər əˈplaɪənsɪz seɪv ɪˌlekˈtrɪsəti/" },
+          { speaker: "Chau", role: "B", en: "Yes, they definitely will! Everything will be super clean and green.", vi: "Chắc chắn rồi! Mọi thứ sẽ vô cùng sạch sẽ và xanh thân thiện.", ipa: "/jes ðeɪ ˈdefɪnətli wɪl ˈevriθɪŋ wɪl biː ˈsuːpər kliːn ænd ɡriːn/" }
+        ]
+      }
+    ],
+    unit11: [
+      {
+        title: "Hội thoại 1 (Getting Started): Sống xanh cùng 3R",
+        turns: [
+          { speaker: "Mi", role: "A", en: "What are you holding, Nick? A reusable shopping bag?", vi: "Bạn đang cầm gì thế Nick? Một chiếc túi mua sắm tái sử dụng à?", ipa: "/wɒt ɑːr juː ˈhəʊldɪŋ nɪk ə ˌriːˈjuːzəbl ˈʃɒpɪŋ bæɡ/" },
+          { speaker: "Nick", role: "B", en: "Yes! If we use reusable bags, we will reduce plastic rubbish.", vi: "Đúng rồi! Nếu chúng ta dùng túi tái sử dụng, ta sẽ giảm được rác thải nhựa.", ipa: "/jes ɪf wiː juːz ˌriːˈjuːzəbl bæɡz wiː wɪl rɪˈdjuːs ˈplæstɪk ˈrʌbɪʃ/" },
+          { speaker: "Mi", role: "A", en: "Great! We can also reuse old glass bottles as flower vases.", vi: "Tuyệt! Chúng mình cũng có thể tái sử dụng chai thủy tinh cũ làm lọ hoa.", ipa: "/ɡreɪt wiː kæn ˈɔːlsəʊ ˌriːˈjuːz əʊld ɡlɑːs ˈbɒtlz æz ˈflaʊər ˈvɑːzɪz/" },
+          { speaker: "Nick", role: "B", en: "And what should we do with an empty soda can?", vi: "Thế còn một vỏ lon nước ngọt rỗng thì nên làm gì?", ipa: "/ænd wɒt ʃʊd wiː duː wɪð ən ˈempti ˈsəʊdə kæn/" },
+          { speaker: "Mi", role: "A", en: "Put it in the recycling bin so the factory can recycle it.", vi: "Hãy bỏ vào thùng rác tái chế để nhà máy tái chế lại nó.", ipa: "/pʊt ɪt ɪn ðə ˌriːˈsaɪklɪŋ bɪn səʊ ðə ˈfæktri kæn ˌriːˈsaɪkl ɪt/" },
+          { speaker: "Nick", role: "B", en: "If everyone follows the 3Rs, our Earth will be much greener!", vi: "Nếu mọi người làm theo nguyên tắc 3R, Trái Đất sẽ xanh hơn nhiều!", ipa: "/ɪf ˈevriwʌn ˈfɒləʊz ðə θriː ɑːz ˈaʊər ɜːθ wɪl biː mʌtʃ ˈɡriːnər/" }
+        ]
+      },
+      {
+        title: "Hội thoại 2 (Communication): Ý tưởng bảo vệ môi trường ở trường",
+        turns: [
+          { speaker: "Phong", role: "A", en: "What will happen if we plant more trees around the school?", vi: "Điều gì sẽ xảy ra nếu chúng ta trồng thêm cây quanh trường?", ipa: "/wɒt wɪl ˈhæpən ɪf wiː plɑːnt mɔːr triːz əˈraʊnd ðə skuːl/" },
+          { speaker: "Trang", role: "B", en: "The air will be fresher, and we'll have cooler shade in summer.", vi: "Không khí sẽ trong lành hơn và mùa hè sẽ có bóng mát hơn.", ipa: "/ði eər wɪl biː ˈfreʃər ænd wiːl hæv ˈkuːlər ʃeɪd ɪn ˈsʌmər/" },
+          { speaker: "Phong", role: "A", en: "If I see a tap dripping, I will turn it off right away.", vi: "Nếu thấy vòi nước bị rỉ, mình sẽ khóa lại ngay lập tức.", ipa: "/ɪf aɪ siː ə tæp ˈdrɪpɪŋ aɪ wɪl tɜːn ɪt ɒf raɪt əˈweɪ/" },
+          { speaker: "Trang", role: "B", en: "Nice! And remember to swap old uniforms with younger students.", vi: "Hay lắm! Và nhớ trao đổi đồng phục cũ với các em khóa dưới nhé.", ipa: "/naɪs ænd rɪˈmembər tuː swɒp əʊld ˈjuːnɪfɔːmz wɪð ˈjʌŋɡər ˈstjuːdnts/" },
+          { speaker: "Phong", role: "A", en: "Should we start a Green Club this Friday?", vi: "Thứ Sáu này chúng mình thành lập Câu lạc bộ Xanh nhé?", ipa: "/ʃʊd wiː stɑːt ə ɡriːn klʌb ðɪs ˈfraɪdeɪ/" },
+          { speaker: "Trang", role: "B", en: "Yes! Let's invite an environmental teacher to join us.", vi: "Đồng ý! Hãy mời một thầy cô môn môi trường tham gia cùng chúng ta.", ipa: "/jes lets ɪnˈvaɪt ən ɪnˌvaɪrənˈmentl ˈtiːtʃər tuː dʒɔɪn ʌs/" }
+        ]
+      }
+    ],
+    unit12: [
+      {
+        title: "Hội thoại 1 (Getting Started): Triển lãm Rô-bốt quốc tế",
+        turns: [
+          { speaker: "Nick", role: "A", en: "Look at all these robots at the exhibition, Phong!", vi: "Nhìn tất cả các chú rô-bốt ở triển lãm này xem, Phong!", ipa: "/lʊk æt ɔːl ðiːz ˈrəʊbɒts æt ði ˌeksɪˈbɪʃn fɒŋ/" },
+          { speaker: "Phong", role: "B", en: "Wow! That home robot can do the dishes and iron clothes.", vi: "Ồ! Rô-bốt gia đình kia có thể rửa bát và là quần áo đấy.", ipa: "/waʊ ðæt həʊm ˈrəʊbɒt kæn duː ðə ˈdɪʃɪz ænd ˈaɪən kləʊðz/" },
+          { speaker: "Nick", role: "A", en: "Which one is the smartest robot here?", vi: "Chú rô-bốt nào thông minh nhất ở đây thế?", ipa: "/wɪtʃ wʌn ɪz ðə ˈsmɑːtɪst ˈrəʊbɒt hɪər/" },
+          { speaker: "Phong", role: "B", en: "I think the doctor robot is the smartest because it helps sick people.", vi: "Mình nghĩ rô-bốt bác sĩ thông minh nhất vì nó giúp đỡ người bệnh.", ipa: "/aɪ θɪŋk ðə ˈdɒktər ˈrəʊbɒt ɪz ðə ˈsmɑːtɪst bɪˈkɒz ɪt helps sɪk ˈpiːpl/" },
+          { speaker: "Nick", role: "A", en: "Look at that tall one! Can it guard our house at night?", vi: "Nhìn chú cao lớn kia kìa! Nó có thể canh gác nhà ban đêm không?", ipa: "/lʊk æt ðæt tɔːl wʌn kæn ɪt ɡɑːd ˈaʊər haʊs æt naɪt/" },
+          { speaker: "Phong", role: "B", en: "Yes, it's the strongest robot, and it can even repair broken machines!", vi: "Có, đó là rô-bốt khỏe nhất và nó còn sửa được cả máy móc hỏng!", ipa: "/jes ɪts ðə ˈstrɒŋɡɪst ˈrəʊbɒt ænd ɪt kæn ˈiːvn rɪˈpeər ˈbrəʊkən məˈʃiːnz/" }
+        ]
+      },
+      {
+        title: "Hội thoại 2 (Communication): Rô-bốt giúp ích gì cho cuộc sống?",
+        turns: [
+          { speaker: "Mi", role: "A", en: "If you could own one robot, what would it do, Duy?", vi: "Nếu được sở hữu một chú rô-bốt, bạn muốn nó làm gì thế Duy?", ipa: "/ɪf juː kʊd əʊn wʌn ˈrəʊbɒt wɒt wʊd ɪt duː zuːi/" },
+          { speaker: "Duy", role: "B", en: "I want a farmer robot that can pick fruit and water plants.", vi: "Mình muốn một rô-bốt nông dân có thể hái trái cây và tưới cây.", ipa: "/aɪ wɒnt ə ˈfɑːmər ˈrəʊbɒt ðæt kæn pɪk fruːt ænd ˈwɔːtər plɑːnts/" },
+          { speaker: "Mi", role: "A", en: "Cool! My robot would be the fastest at tidying my room.", vi: "Ngầu đấy! Rô-bốt của mình sẽ dọn phòng nhanh nhất luôn.", ipa: "/kuːl maɪ ˈrəʊbɒt wʊd biː ðə ˈfɑːstɪst æt ˈtaɪdiɪŋ maɪ ruːm/" },
+          { speaker: "Duy", role: "B", en: "Can robots understand our feelings in the future?", vi: "Trong tương lai rô-bốt có thể hiểu cảm xúc của con người không?", ipa: "/kæn ˈrəʊbɒts ˌʌndəˈstænd ˈaʊər ˈfiːlɪŋz ɪn ðə ˈfjuːtʃər/" },
+          { speaker: "Mi", role: "A", en: "Maybe! Teacher robots might even teach us English pronunciation.", vi: "Có thể lắm! Rô-bốt giáo viên có khi còn dạy chúng ta phát âm tiếng Anh.", ipa: "/ˈmeɪbi ˈtiːtʃər ˈrəʊbɒts maɪt ˈiːvn tiːtʃ ʌs ˈɪŋɡlɪʃ prəˌnʌnsiˈeɪʃn/" },
+          { speaker: "Duy", role: "B", en: "Haha, I still prefer learning together with real friends like you!", vi: "Haha, mình vẫn thích học cùng những người bạn thật như bạn hơn!", ipa: "/ˈhɑːhɑː aɪ stɪl prɪˈfɜːr ˈlɜːnɪŋ təˈɡeðər wɪð rɪəl frendz laɪk juː/" }
         ]
       }
     ]

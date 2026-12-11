@@ -1,4 +1,4 @@
-const CACHE_NAME = "english-1-9-v1";
+const CACHE_NAME = "english-1-9-v3";
 
 const STATIC_ASSETS = [
   "./",
@@ -18,7 +18,8 @@ const STATIC_ASSETS = [
   "./data/lop7.js",
   "./data/lop8.js",
   "./data/lop9.js",
-  "./data/topics.js"
+  "./data/topics.js",
+  "./data/ipa.js"
 ];
 
 function isNetworkFirstRequest(url) {

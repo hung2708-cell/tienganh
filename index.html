@@ -96,6 +96,9 @@
           <button id="mainTabTopicsBtn" class="main-menu-btn" type="button">
             📚 Chủ đề (720+ từ)
           </button>
+          <button id="mainTabIpaBtn" class="main-menu-btn" type="button">
+            🔤 Bảng IPA
+          </button>
         </div>
       </div>
 
@@ -327,6 +330,35 @@
           <button id="backFromSrsBtn" class="btn-primary" type="button">⬅️ Quay lại bài học</button>
         </div>
         <div id="srsContainer" class="srs-container"></div>
+      </section>
+
+      <!-- Interactive 44-Sound IPA Chart View -->
+      <section id="ipaView" class="hidden">
+        <div class="lesson-banner">
+          <div class="lesson-banner-main">
+            <span class="lesson-tag">44 Âm Chuẩn Quốc Tế • Luyện thi Lớp 10</span>
+            <h2>🔤 Bảng Phiên Âm Quốc Tế IPA Tương Tác</h2>
+            <p class="lesson-desc">Chạm vào từng âm để xem khẩu hình miệng, nghe mẫu và luyện đọc chấm điểm. Phụ âm vô thanh (xanh) &amp; hữu thanh (cam) giúp nhớ nhanh quy tắc -s/-es và -ed!</p>
+          </div>
+          <div class="topic-quick-actions">
+            <button id="ipaQuizStartBtn" class="btn-primary" type="button">🎯 Luyện bài tập tìm âm khác (Chuẩn đề thi lớp 10)</button>
+          </div>
+        </div>
+
+        <div id="ipaQuizPanel" class="topic-practice-panel hidden">
+          <div class="practice-header">
+            <div class="practice-stats">
+              <span>🎯 Tìm từ có phần gạch chân phát âm khác: <strong id="ipaQuizScore">0/10</strong></span>
+            </div>
+            <div class="mistake-actions">
+              <button id="ipaQuizRestartBtn" class="btn-secondary" type="button">🔄 Đề mới (10 câu)</button>
+              <button id="ipaQuizCloseBtn" class="btn-outline-danger" type="button">✕ Đóng</button>
+            </div>
+          </div>
+          <div id="ipaQuizList" class="practice-list"></div>
+        </div>
+
+        <div id="ipaChartContainer" class="ipa-chart-container"></div>
       </section>
 
       <!-- Topic Vocabulary Library View -->
@@ -592,6 +624,21 @@
     </div>
   </div>
 
+  <!-- IPA Sound Detail Modal -->
+  <div id="ipaDetailModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="ipaDetailTitle">
+    <div class="modal-card" style="max-width: 560px;">
+      <div class="modal-header">
+        <h2 id="ipaDetailTitle">🔤 Chi tiết âm IPA</h2>
+        <button id="closeIpaDetailBtn" class="modal-close" type="button" aria-label="Đóng chi tiết âm">✕</button>
+      </div>
+      <div id="ipaDetailBody" class="modal-body"></div>
+      <div class="modal-footer">
+        <span></span>
+        <button id="closeIpaDetailFooterBtn" class="btn-primary" type="button">Đóng</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Load 9 grade data files (works seamlessly on file:// without a server) -->
   <script src="data/lop1.js"></script>
   <script src="data/lop2.js"></script>
@@ -603,6 +650,7 @@
   <script src="data/lop8.js"></script>
   <script src="data/lop9.js"></script>
   <script src="data/topics.js"></script>
+  <script src="data/ipa.js"></script>
   <!-- Firebase SDK (compat v10 via CDN) -->
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
