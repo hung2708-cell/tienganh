@@ -1,4 +1,4 @@
-const CACHE_NAME = "tienganh-v10-mobile-fix";
+const CACHE_NAME = "tienganh-v13-scorecard";
 
 const STATIC_ASSETS = [
   "./",

@@ -2924,6 +2924,422 @@ body {
   }
 }
 
+/* Exam Pro: Urgent Timer, Question Palette, Flag & Full Review */
+.exam-unit-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.exam-clock.urgent {
+  color: #dc2626;
+  background: #fee2e2;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid #fca5a5;
+  animation: pulseClock 1s infinite;
+}
+
+@keyframes pulseClock {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.65; }
+}
+
+.exam-palette {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(38px, 1fr));
+  gap: 6px;
+  padding: 10px;
+  background: var(--bg-card);
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow-sm);
+}
+
+.exam-palette-btn {
+  min-height: 38px;
+  border-radius: 9px;
+  border: 1.5px solid var(--border);
+  background: #f8fafc;
+  color: var(--text-main);
+  font-size: 0.84rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.1s ease, background-color 0.15s ease;
+}
+
+.exam-palette-btn:hover {
+  transform: translateY(-1px);
+  border-color: var(--primary);
+}
+
+.exam-palette-btn.answered {
+  background: #dcfce7;
+  border-color: #22c55e;
+  color: #166534;
+}
+
+.exam-palette-btn.flagged {
+  background: #fef9c3;
+  border-color: #eab308;
+  color: #854d0e;
+}
+
+.btn-flag-q {
+  border: 1px solid var(--border);
+  background: #f8fafc;
+  color: var(--text-muted);
+  border-radius: 8px;
+  padding: 3px 9px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-flag-q.active {
+  background: #fef9c3;
+  border-color: #eab308;
+  color: #854d0e;
+}
+
+.exam-review-item {
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 10px;
+  font-size: 0.92rem;
+  border: 1.5px solid var(--border);
+  background: #ffffff;
+}
+
+.exam-review-item.is-correct {
+  border-left: 5px solid #16a34a;
+  background: #f0fdf4;
+}
+
+.exam-review-item.is-wrong {
+  border-left: 5px solid #dc2626;
+  background: #fff1f2;
+}
+
+.exam-history-section {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+/* Interactive Dictation Room & Diff Highlighting */
+.dic-level-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.dic-level-btn {
+  min-height: 36px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border);
+  background: #f8fafc;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.dic-level-btn.active,
+.dic-topic-lvl-btn.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+}
+
+.dic-room-card {
+  background: var(--bg-card);
+  border: 1.5px solid var(--border);
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.dic-audio-hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #eff6ff 0%, #f0fdf4 100%);
+  border: 1px solid #bfdbfe;
+}
+
+.dic-circle-play-btn {
+  min-width: 112px;
+  min-height: 64px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.28);
+  transition: transform 0.12s ease;
+}
+
+.dic-circle-play-btn:hover {
+  transform: scale(1.03);
+}
+
+.dic-mask-preview {
+  padding: 10px 12px;
+  background: #f8fafc;
+  border: 1.5px dashed #cbd5e1;
+  border-radius: 12px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--primary-dark);
+  letter-spacing: 0.06em;
+  line-height: 1.6;
+  text-align: center;
+  overflow-wrap: break-word;
+}
+
+.dic-shortcut-note {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.dic-diff-box {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #fff1f2;
+  border-left: 4px solid #dc2626;
+  font-size: 0.96rem;
+  line-height: 1.7;
+}
+
+.dic-word-ok {
+  background: #dcfce7;
+  color: #166534;
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-weight: 700;
+}
+
+.dic-word-wrong {
+  background: #fee2e2;
+  color: #b91c1c;
+  text-decoration: line-through;
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-weight: 700;
+}
+
+.dic-word-expected {
+  background: #dbeafe;
+  color: #1e40af;
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-weight: 800;
+}
+
+/* Detailed Scorecard, Progress Ring, Confetti & Review Filters */
+.scorecard-hero {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #eff6ff 0%, #f8fafc 50%, #f0fdf4 100%);
+  border: 1.5px solid #bfdbfe;
+  border-radius: 18px;
+  padding: 20px 16px;
+  margin-bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+}
+
+.score-ring {
+  width: 126px;
+  height: 126px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: conic-gradient(#2563eb calc(var(--pct, 0) * 1%), #e2e8f0 0);
+  padding: 10px;
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.16);
+}
+
+.score-ring-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.1;
+}
+
+.score-ring-val {
+  font-size: 1.85rem;
+  font-weight: 900;
+  color: var(--primary);
+}
+
+.score-ring-sub {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.scorecard-badge-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.scorecard-stats-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.scorecard-stat-box {
+  background: #ffffff;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.scorecard-stat-label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.scorecard-stat-val {
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.review-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.review-filter-btn {
+  min-height: 40px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border);
+  background: #f8fafc;
+  color: var(--text-muted);
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.review-filter-btn.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+}
+
+.review-status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 800;
+}
+
+.review-status-badge.ok {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.review-status-badge.bad {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.res-ans-wrong {
+  color: #dc2626;
+  text-decoration: line-through;
+  font-weight: 700;
+}
+
+.res-ans-correct {
+  color: #16a34a;
+  font-weight: 800;
+}
+
+.res-explain-box {
+  margin-top: 6px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid #e2e8f0;
+  font-size: 0.88rem;
+  color: var(--text-main);
+}
+
+.scorecard-actions-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 16px;
+}
+
+.confetti-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2000;
+  overflow: hidden;
+}
+
+.confetti-piece {
+  position: absolute;
+  top: -12px;
+  width: 10px;
+  height: 14px;
+  border-radius: 2px;
+  animation: confettiFall 2.4s linear forwards;
+}
+
+@keyframes confettiFall {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) rotate(540deg);
+    opacity: 0;
+  }
+}
+
 /* =====================================================================
    AUTHORITATIVE MOBILE-FIRST OVERRIDES (<= 768px & <= 480px)
    Placed at the VERY END of style.css to guarantee zero horizontal overflow

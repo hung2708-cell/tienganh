@@ -99,6 +99,9 @@
           <button id="mainTabIpaBtn" class="main-menu-btn" type="button">
             🔤 Bảng IPA
           </button>
+          <button id="mainTabExamBtn" class="main-menu-btn" type="button">
+            📝 Thi Thử
+          </button>
         </div>
       </div>
 
@@ -261,13 +264,16 @@
           <div id="practiceDictationPane" class="hidden">
             <div class="practice-header">
               <div class="practice-stats">
-                <span>🎧 Nghe &amp; Gõ lại từ/câu trong bài</span>
+                <span>🎧 Nghe – Chép Chính Tả</span>
                 <span class="stat-sep">•</span>
-                <span id="dictationScoreText">Đúng: 0/0</span>
+                <span id="dictationScoreText">Câu 0/0 • Đúng: 0</span>
               </div>
-              <button id="resetDictationBtn" class="btn-secondary" type="button">🔀 Đổi bộ câu mới</button>
+              <div class="dic-level-switch" role="group" aria-label="Cấp độ bài nghe">
+                <button type="button" class="dic-level-btn active" data-dlevel="1">🌱 Mức 1: Từ vựng (10 từ)</button>
+                <button type="button" class="dic-level-btn" data-dlevel="2">🚀 Mức 2: Câu giao tiếp (8 câu)</button>
+              </div>
             </div>
-            <div id="dictationList" class="practice-list"></div>
+            <div id="dictationList" class="dic-room-wrap"></div>
           </div>
 
           <div id="practiceBuilderPane" class="hidden">
@@ -390,6 +396,7 @@
           <div class="topic-quick-actions">
             <button id="topicQuizBtn" class="btn-primary" type="button">📝 Trắc nghiệm nhanh</button>
             <button id="topicMatchBtn" class="btn-secondary" type="button">🎮 Game nối từ</button>
+            <button id="topicDictationBtn" class="btn-secondary" type="button">🎧 Nghe &amp; Chép</button>
           </div>
         </div>
 
@@ -422,6 +429,23 @@
           <div id="topicMatchBoard" class="match-board"></div>
         </div>
 
+        <!-- Topic Dictation Panel -->
+        <div id="topicDictationPanel" class="topic-practice-panel hidden">
+          <div class="practice-header">
+            <div class="practice-stats">
+              <span>🎧 Nghe – Chép Chính Tả Chủ Đề</span>
+              <span class="stat-sep">•</span>
+              <span id="topicDictationScore">Câu 0/0</span>
+            </div>
+            <div class="mistake-actions">
+              <button type="button" class="dic-topic-lvl-btn btn-mini active" data-tdlevel="1">🌱 Mức 1 (10 từ)</button>
+              <button type="button" class="dic-topic-lvl-btn btn-mini" data-tdlevel="2">🚀 Mức 2 (8 câu)</button>
+              <button id="topicDictationCloseBtn" class="btn-outline-danger" type="button">✕ Đóng</button>
+            </div>
+          </div>
+          <div id="topicDictationRoom" class="dic-room-wrap"></div>
+        </div>
+
         <div id="topicVocabGrid" class="vocab-grid"></div>
       </section>
 
@@ -440,12 +464,12 @@
         <div id="mistakeList" class="practice-list"></div>
       </section>
 
-      <!-- Comprehensive Exam View (15m / 45m) -->
+      <!-- Comprehensive Exam View (15m / 45m / Unlimited) -->
       <section id="examView" class="hidden">
         <div class="exam-banner">
           <div>
-            <h2>📝 Tạo Đề Kiểm Tra Tổng Hợp</h2>
-            <p>Chọn nhiều Unit để ôn thi giữa kỳ / cuối kỳ với đồng hồ đếm ngược và chấm điểm thang 10.</p>
+            <h2>📝 Thi Thử Tổng Hợp (Đề 15 Phút &amp; 45 Phút)</h2>
+            <p>Tự động trộn đề chuẩn 20% Phát âm • 30% Từ vựng • 35% Ngữ pháp &amp; Giao tiếp • 15% Sắp xếp câu.</p>
           </div>
           <button id="backFromExamBtn" class="btn-primary" type="button">⬅️ Quay lại bài học</button>
         </div>
@@ -475,18 +499,23 @@
               </select>
             </div>
             <div class="nav-group">
-              <label for="examTypeSelect">3. Thời gian &amp; Số câu</label>
+              <label for="examTypeSelect">3. Hình thức kiểm tra</label>
               <select id="examTypeSelect" class="nav-select">
-                <option value="15">Đề 15 phút (15 câu)</option>
-                <option value="45">Đề 45 phút (30 câu)</option>
+                <option value="15">Đề 15 Phút (20 câu • 15:00)</option>
+                <option value="45">Đề 45 Phút / 1 Tiết (40 câu • 45:00)</option>
+                <option value="unlimited">Luyện tập không giới hạn (20 câu)</option>
               </select>
             </div>
           </div>
 
           <div class="exam-units-header">
-            <span class="nav-label">4. Tích chọn các Unit muốn kiểm tra:</span>
+            <span class="nav-label">4. Chọn phạm vi ôn tập (Unit):</span>
             <div class="exam-unit-tools">
               <button type="button" id="examSelectAllUnitsBtn" class="btn-mini">Chọn tất cả</button>
+              <button type="button" id="examMidterm1Btn" class="btn-mini">Ôn Giữa Kỳ I</button>
+              <button type="button" id="examFinal1Btn" class="btn-mini">Ôn Cuối Kỳ I</button>
+              <button type="button" id="examMidterm2Btn" class="btn-mini">Ôn Giữa Kỳ II</button>
+              <button type="button" id="examFinal2Btn" class="btn-mini">Ôn Cuối Kỳ II</button>
               <button type="button" id="examClearUnitsBtn" class="btn-mini">Bỏ chọn</button>
             </div>
           </div>
@@ -495,17 +524,23 @@
           <div class="exam-start-row">
             <button type="button" id="startExamBtn" class="btn-primary">🚀 Bắt đầu làm bài thi</button>
           </div>
+
+          <div id="examHistorySection" class="exam-history-section">
+            <h3 style="margin:16px 0 8px; font-size:1rem;">📜 Lịch sử 10 lần thi thử gần nhất</h3>
+            <div id="examHistoryList"></div>
+          </div>
         </div>
 
         <div id="examRunBox" class="hidden">
           <div class="exam-timer-bar">
             <div class="exam-timer-stats">
-              <span>📋 Đã làm: <strong id="examAnsweredText">0/15</strong></span>
+              <span class="exam-clock" id="examClockWrap">⏱️ <strong id="examTimerClock">15:00</strong></span>
               <span class="stat-sep">•</span>
-              <span class="exam-clock">⏱️ Còn lại: <strong id="examTimerClock">15:00</strong></span>
+              <span>📋 Đã làm: <strong id="examAnsweredText">0/20</strong></span>
             </div>
-            <button type="button" id="submitExamBtn" class="btn-primary">📩 Nộp bài ngay</button>
+            <button type="button" id="submitExamBtn" class="btn-primary">📩 Nộp bài</button>
           </div>
+          <div id="examPalette" class="exam-palette" aria-label="Bảng điều hướng câu hỏi"></div>
           <div id="examQuestionsList" class="practice-list"></div>
         </div>
 
