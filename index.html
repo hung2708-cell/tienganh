@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Học Tiếng Anh Lớp 1 - 9 | Global Success & Nâng Cao</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Header & Quick Navigation -->
+    <header class="top-header">
+      <div class="header-brand">
+        <div class="brand-title">
+          <span class="brand-icon" aria-hidden="true">📘</span>
+          <div>
+            <h1>English 1–9 Tự Học Tại Nhà</h1>
+            <p class="brand-subtitle">Bám sát SGK Global Success &amp; Bồi dưỡng Nâng cao</p>
+          </div>
+        </div>
+        <button id="reviewMistakesBtn" class="btn-mistakes" type="button" title="Làm lại các câu đã từng trả lời sai">
+          <span>🚨 Ôn lại các câu hay sai</span>
+          <span id="mistakeCountBadge" class="badge-count">0</span>
+        </button>
+      </div>
+
+      <nav class="quick-nav" aria-label="Chọn lớp, chế độ và bài học">
+        <div class="nav-group">
+          <label for="gradeSelect">1. Chọn Lớp</label>
+          <select id="gradeSelect" class="nav-select">
+            <option value="1">Lớp 1 (Tiểu học)</option>
+            <option value="2">Lớp 2 (Tiểu học)</option>
+            <option value="3">Lớp 3 (Tiểu học)</option>
+            <option value="4">Lớp 4 (Tiểu học)</option>
+            <option value="5">Lớp 5 (Tiểu học)</option>
+            <option value="6">Lớp 6 (THCS)</option>
+            <option value="7">Lớp 7 (THCS)</option>
+            <option value="8">Lớp 8 (THCS)</option>
+            <option value="9">Lớp 9 (THCS - Ôn thi 10)</option>
+          </select>
+        </div>
+
+        <div class="nav-group">
+          <span class="nav-label">2. Chế độ học</span>
+          <div class="mode-toggle" role="group" aria-label="Chế độ học">
+            <button type="button" id="modeGlobalBtn" class="mode-btn active" data-mode="global">
+              📗 SGK Global Success
+            </button>
+            <button type="button" id="modeAdvancedBtn" class="mode-btn" data-mode="advanced">
+              🚀 Nâng cao
+            </button>
+          </div>
+        </div>
+
+        <div class="nav-group">
+          <label for="unitSelect">3. Chọn Bài học (Unit)</label>
+          <select id="unitSelect" class="nav-select"></select>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <!-- Normal Lesson View -->
+      <section id="lessonView">
+        <div class="lesson-banner">
+          <div>
+            <span id="lessonMetaTag" class="lesson-tag">Lớp 1 • SGK Global Success</span>
+            <h2 id="lessonTitle">Unit 1</h2>
+            <p id="lessonDesc" class="lesson-desc"></p>
+          </div>
+          <div class="lesson-progress-box">
+            <span class="progress-label">Tiến độ bài này</span>
+            <strong id="unitScoreText">Chưa làm bài tập</strong>
+          </div>
+        </div>
+
+        <!-- 3-Step Tabs -->
+        <div class="tabs-bar" role="tablist" aria-label="Các bước học bài">
+          <button class="tab-btn active" role="tab" aria-selected="true" data-tab="vocab" id="tabBtnVocab">
+            <span class="tab-step">Bước 1</span>
+            <span class="tab-name">Từ vựng &amp; Phát âm</span>
+          </button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="grammar" id="tabBtnGrammar">
+            <span class="tab-step">Bước 2</span>
+            <span class="tab-name">Ngữ pháp &amp; Lỗi hay sai</span>
+          </button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="practice" id="tabBtnPractice">
+            <span class="tab-step">Bước 3</span>
+            <span class="tab-name">Luyện tập &amp; Sửa lỗi</span>
+          </button>
+        </div>
+
+        <!-- Tab 1: Vocabulary & Pronunciation -->
+        <section id="tabVocab" class="tab-panel active" role="tabpanel" aria-labelledby="tabBtnVocab">
+          <div class="panel-intro">
+            <p>Bấm <strong>🔊 Đọc chuẩn (1.0x)</strong> để nghe tốc độ tự nhiên, hoặc <strong>🐢 Đọc chậm (0.7x)</strong> để nghe rõ âm cuối.</p>
+            <div id="speechWarning" class="speech-warning hidden">
+              Trình duyệt của bạn chưa hỗ trợ đọc giọng nói Web Speech API. Bạn vẫn có thể xem phiên âm IPA để tự luyện đọc nhé!
+            </div>
+          </div>
+          <div id="vocabGrid" class="vocab-grid"></div>
+        </section>
+
+        <!-- Tab 2: Grammar & Common Mistakes -->
+        <section id="tabGrammar" class="tab-panel" role="tabpanel" aria-labelledby="tabBtnGrammar">
+          <div id="grammarList" class="grammar-list"></div>
+        </section>
+
+        <!-- Tab 3: Practice & Instant Error Correction -->
+        <section id="tabPractice" class="tab-panel" role="tabpanel" aria-labelledby="tabBtnPractice">
+          <div class="practice-header">
+            <div class="practice-stats">
+              <span>Đúng: <strong id="practiceCorrectCount">0</strong>/<strong id="practiceTotalCount">0</strong></span>
+              <span class="stat-sep">•</span>
+              <span id="practiceStatusHint">Chọn hoặc điền đáp án để kiểm tra ngay tại chỗ</span>
+            </div>
+            <button id="resetPracticeBtn" class="btn-secondary" type="button">🔄 Làm lại bài này</button>
+          </div>
+          <div id="practiceList" class="practice-list"></div>
+        </section>
+      </section>
+
+      <!-- Mistake Review View -->
+      <section id="mistakeView" class="hidden">
+        <div class="mistake-banner">
+          <div>
+            <h2>🚨 Ôn lại các câu hay sai</h2>
+            <p>Hệ thống tự động lưu các câu bạn từng làm sai. Khi bạn trả lời đúng lại câu nào, câu đó sẽ được đánh dấu đã khắc phục!</p>
+          </div>
+          <div class="mistake-actions">
+            <button id="clearAllMistakesBtn" class="btn-outline-danger" type="button">🗑️ Xóa hết danh sách</button>
+            <button id="backToLessonBtn" class="btn-primary" type="button">⬅️ Quay lại bài học</button>
+          </div>
+        </div>
+        <div id="mistakeList" class="practice-list"></div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>Ứng dụng tự học tiếng Anh Lớp 1–9 • Chạy trực tiếp trên trình duyệt, dữ liệu lưu tại máy bạn (localStorage).</p>
+    </footer>
+  </div>
+
+  <!-- Load 9 grade data files (works seamlessly on file:// without a server) -->
+  <script src="data/lop1.js"></script>
+  <script src="data/lop2.js"></script>
+  <script src="data/lop3.js"></script>
+  <script src="data/lop4.js"></script>
+  <script src="data/lop5.js"></script>
+  <script src="data/lop6.js"></script>
+  <script src="data/lop7.js"></script>
+  <script src="data/lop8.js"></script>
+  <script src="data/lop9.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
