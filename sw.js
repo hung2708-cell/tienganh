@@ -1,8 +1,9 @@
-const CACHE_NAME = "english-1-9-v4";
+const CACHE_NAME = "tienganh-v10-mobile-fix";
 
 const STATIC_ASSETS = [
   "./",
   "./index.html",
+  "./style.css?v=99",
   "./style.css",
   "./app.js",
   "./manifest.json",

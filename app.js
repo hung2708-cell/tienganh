@@ -2345,7 +2345,7 @@
       </div>
       <div class="srs-word">${escapeHtml(current.word)}</div>
       <div class="vocab-ipa">${escapeHtml(current.ipa || "")} • ${escapeHtml(current.pos || "")}</div>
-      <div class="vocab-actions" style="max-width:360px; margin: 12px auto 0;">
+      <div class="vocab-actions" style="width:100%; max-width:100%; box-sizing:border-box; margin: 12px auto 0;">
         <button type="button" class="btn-speak normal">🔊 Đọc chuẩn (${formatRateLabel(getPreferredSpeechRate())})</button>
         <button type="button" class="btn-speak slow">🐢 Đọc chậm (0.55x)</button>
       </div>
