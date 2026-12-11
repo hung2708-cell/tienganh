@@ -8,81 +8,102 @@
 </head>
 <body>
   <div class="app-shell">
-    <!-- Header & Quick Navigation -->
+    <!-- Compact Sticky Header -->
     <header class="top-header">
-      <div class="header-brand">
+      <div class="header-top-row">
         <div class="brand-title">
           <span class="brand-icon" aria-hidden="true">📘</span>
-          <div>
-            <h1>English 1–9 Tự Học Tại Nhà</h1>
-            <p class="brand-subtitle">Bám sát SGK Global Success &amp; Bồi dưỡng Nâng cao</p>
+          <div class="brand-text">
+            <h1>English 1–9</h1>
+            <p class="brand-subtitle">Global Success &amp; Nâng cao</p>
           </div>
         </div>
-        <div class="header-actions">
+
+        <!-- Compact Daily Goal + Stats inline -->
+        <div class="header-stats-group">
+          <div class="daily-goal-strip" aria-label="Mục tiêu học tập mỗi ngày">
+            <div class="daily-goal-info">
+              <span>🎯 <strong id="dailyGoalText">0/10</strong></span>
+              <span id="dailyGoalDoneTag" class="goal-done-tag hidden">✅ Xong!</span>
+            </div>
+            <div class="daily-goal-track">
+              <div id="dailyGoalFill" class="daily-goal-fill" style="width: 0%"></div>
+            </div>
+          </div>
+
           <div class="stats-bar" aria-label="Thống kê học tập nhanh">
             <span class="stat-pill" title="Tổng số sao tích lũy">⭐ <strong id="totalStarsCount">0</strong></span>
-            <span class="stat-pill streak" title="Chuỗi giữ lửa">🔥 Chuỗi giữ lửa: <strong id="streakDaysCount">0</strong> ngày</span>
-            <button id="openStatsBtn" class="btn-stats" type="button">📊 Bảng thành tích</button>
-          </div>
-          <div class="action-buttons-row">
-            <button id="openSrsBtn" class="btn-srs" type="button" title="Ôn tập từ vựng đến hạn theo phương pháp lặp lại ngắt quãng">
-              <span>⏰ Từ vựng đến giờ ôn</span>
-              <span id="srsDueBadge" class="badge-srs">0</span>
-            </button>
-            <button id="reviewMistakesBtn" class="btn-mistakes" type="button" title="Làm lại các câu đã từng trả lời sai">
-              <span>🚨 Ôn lại các câu hay sai</span>
-              <span id="mistakeCountBadge" class="badge-count">0</span>
-            </button>
+            <span class="stat-pill streak" title="Chuỗi giữ lửa">🔥 <strong id="streakDaysCount">0</strong><span class="hide-xs"> ngày</span></span>
+            <button id="openStatsBtn" class="btn-stats" type="button" title="Bảng thành tích">📊 <span class="hide-xs">Thành tích</span></button>
           </div>
         </div>
       </div>
 
-      <!-- Daily Goal Progress Strip -->
-      <div class="daily-goal-strip" aria-label="Mục tiêu học tập mỗi ngày">
-        <div class="daily-goal-info">
-          <span>🎯 Mục tiêu hôm nay: <strong id="dailyGoalText">0/10</strong> câu đúng</span>
-          <span id="dailyGoalDoneTag" class="goal-done-tag hidden">✅ Đã hoàn thành!</span>
+      <!-- Compact Utility Pills Row: SRS, Mistakes, Speed, Section Switch -->
+      <div class="header-sub-row">
+        <div class="action-buttons-row">
+          <button id="openSrsBtn" class="btn-pill btn-srs" type="button" title="Ôn tập từ vựng đến hạn theo phương pháp lặp lại ngắt quãng">
+            <span>⏰ Ôn từ đến hạn</span>
+            <span id="srsDueBadge" class="badge-srs">0</span>
+          </button>
+          <button id="reviewMistakesBtn" class="btn-pill btn-mistakes" type="button" title="Làm lại các câu đã từng trả lời sai">
+            <span>🚨 Câu hay sai</span>
+            <span id="mistakeCountBadge" class="badge-count">0</span>
+          </button>
         </div>
-        <div class="daily-goal-track">
-          <div id="dailyGoalFill" class="daily-goal-fill" style="width: 0%"></div>
+
+        <div class="speech-speed-bar" role="group" aria-label="Tốc độ đọc tiếng Anh">
+          <span class="speed-bar-label">🔊 Đọc:</span>
+          <div class="speed-toggle">
+            <button type="button" class="speed-btn" data-rate="0.6" title="Chậm 0.6x">0.6x</button>
+            <button type="button" class="speed-btn active" data-rate="0.8" title="Vừa 0.8x (Mặc định)">0.8x</button>
+            <button type="button" class="speed-btn" data-rate="1.0" title="Nhanh 1.0x">1.0x</button>
+          </div>
+        </div>
+
+        <div class="main-menu-tabs" role="tablist" aria-label="Menu chính">
+          <button id="mainTabLessonsBtn" class="main-menu-btn active" type="button">
+            📖 Lớp 1–9
+          </button>
+          <button id="mainTabTopicsBtn" class="main-menu-btn" type="button">
+            📚 Chủ đề (720+ từ)
+          </button>
         </div>
       </div>
+
       <div id="goalCelebrationBanner" class="goal-celebration hidden">
         <span>🎉 Chúc mừng! Bạn đã hoàn thành mục tiêu 10 câu đúng hôm nay và giữ vững chuỗi lửa 🔥!</span>
         <button id="closeCelebrationBtn" type="button" class="btn-close-mini" aria-label="Đóng thông báo">✕</button>
       </div>
+    </header>
 
-      <!-- Main Section Switcher -->
-      <div class="main-menu-tabs" role="tablist" aria-label="Menu chính">
-        <button id="mainTabLessonsBtn" class="main-menu-btn active" type="button">
-          📖 Học theo Lớp (1–9)
-        </button>
-        <button id="mainTabTopicsBtn" class="main-menu-btn" type="button">
-          📚 Kho Từ Vựng Chủ Đề (420+ từ)
-        </button>
-      </div>
-
+    <!-- Sleek 1-Row Lesson Filter Bar (with mobile collapse toggle) -->
+    <section class="filter-bar-wrap" aria-label="Bộ lọc chọn bài">
+      <input type="checkbox" id="filterCollapseToggle" class="filter-collapse-input" checked />
+      <label for="filterCollapseToggle" class="filter-collapse-label">
+        <span>🎯 Chọn Lớp / Chế độ / Bài học</span>
+        <span class="filter-chevron" aria-hidden="true">▾</span>
+      </label>
       <nav id="quickNavBar" class="quick-nav" aria-label="Chọn lớp, chế độ và bài học">
-        <div class="nav-group">
-          <label for="gradeSelect">1. Chọn Lớp</label>
-          <select id="gradeSelect" class="nav-select">
-            <option value="1">Lớp 1 (Tiểu học)</option>
-            <option value="2">Lớp 2 (Tiểu học)</option>
-            <option value="3">Lớp 3 (Tiểu học)</option>
-            <option value="4">Lớp 4 (Tiểu học)</option>
-            <option value="5">Lớp 5 (Tiểu học)</option>
-            <option value="6">Lớp 6 (THCS)</option>
-            <option value="7">Lớp 7 (THCS)</option>
-            <option value="8">Lớp 8 (THCS)</option>
-            <option value="9">Lớp 9 (THCS - Ôn thi 10)</option>
+        <div class="nav-group nav-grade">
+          <label for="gradeSelect" class="sr-only">Chọn Lớp</label>
+          <select id="gradeSelect" class="nav-select" aria-label="Chọn Lớp">
+            <option value="1">Lớp 1</option>
+            <option value="2">Lớp 2</option>
+            <option value="3">Lớp 3</option>
+            <option value="4">Lớp 4</option>
+            <option value="5">Lớp 5</option>
+            <option value="6">Lớp 6</option>
+            <option value="7">Lớp 7</option>
+            <option value="8">Lớp 8</option>
+            <option value="9">Lớp 9 (Ôn 10)</option>
           </select>
         </div>
 
-        <div class="nav-group">
-          <span class="nav-label">2. Chế độ học</span>
+        <div class="nav-group nav-mode">
           <div class="mode-toggle" role="group" aria-label="Chế độ học">
             <button type="button" id="modeGlobalBtn" class="mode-btn active" data-mode="global">
-              📗 SGK Global Success
+              📗 SGK
             </button>
             <button type="button" id="modeAdvancedBtn" class="mode-btn" data-mode="advanced">
               🚀 Nâng cao
@@ -90,53 +111,57 @@
           </div>
         </div>
 
-        <div class="nav-group">
-          <label for="unitSelect">3. Chọn Bài học (Unit)</label>
-          <select id="unitSelect" class="nav-select"></select>
+        <div class="nav-group nav-unit">
+          <label for="unitSelect" class="sr-only">Chọn Bài học</label>
+          <select id="unitSelect" class="nav-select" aria-label="Chọn Bài học (Unit)"></select>
         </div>
       </nav>
-    </header>
+    </section>
 
     <!-- Main Content Area -->
     <main class="main-content">
       <!-- Normal Lesson View -->
       <section id="lessonView">
         <div class="lesson-banner">
-          <div>
+          <div class="lesson-banner-main">
             <span id="lessonMetaTag" class="lesson-tag">Lớp 1 • SGK Global Success</span>
             <h2 id="lessonTitle">Unit 1</h2>
             <p id="lessonDesc" class="lesson-desc"></p>
           </div>
           <div class="lesson-progress-box">
-            <span class="progress-label">Tiến độ bài này</span>
-            <strong id="unitScoreText">Chưa làm bài tập</strong>
+            <span class="progress-label">Tiến độ</span>
+            <strong id="unitScoreText">Chưa làm</strong>
           </div>
         </div>
 
-        <!-- 4-Step Tabs -->
+        <!-- 4-Step Segmented Control Tabs -->
         <div class="tabs-bar" role="tablist" aria-label="Các bước học bài">
           <button class="tab-btn active" role="tab" aria-selected="true" data-tab="vocab" id="tabBtnVocab">
+            <span class="tab-icon" aria-hidden="true">📖</span>
             <span class="tab-step">Bước 1</span>
-            <span class="tab-name">Từ vựng &amp; Nói</span>
+            <span class="tab-name">Từ vựng</span>
           </button>
           <button class="tab-btn" role="tab" aria-selected="false" data-tab="grammar" id="tabBtnGrammar">
+            <span class="tab-icon" aria-hidden="true">💡</span>
             <span class="tab-step">Bước 2</span>
-            <span class="tab-name">Ngữ pháp &amp; Lỗi sai</span>
+            <span class="tab-name">Ngữ pháp</span>
           </button>
           <button class="tab-btn" role="tab" aria-selected="false" data-tab="practice" id="tabBtnPractice">
+            <span class="tab-icon" aria-hidden="true">✍️</span>
             <span class="tab-step">Bước 3</span>
             <span class="tab-name">Luyện tập</span>
           </button>
           <button class="tab-btn" role="tab" aria-selected="false" data-tab="match" id="tabBtnMatch">
+            <span class="tab-icon" aria-hidden="true">🎮</span>
             <span class="tab-step">Bước 4</span>
-            <span class="tab-name">🎮 Game nối từ</span>
+            <span class="tab-name">Nối từ</span>
           </button>
         </div>
 
         <!-- Tab 1: Vocabulary & Pronunciation -->
         <section id="tabVocab" class="tab-panel active" role="tabpanel" aria-labelledby="tabBtnVocab">
           <div class="panel-intro">
-            <p>Bấm <strong>🔊 Đọc chuẩn (1.0x)</strong>, <strong>🐢 Đọc chậm (0.65x)</strong> để nghe kỹ, và bấm <strong>🎙️ Luyện đọc</strong> để chấm điểm phát âm trực tiếp!</p>
+            <p>Bấm <strong>🔊 Đọc chuẩn (0.8x)</strong>, <strong>🐢 Đọc chậm (0.55x)</strong> để nghe rõ âm cuối, và bấm <strong>🎙️ Luyện đọc</strong> để chấm điểm phát âm trực tiếp!</p>
             <div id="speechWarning" class="speech-warning hidden">
               Trình duyệt của bạn chưa hỗ trợ đọc giọng nói Web Speech API. Bạn vẫn có thể xem phiên âm IPA để tự luyện đọc nhé!
             </div>

@@ -7,8 +7,13 @@
     PROGRESS: "eng19_progress_v1",
     DAILY: "eng19_daily_v1",
     SRS: "eng19_srs_v1",
-    MATCH_BEST: "eng19_match_best_v1"
+    MATCH_BEST: "eng19_match_best_v1",
+    SPEECH_RATE: "eng19_speech_rate_v1"
   };
+
+  const DEFAULT_SPEECH_RATE = 0.8;
+  const SLOW_SPEECH_RATE = 0.55;
+  const ALLOWED_SPEECH_RATES = [0.6, 0.8, 1.0];
 
   const DAILY_GOAL = 10;
   const SRS_INTERVAL_DAYS = { 1: 1, 2: 3, 3: 7, 4: 30 };
@@ -31,6 +36,7 @@
     mainTabTopicsBtn: document.getElementById("mainTabTopicsBtn"),
     quickNavBar: document.getElementById("quickNavBar"),
     gradeSelect: document.getElementById("gradeSelect"),
+    speedBtns: document.querySelectorAll(".speed-btn"),
     modeGlobalBtn: document.getElementById("modeGlobalBtn"),
     modeAdvancedBtn: document.getElementById("modeAdvancedBtn"),
     unitSelect: document.getElementById("unitSelect"),
@@ -377,10 +383,52 @@
     return typeof window !== "undefined" && "speechSynthesis" in window && typeof SpeechSynthesisUtterance !== "undefined";
   }
 
+  function getPreferredSpeechRate() {
+    const raw = readJSON(STORAGE_KEYS.SPEECH_RATE, DEFAULT_SPEECH_RATE);
+    const num = Number(raw);
+    return ALLOWED_SPEECH_RATES.includes(num) ? num : DEFAULT_SPEECH_RATE;
+  }
+
+  function formatRateLabel(rate) {
+    return Number(rate).toFixed(1).replace(/\.0$/, ".0") + "x";
+  }
+
+  function syncSpeechSpeedUI() {
+    const currentRate = getPreferredSpeechRate();
+    if (els.speedBtns && els.speedBtns.length) {
+      els.speedBtns.forEach((btn) => {
+        const btnRate = Number(btn.dataset.rate);
+        btn.classList.toggle("active", btnRate === currentRate);
+      });
+    }
+    const label = formatRateLabel(currentRate);
+    document.querySelectorAll(".btn-speak.normal").forEach((btn) => {
+      btn.textContent = `🔊 Đọc chuẩn (${label})`;
+    });
+  }
+
+  function setPreferredSpeechRate(rate) {
+    const num = Number(rate);
+    const valid = ALLOWED_SPEECH_RATES.includes(num) ? num : DEFAULT_SPEECH_RATE;
+    writeJSON(STORAGE_KEYS.SPEECH_RATE, valid);
+    syncSpeechSpeedUI();
+  }
+
   function pickEnUSVoice() {
     if (!isSpeechSupported()) return null;
     const voices = window.speechSynthesis.getVoices() || [];
+    if (!voices.length) return null;
+
+    const findByName = (keyword) =>
+      voices.find((v) => v.name && v.name.toLowerCase().includes(keyword));
+
     return (
+      findByName("google us english") ||
+      findByName("samantha") ||
+      voices.find((v) => v.name && /microsoft (aria|jenny)/i.test(v.name) && /natural|online/i.test(v.name)) ||
+      findByName("microsoft aria") ||
+      findByName("microsoft jenny") ||
+      voices.find((v) => v.lang && v.lang.toLowerCase() === "en-us" && /natural|neural|google/i.test(v.name || "")) ||
       voices.find((v) => v.lang === "en-US") ||
       voices.find((v) => v.lang && v.lang.toLowerCase().startsWith("en-us")) ||
       voices.find((v) => v.lang && v.lang.toLowerCase().startsWith("en")) ||
@@ -398,7 +446,7 @@
 
     const utter = new SpeechSynthesisUtterance(text);
     utter.lang = "en-US";
-    utter.rate = rate;
+    utter.rate = typeof rate === "number" && !Number.isNaN(rate) ? rate : getPreferredSpeechRate();
     const voice = pickEnUSVoice();
     if (voice) utter.voice = voice;
 
@@ -490,8 +538,18 @@
       els.speechWarning.classList.add("hidden");
     }
 
-    if (!isSpeechRecSupported() && els.micWarning) {
-      els.micWarning.classList.remove("hidden");
+    if (!isSpeechRecSupported()) {
+      if (els.micWarning) {
+        els.micWarning.textContent =
+          "⚠️ Trình duyệt của bạn chưa hỗ trợ nhận diện giọng nói (SpeechRecognition). Hãy dùng Google Chrome hoặc Microsoft Edge để luyện đọc nhé!";
+        els.micWarning.classList.remove("hidden");
+      }
+    } else if (!isMicContextAllowed()) {
+      if (els.micWarning) {
+        els.micWarning.textContent =
+          "⚠️ Trình duyệt chặn Micro khi mở file trực tiếp. Hãy chạy qua localhost hoặc đưa web lên mạng (HTTPS) để dùng Micro.";
+        els.micWarning.classList.remove("hidden");
+      }
     } else if (els.micWarning) {
       els.micWarning.classList.add("hidden");
     }
@@ -503,6 +561,8 @@
   }
 
   // Pronunciation Assessment (SpeechRecognition)
+  let activeRecognitionSession = null;
+
   function getSpeechRecognitionCtor() {
     if (typeof window === "undefined") return null;
     return window.SpeechRecognition || window.webkitSpeechRecognition || null;
@@ -512,9 +572,20 @@
     return Boolean(getSpeechRecognitionCtor());
   }
 
+  function isMicContextAllowed() {
+    if (typeof window === "undefined") return false;
+    if (window.location.protocol === "file:") return false;
+    const host = window.location.hostname;
+    if (host === "localhost" || host === "127.0.0.1" || host === "[::1]") {
+      return true;
+    }
+    return Boolean(window.isSecureContext || window.location.protocol === "https:");
+  }
+
   function cleanSpeechText(str) {
     return String(str || "")
       .toLowerCase()
+      .replace(/[.,?!;:"“”‘’()\[\]{}\-—_]/g, " ")
       .replace(/[^a-z0-9'\s]/g, " ")
       .replace(/\s+/g, " ")
       .trim();
@@ -541,6 +612,45 @@
     return dp[m][n];
   }
 
+  function calcCharSimilarity(a, b) {
+    if (!a || !b) return 0;
+    if (a === b) return 100;
+    const dist = levenshteinDistance(a, b);
+    const maxLen = Math.max(a.length, b.length);
+    let sim = Math.max(0, Math.round(((maxLen - dist) / maxLen) * 100));
+    // Kid-friendly tolerance for minor 1-character lisp/variation on short words
+    if (dist === 1 && maxLen >= 3 && sim < 78) {
+      sim = 78;
+    }
+    return sim;
+  }
+
+  function scoreSingleTranscript(target, spoken) {
+    if (!target || !spoken) return 0;
+    if (spoken === target) return 100;
+
+    // If a longer spoken sentence contains the exact target word/phrase, count as 100%
+    if (` ${spoken} `.includes(` ${target} `)) {
+      return 100;
+    }
+
+    let best = calcCharSimilarity(target, spoken);
+
+    // Compare sliding word windows inside longer sentences so extra words don't penalize the child
+    const targetWords = target.split(" ").filter(Boolean);
+    const spokenWords = spoken.split(" ").filter(Boolean);
+    if (spokenWords.length >= targetWords.length && targetWords.length > 0) {
+      const winSize = targetWords.length;
+      for (let i = 0; i <= spokenWords.length - winSize; i++) {
+        const chunk = spokenWords.slice(i, i + winSize).join(" ");
+        const sim = calcCharSimilarity(target, chunk);
+        if (sim > best) best = sim;
+      }
+    }
+
+    return best;
+  }
+
   function scoreSpeech(targetText, transcripts) {
     const target = cleanSpeechText(targetText);
     if (!target) return { score: 0, heard: "" };
@@ -550,16 +660,9 @@
     transcripts.forEach((raw) => {
       const spoken = cleanSpeechText(raw);
       if (!spoken) return;
-      if (spoken === target) {
-        bestScore = 100;
-        bestHeard = raw;
-        return;
-      }
-      const dist = levenshteinDistance(target, spoken);
-      const maxLen = Math.max(target.length, spoken.length);
-      const charSim = Math.max(0, Math.round(((maxLen - dist) / maxLen) * 100));
-      if (charSim > bestScore) {
-        bestScore = charSim;
+      const score = scoreSingleTranscript(target, spoken);
+      if (score > bestScore) {
+        bestScore = score;
         bestHeard = raw;
       }
     });
@@ -567,76 +670,201 @@
     return { score: bestScore, heard: bestHeard };
   }
 
+  function getMicErrorMessage(errorCode) {
+    if (errorCode === "not-allowed" || errorCode === "service-not-allowed") {
+      return "⚠️ Bạn chưa cấp quyền Micro cho trang web. Hãy bấm vào biểu tượng ổ khóa trên thanh địa chỉ và chọn Cho phép Micro.";
+    }
+    if (errorCode === "no-speech") {
+      return "⚠️ Chưa nghe thấy giọng nói, hãy đưa miệng lại gần micro và bấm đọc lại nhé!";
+    }
+    if (errorCode === "network") {
+      return "⚠️ Lỗi kết nối dịch vụ nhận diện giọng nói (network). Một số trình duyệt không dùng dịch vụ của Google — hãy kiểm tra mạng hoặc chuyển sang trình duyệt Google Chrome hoặc Edge nhé!";
+    }
+    if (errorCode === "audio-capture") {
+      return "⚠️ Không tìm thấy Micro đang hoạt động. Hãy kiểm tra lại micro/tai nghe trên thiết bị nhé!";
+    }
+    return "⚠️ Không thể thu âm lúc này. Hãy kiểm tra quyền Micro và thử lại nhé!";
+  }
+
   function startPronunciationCheck(targetText, btnEl, resultEl, onEvaluated) {
     const Ctor = getSpeechRecognitionCtor();
     if (!Ctor) {
       if (els.micWarning) els.micWarning.classList.remove("hidden");
       resultEl.className = "speak-result retry";
-      resultEl.textContent = "Trình duyệt chưa hỗ trợ thu âm SpeechRecognition. Hãy dùng Chrome hoặc Edge nhé!";
+      resultEl.textContent =
+        "⚠️ Trình duyệt chưa hỗ trợ thu âm SpeechRecognition. Hãy dùng Google Chrome hoặc Microsoft Edge nhé!";
       resultEl.classList.remove("hidden");
       return;
     }
 
+    if (!isMicContextAllowed()) {
+      if (els.micWarning) {
+        els.micWarning.textContent =
+          "⚠️ Trình duyệt chặn Micro khi mở file trực tiếp. Hãy chạy qua localhost hoặc đưa web lên mạng (HTTPS) để dùng Micro.";
+        els.micWarning.classList.remove("hidden");
+      }
+      resultEl.className = "speak-result retry";
+      resultEl.textContent =
+        "⚠️ Trình duyệt chặn Micro khi mở file trực tiếp. Hãy chạy qua localhost hoặc đưa web lên mạng (HTTPS) để dùng Micro.";
+      resultEl.classList.remove("hidden");
+      return;
+    }
+
+    // If clicking the same active mic button, stop listening cleanly
+    if (activeRecognitionSession && activeRecognitionSession.btnEl === btnEl) {
+      activeRecognitionSession.stopByUser();
+      return;
+    }
+
+    // Abort any other active mic session before starting a new one
+    if (activeRecognitionSession) {
+      activeRecognitionSession.abortSilently();
+    }
+
+    // Stop TTS playback so the mic does not pick up speaker output
+    if (typeof window !== "undefined" && "speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+    }
+
     const recognition = new Ctor();
     recognition.lang = "en-US";
-    recognition.interimResults = false;
-    recognition.maxAlternatives = 3;
+    recognition.interimResults = true;
+    recognition.maxAlternatives = 5;
+    recognition.continuous = false;
 
-    const originalLabel = btnEl.textContent;
+    const originalLabel = btnEl.dataset.origLabel || btnEl.textContent;
+    btnEl.dataset.origLabel = originalLabel;
     btnEl.classList.add("listening");
-    btnEl.textContent = "🎙️ Đang nghe...";
-    btnEl.disabled = true;
+    btnEl.textContent = "🔴 Đang nghe... Hãy đọc to từ này!";
+
+    resultEl.className = "speak-result listening";
+    resultEl.innerHTML = `🔴 <strong>Đang nghe... Hãy đọc to từ này!</strong> <span class="speak-stop-hint">(Bấm lại nút đỏ để dừng)</span>`;
+    resultEl.classList.remove("hidden");
 
     let finished = false;
-    const resetBtn = () => {
+    let abortedSilently = false;
+    let lastInterimTranscript = "";
+
+    const cleanupBtn = () => {
       btnEl.classList.remove("listening");
       btnEl.textContent = originalLabel;
-      btnEl.disabled = false;
+      if (activeRecognitionSession && activeRecognitionSession.btnEl === btnEl) {
+        activeRecognitionSession = null;
+      }
     };
 
-    recognition.onresult = (event) => {
-      finished = true;
-      resetBtn();
-      const alts = [];
-      if (event.results && event.results[0]) {
-        for (let i = 0; i < event.results[0].length; i++) {
-          alts.push(event.results[0][i].transcript);
-        }
-      }
-      const { score, heard } = scoreSpeech(targetText, alts);
-      const passed = score >= 75;
+    const showEvaluation = (transcripts) => {
+      const { score, heard } = scoreSpeech(targetText, transcripts);
+      const passed = score >= 70;
       resultEl.className = `speak-result ${passed ? "pass" : "retry"}`;
       if (passed) {
         resultEl.innerHTML = `✅ <strong>Chuẩn xác (${score}%)!</strong> Hệ thống nghe được: "<em>${escapeHtml(heard)}</em>". Phát âm rất tốt!`;
+      } else if (score >= 45) {
+        resultEl.innerHTML = `💡 <strong>Gần đúng rồi (${score}%).</strong> Nghe được: "<em>${escapeHtml(heard || "...")}</em>". Hãy bấm <strong>0.55x</strong> nghe kỹ rồi đọc lại nhé!`;
       } else {
-        resultEl.innerHTML = `💡 <strong>Gần đúng (${score}%).</strong> Nghe được: "<em>${escapeHtml(heard || "...")}</em>". Hãy bấm <strong>0.65x</strong> nghe kỹ âm cuối rồi đọc lại nhé!`;
+        resultEl.innerHTML = `💪 <strong>Cố lên nhé (${score}%).</strong> Nghe được: "<em>${escapeHtml(heard || "...")}</em>". Hãy bấm <strong>0.55x</strong> nghe mẫu và đọc to rõ hơn nhé!`;
       }
       resultEl.classList.remove("hidden");
       if (onEvaluated) onEvaluated(passed, score);
     };
 
-    recognition.onerror = (event) => {
-      finished = true;
-      resetBtn();
-      resultEl.className = "speak-result retry";
-      if (event.error === "not-allowed" || event.error === "service-not-allowed") {
-        resultEl.textContent = "⚠️ Bạn chưa cấp quyền Micro cho trình duyệt. Hãy cho phép Micro để luyện đọc nhé!";
-      } else if (event.error === "no-speech") {
-        resultEl.textContent = "⚠️ Chưa nghe thấy giọng đọc. Hãy bấm nút và đọc to rõ hơn gần micro nhé!";
-      } else {
-        resultEl.textContent = "⚠️ Không thể thu âm lúc này. Hãy kiểm tra micro và thử lại.";
+    activeRecognitionSession = {
+      btnEl,
+      stopByUser: () => {
+        try {
+          recognition.stop();
+        } catch (e) {
+          finished = true;
+          cleanupBtn();
+        }
+      },
+      abortSilently: () => {
+        abortedSilently = true;
+        finished = true;
+        cleanupBtn();
+        try {
+          recognition.abort();
+        } catch (e) {
+          // ignore
+        }
+      },
+    };
+
+    recognition.onresult = (event) => {
+      if (abortedSilently || !event.results || !event.results.length) return;
+
+      const combinedParts = [];
+      for (let i = 0; i < event.results.length; i++) {
+        if (event.results[i][0] && event.results[i][0].transcript) {
+          combinedParts.push(event.results[i][0].transcript);
+        }
       }
+      const liveText = combinedParts.join(" ").trim();
+      if (liveText) lastInterimTranscript = liveText;
+
+      const lastResult = event.results[event.results.length - 1];
+      const isFinal = Boolean(lastResult && lastResult.isFinal);
+
+      if (!isFinal) {
+        resultEl.className = "speak-result listening";
+        resultEl.innerHTML = `🔴 <strong>Đang nghe... Hãy đọc to từ này!</strong>${
+          liveText
+            ? `<div class="speak-interim">🎙️ Đang nhận diện: "<em>${escapeHtml(liveText)}</em>"</div>`
+            : ""
+        }`;
+        resultEl.classList.remove("hidden");
+        return;
+      }
+
+      finished = true;
+      cleanupBtn();
+
+      const alts = [];
+      if (liveText) alts.push(liveText);
+      for (let j = 0; j < lastResult.length; j++) {
+        if (lastResult[j] && lastResult[j].transcript) {
+          alts.push(lastResult[j].transcript);
+        }
+      }
+      showEvaluation(alts);
+    };
+
+    recognition.onerror = (event) => {
+      if (abortedSilently) return;
+      finished = true;
+      cleanupBtn();
+      if (event.error === "aborted" && lastInterimTranscript) {
+        showEvaluation([lastInterimTranscript]);
+        return;
+      }
+      resultEl.className = "speak-result retry";
+      resultEl.textContent = getMicErrorMessage(event.error);
       resultEl.classList.remove("hidden");
     };
 
     recognition.onend = () => {
-      if (!finished) resetBtn();
+      if (abortedSilently) return;
+      if (!finished) {
+        finished = true;
+        cleanupBtn();
+        if (lastInterimTranscript) {
+          showEvaluation([lastInterimTranscript]);
+        } else {
+          resultEl.className = "speak-result retry";
+          resultEl.textContent = getMicErrorMessage("no-speech");
+          resultEl.classList.remove("hidden");
+        }
+      }
     };
 
     try {
       recognition.start();
     } catch (err) {
-      resetBtn();
+      finished = true;
+      cleanupBtn();
+      resultEl.className = "speak-result retry";
+      resultEl.textContent = getMicErrorMessage(err && err.name === "NotAllowedError" ? "not-allowed" : "unknown");
+      resultEl.classList.remove("hidden");
     }
   }
 
@@ -700,8 +928,8 @@
         <div class="ex-vi">${escapeHtml(item.exampleVi || "")}</div>
       </div>
       <div class="vocab-actions">
-        <button type="button" class="btn-speak normal">🔊 Đọc chuẩn (1.0x)</button>
-        <button type="button" class="btn-speak slow">🐢 Đọc chậm (0.65x)</button>
+        <button type="button" class="btn-speak normal">🔊 Đọc chuẩn (${formatRateLabel(getPreferredSpeechRate())})</button>
+        <button type="button" class="btn-speak slow">🐢 Đọc chậm (0.55x)</button>
         <button type="button" class="btn-speak mic mic-word">🎙️ Luyện đọc từ</button>
         <button type="button" class="btn-speak btn-speak-ex">🗣️ Nghe câu ví dụ</button>
         <button type="button" class="btn-speak mic mic-ex" style="grid-column: span 2;">🎙️ Luyện đọc cả câu ví dụ</button>
@@ -719,17 +947,17 @@
     };
 
     card.querySelector(".btn-speak.normal").addEventListener("click", () => {
-      speakText(item.word, 1.0, card);
+      speakText(item.word, getPreferredSpeechRate(), card);
       enrollSrsWordIfNew(item);
       refreshCardSrsBadge(getWordSrsLevel(item.word));
     });
     card.querySelector(".btn-speak.slow").addEventListener("click", () => {
-      speakText(item.word, 0.65, card);
+      speakText(item.word, SLOW_SPEECH_RATE, card);
       enrollSrsWordIfNew(item);
       refreshCardSrsBadge(getWordSrsLevel(item.word));
     });
     card.querySelector(".btn-speak-ex").addEventListener("click", () => {
-      speakText(item.example, 0.95, card);
+      speakText(item.example, getPreferredSpeechRate(), card);
     });
 
     const micWordBtn = card.querySelector(".mic-word");
@@ -1359,8 +1587,8 @@
       <div class="srs-word">${escapeHtml(current.word)}</div>
       <div class="vocab-ipa">${escapeHtml(current.ipa || "")} • ${escapeHtml(current.pos || "")}</div>
       <div class="vocab-actions" style="max-width:360px; margin: 12px auto 0;">
-        <button type="button" class="btn-speak normal">🔊 Đọc chuẩn (1.0x)</button>
-        <button type="button" class="btn-speak slow">🐢 Đọc chậm (0.65x)</button>
+        <button type="button" class="btn-speak normal">🔊 Đọc chuẩn (${formatRateLabel(getPreferredSpeechRate())})</button>
+        <button type="button" class="btn-speak slow">🐢 Đọc chậm (0.55x)</button>
       </div>
       <div style="margin-top:16px;">
         <button type="button" class="btn-primary reveal-srs-btn">👁️ Xem nghĩa &amp; Đánh giá mức nhớ</button>
@@ -1377,8 +1605,8 @@
       </div>
     `;
 
-    card.querySelector(".btn-speak.normal").addEventListener("click", () => speakText(current.word, 1.0, card));
-    card.querySelector(".btn-speak.slow").addEventListener("click", () => speakText(current.word, 0.65, card));
+    card.querySelector(".btn-speak.normal").addEventListener("click", () => speakText(current.word, getPreferredSpeechRate(), card));
+    card.querySelector(".btn-speak.slow").addEventListener("click", () => speakText(current.word, SLOW_SPEECH_RATE, card));
 
     const revealBtn = card.querySelector(".reveal-srs-btn");
     const answerBox = card.querySelector(".srs-answer-box");
@@ -1854,6 +2082,14 @@
       });
     }
 
+    if (els.speedBtns && els.speedBtns.length) {
+      els.speedBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          setPreferredSpeechRate(btn.dataset.rate);
+        });
+      });
+    }
+
     if (isSpeechSupported() && window.speechSynthesis.onvoiceschanged !== undefined) {
       window.speechSynthesis.onvoiceschanged = () => {
         pickEnUSVoice();
@@ -1870,6 +2106,8 @@
       if (saved.unitId) state.unitId = saved.unitId;
       if (saved.activeTab && els.tabPanels[saved.activeTab]) state.activeTab = saved.activeTab;
     }
+
+    syncSpeechSpeedUI();
 
     updateMistakeBadge();
     updateHeaderStats();

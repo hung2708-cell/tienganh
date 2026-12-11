@@ -578,3 +578,438 @@ window.ENGLISH_TOPICS.push(
     ]
   }
 );
+
+// === BỔ SUNG ĐỢT 1: CHỦ ĐỀ 1 - 5 (MỖI CHỦ ĐỀ +20 TỪ) ===
+(function () {
+  function mergeTopicWords(id, extraBasic, extraExtended) {
+    var topic = window.ENGLISH_TOPICS.find(function (t) { return t.id === id; });
+    if (!topic) return;
+    topic.basic.push.apply(topic.basic, extraBasic);
+    topic.extended.push.apply(topic.extended, extraExtended);
+  }
+
+  mergeTopicWords("family",
+    [
+      { emoji: "👴", word: "grandpa", stress: "GRAND-pa", ipa: "/ˈɡrænpɑː/", pos: "Danh từ", meaning: "ông (cách gọi thân mật)", collocation: "visit grandpa - thăm ông", example: "My grandpa tells funny stories.", exampleVi: "Ông tôi kể chuyện rất vui." },
+      { emoji: "👵", word: "grandma", stress: "GRAND-ma", ipa: "/ˈɡrænmɑː/", pos: "Danh từ", meaning: "bà (cách gọi thân mật)", collocation: "grandma's cake - bánh của bà", example: "I love my grandma's cooking.", exampleVi: "Tôi thích món bà nấu." },
+      { emoji: "👦", word: "child", stress: "CHILD", ipa: "/tʃaɪld/", pos: "Danh từ", meaning: "đứa trẻ, con cái", collocation: "only child - con một", example: "She is an only child.", exampleVi: "Cô ấy là con một.", note: "Số nhiều bất quy tắc là 'children' (KHÔNG viết childs)." },
+      { emoji: "🧒", word: "kid", stress: "KID", ipa: "/kɪd/", pos: "Danh từ", meaning: "đứa trẻ, bạn nhỏ", collocation: "little kid - em bé nhỏ", example: "The kids are in the yard.", exampleVi: "Các bạn nhỏ đang ở ngoài sân." },
+      { emoji: "🎂", word: "birthday", stress: "BIRTH-day", ipa: "/ˈbɜːθdeɪ/", pos: "Danh từ", meaning: "ngày sinh nhật", collocation: "birthday party - tiệc sinh nhật", example: "Happy birthday to you!", exampleVi: "Chúc mừng sinh nhật bạn!" },
+      { emoji: "🎁", word: "present", stress: "PRE-sent", ipa: "/ˈpreznt/", pos: "Danh từ", meaning: "món quà", collocation: "birthday present - quà sinh nhật", example: "I got a present from Dad.", exampleVi: "Tôi nhận quà từ bố.", note: "Khi là động từ (trình bày) nhấn âm 2: pre-SENT." },
+      { emoji: "📸", word: "photo", stress: "PHO-to", ipa: "/ˈfəʊtəʊ/", pos: "Danh từ", meaning: "bức ảnh", collocation: "family photo - ảnh gia đình", example: "Look at our family photo.", exampleVi: "Nhìn ảnh gia đình chúng tôi kìa." },
+      { emoji: "🤗", word: "hug", stress: "HUG", ipa: "/hʌɡ/", pos: "Động từ / Danh từ", meaning: "ôm / cái ôm", collocation: "give a hug - ôm một cái", example: "I hug my mum every morning.", exampleVi: "Tôi ôm mẹ mỗi sáng." },
+      { emoji: "💋", word: "kiss", stress: "KISS", ipa: "/kɪs/", pos: "Động từ / Danh từ", meaning: "hôn / nụ hôn", collocation: "goodnight kiss - nụ hôn chúc ngủ ngon", example: "She kissed the baby's cheek.", exampleVi: "Cô ấy hôn lên má em bé." },
+      { emoji: "🏡", word: "hometown", stress: "HOME-town", ipa: "/ˈhəʊmtaʊn/", pos: "Danh từ", meaning: "quê hương", collocation: "visit my hometown - về thăm quê", example: "My hometown is in Nam Dinh.", exampleVi: "Quê tôi ở Nam Định." }
+    ],
+    [
+      { emoji: "💍", word: "wedding", stress: "WED-ding", ipa: "/ˈwedɪŋ/", pos: "Danh từ", meaning: "đám cưới", collocation: "wedding ceremony - lễ cưới", example: "We attended my cousin's wedding.", exampleVi: "Chúng tôi dự đám cưới anh họ." },
+      { emoji: "👶", word: "sibling", stress: "SIB-ling", ipa: "/ˈsɪblɪŋ/", pos: "Danh từ", meaning: "anh/chị/em ruột", collocation: "younger siblings - các em ruột", example: "Do you have any siblings?", exampleVi: "Bạn có anh chị em ruột nào không?" },
+      { emoji: "👴", word: "elder", stress: "EL-der", ipa: "/ˈeldə(r)/", pos: "Danh từ / Tính từ", meaning: "người lớn tuổi / lớn hơn", collocation: "respect our elders - kính trọng người lớn", example: "Always listen to your elders.", exampleVi: "Luôn lắng nghe người lớn tuổi." },
+      { emoji: "🤰", word: "adopt", stress: "a-DOPT", ipa: "/əˈdɒpt/", pos: "Động từ", meaning: "nhận nuôi (con nuôi)", collocation: "adopt a child - nhận con nuôi", example: "They decided to adopt a baby boy.", exampleVi: "Họ quyết định nhận nuôi một bé trai." },
+      { emoji: "🤱", word: "take care of", stress: "take CARE of", ipa: "/teɪk keər əv/", pos: "Cụm động từ", meaning: "chăm sóc", collocation: "take care of grandparents - chăm sóc ông bà", example: "Parents take care of their kids.", exampleVi: "Bố mẹ chăm sóc con cái." },
+      { emoji: "🧬", word: "look after", stress: "look AF-ter", ipa: "/lʊk ˈɑːftə(r)/", pos: "Cụm động từ", meaning: "trông nom, chăm sóc", collocation: "look after my sister - trông em gái", example: "I look after my little brother.", exampleVi: "Tôi trông nom em trai nhỏ.", note: "Không nhầm 'look after' (chăm sóc) với 'look for' (tìm kiếm)." },
+      { emoji: "🏠", word: "inherited", stress: "in-HE-ri-ted", ipa: "/ɪnˈherɪtɪd/", pos: "Động từ (quá khứ)", meaning: "thừa hưởng, kế thừa", collocation: "inherit a house - thừa kế ngôi nhà", example: "She inherited her mum's eyes.", exampleVi: "Cô ấy thừa hưởng đôi mắt của mẹ." },
+      { emoji: "🗣️", word: "strict", stress: "STRICT", ipa: "/strɪkt/", pos: "Tính từ", meaning: "nghiêm khắc", collocation: "strict rules - quy tắc nghiêm khắc", example: "My dad is strict but fair.", exampleVi: "Bố tôi nghiêm khắc nhưng công bằng." },
+      { emoji: "💞", word: "close-knit", stress: "CLOSE-knit", ipa: "/ˌkləʊs ˈnɪt/", pos: "Tính từ", meaning: "gắn bó khăng khít", collocation: "a close-knit family - gia đình gắn bó", example: "We are a close-knit family.", exampleVi: "Chúng tôi là một gia đình gắn bó." },
+      { emoji: "🙏", word: "grateful", stress: "GRATE-ful", ipa: "/ˈɡreɪtfl/", pos: "Tính từ", meaning: "biết ơn", collocation: "be grateful to parents - biết ơn bố mẹ", example: "I'm grateful for my family's support.", exampleVi: "Tôi biết ơn sự ủng hộ của gia đình." }
+    ]
+  );
+
+  mergeTopicWords("school",
+    [
+      { emoji: "🖍️", word: "crayon", stress: "CRAY-on", ipa: "/ˈkreɪən/", pos: "Danh từ", meaning: "bút sáp màu", collocation: "colour with crayons - tô bằng bút sáp", example: "I have twelve crayons.", exampleVi: "Tôi có mười hai cây bút sáp màu." },
+      { emoji: "✂️", word: "scissors", stress: "SCIS-sors", ipa: "/ˈsɪzəz/", pos: "Danh từ số nhiều", meaning: "cái kéo", collocation: "a pair of scissors - một cái kéo", example: "These scissors are sharp.", exampleVi: "Cái kéo này sắc đấy.", note: "Luôn ở dạng số nhiều (scissors are...), không dùng 'a scissors'." },
+      { emoji: "🧴", word: "glue", stress: "GLUE", ipa: "/ɡluː/", pos: "Danh từ", meaning: "keo dán, hồ dán", collocation: "glue stick - thỏi keo khô", example: "Pass me the glue, please.", exampleVi: "Đưa giúp tôi lọ hồ dán nhé." },
+      { emoji: "🖤", word: "board", stress: "BOARD", ipa: "/bɔːd/", pos: "Danh từ", meaning: "cái bảng", collocation: "look at the board - nhìn lên bảng", example: "The teacher writes on the board.", exampleVi: "Cô giáo viết lên bảng." },
+      { emoji: "🪑", word: "desk", stress: "DESK", ipa: "/desk/", pos: "Danh từ", meaning: "bàn học (có ngăn)", collocation: "clean your desk - dọn bàn học", example: "My books are on the desk.", exampleVi: "Sách của tôi ở trên bàn học." },
+      { emoji: "🔔", word: "bell", stress: "BELL", ipa: "/bel/", pos: "Danh từ", meaning: "cái chuông (ra chơi)", collocation: "ring the bell - rung chuông", example: "The school bell rings at 7:00.", exampleVi: "Chuông trường reo lúc 7 giờ." },
+      { emoji: "🗺️", word: "map", stress: "MAP", ipa: "/mæp/", pos: "Danh từ", meaning: "bản đồ", collocation: "world map - bản đồ thế giới", example: "There is a map on the wall.", exampleVi: "Có một tấm bản đồ trên tường." },
+      { emoji: "❓", word: "question", stress: "QUES-tion", ipa: "/ˈkwestʃən/", pos: "Danh từ", meaning: "câu hỏi", collocation: "ask a question - đặt câu hỏi", example: "Answer the question, please.", exampleVi: "Hãy trả lời câu hỏi." },
+      { emoji: "✍️", word: "write", stress: "WRITE", ipa: "/raɪt/", pos: "Động từ", meaning: "viết", collocation: "write your name - viết tên bạn", example: "Write new words in your notebook.", exampleVi: "Viết từ mới vào vở.", note: "Chữ 'w' ở đầu bị câm (/raɪt/)." },
+      { emoji: "🔤", word: "spell", stress: "SPELL", ipa: "/spel/", pos: "Động từ", meaning: "đánh vần", collocation: "spell your name - đánh vần tên", example: "How do you spell 'book'?", exampleVi: "Bạn đánh vần từ 'book' thế nào?" }
+    ],
+    [
+      { emoji: "🧭", word: "compass", stress: "COM-pass", ipa: "/ˈkʌmpəs/", pos: "Danh từ", meaning: "com-pa / la bàn", collocation: "draw a circle with a compass - vẽ hình tròn bằng com-pa", example: "Bring a compass for geometry.", exampleVi: "Mang com-pa cho tiết hình học." },
+      { emoji: "✏️", word: "pencil sharpener", stress: "PEN-cil SHAR-pe-ner", ipa: "/ˈpensl ʃɑːpnə(r)/", pos: "Cụm danh từ", meaning: "gọt bút chì", collocation: "borrow a pencil sharpener - mượn gọt bút chì", example: "My pencil sharpener is broken.", exampleVi: "Gọt bút chì của tôi bị hỏng rồi." },
+      { emoji: "🏫", word: "principal", stress: "PRIN-ci-pal", ipa: "/ˈprɪnsəpl/", pos: "Danh từ", meaning: "hiệu trưởng", collocation: "principal's office - phòng hiệu trưởng", example: "The principal gave a speech.", exampleVi: "Thầy hiệu trưởng đã phát biểu.", note: "Không nhầm 'principal' (hiệu trưởng) với 'principle' (nguyên tắc)." },
+      { emoji: "📝", word: "assignment", stress: "as-SIGN-ment", ipa: "/əˈsaɪnmənt/", pos: "Danh từ", meaning: "bài tập được giao, tiểu luận", collocation: "submit an assignment - nộp bài tập", example: "I finished my English assignment.", exampleVi: "Tôi đã làm xong bài tập tiếng Anh." },
+      { emoji: "🔬", word: "experiment", stress: "ex-PE-ri-ment", ipa: "/ɪkˈsperɪmənt/", pos: "Danh từ", meaning: "thí nghiệm", collocation: "do an experiment - làm thí nghiệm", example: "We did a chemistry experiment.", exampleVi: "Chúng tôi làm một thí nghiệm hóa học." },
+      { emoji: "📖", word: "revise", stress: "re-VISE", ipa: "/rɪˈvaɪz/", pos: "Động từ", meaning: "ôn tập", collocation: "revise for the exam - ôn thi", example: "Revise your notes before the test.", exampleVi: "Ôn lại ghi chú trước bài kiểm tra." },
+      { emoji: "🙋", word: "attendance", stress: "at-TEN-dance", ipa: "/əˈtendəns/", pos: "Danh từ", meaning: "sự có mặt, điểm danh", collocation: "check attendance - điểm danh", example: "The teacher checks attendance daily.", exampleVi: "Cô giáo điểm danh hàng ngày." },
+      { emoji: "🏅", word: "scholarship", stress: "SCHO-lar-ship", ipa: "/ˈskɒləʃɪp/", pos: "Danh từ", meaning: "học bổng", collocation: "win a scholarship - giành học bổng", example: "She won a scholarship to study abroad.", exampleVi: "Cô ấy giành được học bổng du học." },
+      { emoji: "🎓", word: "graduate", stress: "GRA-du-ate", ipa: "/ˈɡrædʒueɪt/", pos: "Động từ", meaning: "tốt nghiệp", collocation: "graduate from high school - tốt nghiệp cấp 3", example: "He will graduate next June.", exampleVi: "Anh ấy sẽ tốt nghiệp tháng 6 tới." },
+      { emoji: "📚", word: "curriculum", stress: "cur-RI-cu-lum", ipa: "/kəˈrɪkjələm/", pos: "Danh từ", meaning: "chương trình học", collocation: "national curriculum - chương trình quốc gia", example: "English is in the school curriculum.", exampleVi: "Tiếng Anh nằm trong chương trình học." }
+    ]
+  );
+
+  mergeTopicWords("animals",
+    [
+      { emoji: "🐷", word: "pig", stress: "PIG", ipa: "/pɪɡ/", pos: "Danh từ", meaning: "con lợn, heo", collocation: "pink pig - chú lợn hồng", example: "The pig is on the farm.", exampleVi: "Con lợn ở trên nông trại." },
+      { emoji: "🐐", word: "goat", stress: "GOAT", ipa: "/ɡəʊt/", pos: "Danh từ", meaning: "con dê", collocation: "feed the goat - cho dê ăn", example: "The goat eats green grass.", exampleVi: "Con dê ăn cỏ xanh." },
+      { emoji: "🐻", word: "bear", stress: "BEAR", ipa: "/beə(r)/", pos: "Danh từ", meaning: "con gấu", collocation: "brown bear - gấu nâu", example: "A bear is big and strong.", exampleVi: "Con gấu to và khỏe." },
+      { emoji: "🐸", word: "frog", stress: "FROG", ipa: "/frɒɡ/", pos: "Danh từ", meaning: "con ếch", collocation: "green frog - ếch xanh", example: "The frog can jump high.", exampleVi: "Con ếch có thể nhảy cao." },
+      { emoji: "🐍", word: "snake", stress: "SNAKE", ipa: "/sneɪk/", pos: "Danh từ", meaning: "con rắn", collocation: "long snake - con rắn dài", example: "A snake has no legs.", exampleVi: "Con rắn không có chân." },
+      { emoji: "🦓", word: "zebra", stress: "ZEB-ra", ipa: "/ˈzebrə/", pos: "Danh từ", meaning: "ngựa vằn", collocation: "black and white zebra - ngựa vằn đen trắng", example: "Zebras live in Africa.", exampleVi: "Ngựa vằn sống ở châu Phi." },
+      { emoji: "🦊", word: "fox", stress: "FOX", ipa: "/fɒks/", pos: "Danh từ", meaning: "con cáo", collocation: "clever fox - con cáo khôn ngoan", example: "I saw a red fox.", exampleVi: "Tôi thấy một con cáo đỏ.", note: "Số nhiều thêm -es: 'foxes'." },
+      { emoji: "🐹", word: "hamster", stress: "HAM-ster", ipa: "/ˈhæmstə(r)/", pos: "Danh từ", meaning: "chuột hamster", collocation: "pet hamster - chuột hamster cưng", example: "My hamster runs on a wheel.", exampleVi: "Chuột hamster của tôi chạy trên bánh xe." },
+      { emoji: "🐱", word: "kitten", stress: "KIT-ten", ipa: "/ˈkɪtn/", pos: "Danh từ", meaning: "mèo con", collocation: "play with a kitten - chơi với mèo con", example: "The kitten is very soft.", exampleVi: "Chú mèo con rất mềm mại." },
+      { emoji: "🐶", word: "puppy", stress: "PUP-py", ipa: "/ˈpʌpi/", pos: "Danh từ", meaning: "chó con", collocation: "cute puppy - chó con dễ thương", example: "She has a little puppy.", exampleVi: "Cô ấy có một chú chó con." }
+    ],
+    [
+      { emoji: "🐬", word: "dolphin", stress: "DOL-phin", ipa: "/ˈdɒlfɪn/", pos: "Danh từ", meaning: "cá heo", collocation: "intelligent dolphin - cá heo thông minh", example: "Dolphins are friendly sea mammals.", exampleVi: "Cá heo là loài thú biển thân thiện." },
+      { emoji: "🦈", word: "shark", stress: "SHARK", ipa: "/ʃɑːk/", pos: "Danh từ", meaning: "cá mập", collocation: "great white shark - cá mập trắng", example: "Sharks have sharp teeth.", exampleVi: "Cá mập có hàm răng sắc nhọn." },
+      { emoji: "🐪", word: "camel", stress: "CA-mel", ipa: "/ˈkæml/", pos: "Danh từ", meaning: "con lạc đà", collocation: "ride a camel - cưỡi lạc đà", example: "Camels can survive in the desert.", exampleVi: "Lạc đà có thể sống sót ở sa mạc." },
+      { emoji: "🦢", word: "swan", stress: "SWAN", ipa: "/swɒn/", pos: "Danh từ", meaning: "thiên nga", collocation: "white swan - thiên nga trắng", example: "Swans swim gracefully on the lake.", exampleVi: "Thiên nga bơi uyển chuyển trên hồ." },
+      { emoji: "🦅", word: "eagle", stress: "EA-gle", ipa: "/ˈiːɡl/", pos: "Danh từ", meaning: "chim đại bàng", collocation: "golden eagle - đại bàng vàng", example: "Eagles have sharp eyesight.", exampleVi: "Đại bàng có thị lực rất sắc bén." },
+      { emoji: "🦎", word: "lizard", stress: "LI-zard", ipa: "/ˈlɪzəd/", pos: "Danh từ", meaning: "thằn lằn", collocation: "green lizard - thằn lằn xanh", example: "A lizard climbed the rock.", exampleVi: "Con thằn lằn trèo lên tảng đá." },
+      { emoji: "🦏", word: "rhino", stress: "RHI-no", ipa: "/ˈraɪnəʊ/", pos: "Danh từ", meaning: "tê giác", collocation: "save the rhinos - bảo vệ tê giác", example: "Rhinos are endangered animals.", exampleVi: "Tê giác là động vật có nguy cơ tuyệt chủng." },
+      { emoji: "🐾", word: "predator", stress: "PRE-da-tor", ipa: "/ˈpredətə(r)/", pos: "Danh từ", meaning: "động vật ăn thịt / săn mồi", collocation: "top predator - loài săn mồi đầu bảng", example: "Lions are powerful predators.", exampleVi: "Sư tử là loài săn mồi mạnh mẽ." },
+      { emoji: "🪶", word: "feather", stress: "FEA-ther", ipa: "/ˈfeðə(r)/", pos: "Danh từ", meaning: "lông vũ", collocation: "colourful feathers - lông vũ sặc sỡ", example: "Birds have light feathers.", exampleVi: "Chim có bộ lông vũ nhẹ." },
+      { emoji: "🌿", word: "wildlife", stress: "WILD-life", ipa: "/ˈwaɪldlaɪf/", pos: "Danh từ không đếm được", meaning: "động vật hoang dã", collocation: "protect wildlife - bảo vệ động vật hoang dã", example: "National parks protect wildlife.", exampleVi: "Vườn quốc gia bảo vệ động vật hoang dã." }
+    ]
+  );
+
+  mergeTopicWords("food",
+    [
+      { emoji: "🍊", word: "orange", stress: "OR-ange", ipa: "/ˈɒrɪndʒ/", pos: "Danh từ", meaning: "quả cam", collocation: "fresh orange - cam tươi", example: "I eat an orange after lunch.", exampleVi: "Tôi ăn một quả cam sau bữa trưa." },
+      { emoji: "🍇", word: "grapes", stress: "GRAPES", ipa: "/ɡreɪps/", pos: "Danh từ số nhiều", meaning: "những quả nho", collocation: "sweet grapes - nho ngọt", example: "The grapes are on the plate.", exampleVi: "Nho ở trên đĩa." },
+      { emoji: "🍉", word: "watermelon", stress: "WA-ter-me-lon", ipa: "/ˈwɔːtəmelən/", pos: "Danh từ", meaning: "quả dưa hấu", collocation: "cold watermelon - dưa hấu mát", example: "Watermelon is great in summer.", exampleVi: "Dưa hấu rất tuyệt vào mùa hè." },
+      { emoji: "🥭", word: "mango", stress: "MAN-go", ipa: "/ˈmæŋɡəʊ/", pos: "Danh từ", meaning: "quả xoài", collocation: "yellow mango - xoài chín vàng", example: "Vietnam has sweet mangoes.", exampleVi: "Việt Nam có xoài rất ngọt.", note: "Số nhiều thêm -es: 'mangoes'." },
+      { emoji: "🍍", word: "pineapple", stress: "PINE-ap-ple", ipa: "/ˈpaɪnæpl/", pos: "Danh từ", meaning: "quả dứa, thơm", collocation: "pineapple juice - nước ép dứa", example: "Would you like some pineapple?", exampleVi: "Bạn có muốn ăn dứa không?" },
+      { emoji: "🍅", word: "tomato", stress: "to-MA-to", ipa: "/təˈmɑːtəʊ/", pos: "Danh từ", meaning: "quả cà chua", collocation: "tomato soup - súp cà chua", example: "Add two tomatoes to the salad.", exampleVi: "Thêm hai quả cà chua vào sa-lát.", note: "Số nhiều thêm -es: 'tomatoes'." },
+      { emoji: "🥔", word: "potato", stress: "po-TA-to", ipa: "/pəˈteɪtəʊ/", pos: "Danh từ", meaning: "củ khoai tây", collocation: "fried potatoes - khoai tây chiên", example: "Potatoes grow underground.", exampleVi: "Khoai tây mọc dưới đất." },
+      { emoji: "🥕", word: "carrot", stress: "CAR-rot", ipa: "/ˈkærət/", pos: "Danh từ", meaning: "củ cà rốt", collocation: "orange carrot - cà rốt màu cam", example: "Carrots are good for eyes.", exampleVi: "Cà rốt tốt cho mắt." },
+      { emoji: "🧀", word: "cheese", stress: "CHEESE", ipa: "/tʃiːz/", pos: "Danh từ", meaning: "phô mai", collocation: "cheese sandwich - bánh mì phô mai", example: "I love pizza with extra cheese.", exampleVi: "Tôi thích pizza thêm phô mai." },
+      { emoji: "🍪", word: "biscuit", stress: "BIS-cuit", ipa: "/ˈbɪskɪt/", pos: "Danh từ", meaning: "bánh quy", collocation: "tea and biscuits - trà và bánh quy", example: "Have a biscuit with your milk.", exampleVi: "Ăn bánh quy với sữa nhé." }
+    ],
+    [
+      { emoji: "🧂", word: "pepper", stress: "PEP-per", ipa: "/ˈpepə(r)/", pos: "Danh từ", meaning: "hạt tiêu / ớt chuông", collocation: "salt and pepper - muối và tiêu", example: "Add a little pepper to the soup.", exampleVi: "Thêm chút tiêu vào súp." },
+      { emoji: "🧈", word: "butter", stress: "BUT-ter", ipa: "/ˈbʌtə(r)/", pos: "Danh từ", meaning: "bơ", collocation: "bread and butter - bánh mì bơ", example: "Melt the butter in a pan.", exampleVi: "Làm tan chảy bơ trong chảo." },
+      { emoji: "🥣", word: "cereal", stress: "CE-re-al", ipa: "/ˈsɪəriəl/", pos: "Danh từ", meaning: "ngũ cốc (ăn sáng)", collocation: "eat cereal with milk - ăn ngũ cốc với sữa", example: "I often have cereal for breakfast.", exampleVi: "Tôi hay ăn ngũ cốc bữa sáng." },
+      { emoji: "🍰", word: "dessert", stress: "des-SERT", ipa: "/dɪˈzɜːt/", pos: "Danh từ", meaning: "món tráng miệng", collocation: "have fruit for dessert - ăn trái cây tráng miệng", example: "Ice cream is my favourite dessert.", exampleVi: "Kem là món tráng miệng tôi thích nhất.", note: "Khác với 'desert' (/ˈdezət/ - sa mạc)." },
+      { emoji: "🥞", word: "pancake", stress: "PAN-cake", ipa: "/ˈpænkeɪk/", pos: "Danh từ", meaning: "bánh kếp", collocation: "sweet pancakes - bánh kếp ngọt", example: "We made pancakes on Sunday.", exampleVi: "Chúng tôi làm bánh kếp Chủ nhật." },
+      { emoji: "🍤", word: "spring roll", stress: "SPRING roll", ipa: "/sprɪŋ rəʊl/", pos: "Cụm danh từ", meaning: "nem rán / chả giò", collocation: "crispy spring rolls - nem rán giòn", example: "Vietnamese spring rolls are famous.", exampleVi: "Nem rán Việt Nam rất nổi tiếng." },
+      { emoji: "🍋", word: "sour", stress: "SOUR", ipa: "/ˈsaʊə(r)/", pos: "Tính từ", meaning: "chua", collocation: "sour lemon - chanh chua", example: "This green mango is quite sour.", exampleVi: "Quả xoài xanh này khá chua." },
+      { emoji: "🧂", word: "salty", stress: "SAL-ty", ipa: "/ˈsɔːlti/", pos: "Tính từ", meaning: "mặn", collocation: "too salty - quá mặn", example: "Don't eat overly salty food.", exampleVi: "Đừng ăn đồ quá mặn." },
+      { emoji: "😋", word: "tasty", stress: "TAS-ty", ipa: "/ˈteɪsti/", pos: "Tính từ", meaning: "ngon miệng (= delicious)", collocation: "tasty meal - bữa ăn ngon", example: "Mum cooked a tasty dinner.", exampleVi: "Mẹ nấu một bữa tối ngon miệng." },
+      { emoji: "🥤", word: "beverage", stress: "BE-ve-rage", ipa: "/ˈbevərɪdʒ/", pos: "Danh từ", meaning: "đồ uống, thức giải khát", collocation: "hot and cold beverages - đồ uống nóng và lạnh", example: "Tea is a popular beverage in Asia.", exampleVi: "Trà là thức uống phổ biến ở châu Á." }
+    ]
+  );
+
+  mergeTopicWords("body_health",
+    [
+      { emoji: "💇", word: "hair", stress: "HAIR", ipa: "/heə(r)/", pos: "Danh từ", meaning: "tóc", collocation: "long black hair - tóc đen dài", example: "Brush your hair neatly.", exampleVi: "Chải tóc gọn gàng nhé.", note: "'hair' không đếm được nên KHÔNG thêm 's' và không dùng 'a'." },
+      { emoji: "🦷", word: "tooth", stress: "TOOTH", ipa: "/tuːθ/", pos: "Danh từ", meaning: "cái răng", collocation: "brush your teeth - đánh răng", example: "I lost a baby tooth.", exampleVi: "Tôi rụng một chiếc răng sữa.", note: "Số nhiều bất quy tắc là 'teeth' (KHÔNG viết tooths)." },
+      { emoji: "👆", word: "finger", stress: "FIN-ger", ipa: "/ˈfɪŋɡə(r)/", pos: "Danh từ", meaning: "ngón tay", collocation: "ten fingers - mười ngón tay", example: "I have ten fingers.", exampleVi: "Tôi có mười ngón tay." },
+      { emoji: "🦶", word: "toe", stress: "TOE", ipa: "/təʊ/", pos: "Danh từ", meaning: "ngón chân", collocation: "touch your toes - chạm ngón chân", example: "Wiggle your toes!", exampleVi: "Ngọ nguậy ngón chân nào!" },
+      { emoji: "🤷", word: "shoulder", stress: "SHOUL-der", ipa: "/ˈʃəʊldə(r)/", pos: "Danh từ", meaning: "bờ vai", collocation: "tap on the shoulder - vỗ vai", example: "Carry the bag on your shoulder.", exampleVi: "Đeo túi lên vai." },
+      { emoji: "🦵", word: "knee", stress: "KNEE", ipa: "/niː/", pos: "Danh từ", meaning: "đầu gối", collocation: "bend your knees - gập đầu gối", example: "He fell and hurt his knee.", exampleVi: "Cậu ấy ngã đau đầu gối.", note: "Chữ 'k' đầu bị câm (/niː/)." },
+      { emoji: "🦒", word: "neck", stress: "NECK", ipa: "/nek/", pos: "Danh từ", meaning: "cái cổ", collocation: "long neck - cổ dài", example: "Wear a scarf on your neck.", exampleVi: "Quàng khăn vào cổ." },
+      { emoji: "🫄", word: "back", stress: "BACK", ipa: "/bæk/", pos: "Danh từ", meaning: "cái lưng", collocation: "straight back - lưng thẳng", example: "Sit with a straight back.", exampleVi: "Ngồi thẳng lưng nhé." },
+      { emoji: "🧼", word: "wash", stress: "WASH", ipa: "/wɒʃ/", pos: "Động từ", meaning: "rửa", collocation: "wash hands with soap - rửa tay bằng xà phòng", example: "Wash your hands often.", exampleVi: "Thường xuyên rửa tay." },
+      { emoji: "🛌", word: "sleep", stress: "SLEEP", ipa: "/sliːp/", pos: "Động từ / Danh từ", meaning: "ngủ / giấc ngủ", collocation: "get enough sleep - ngủ đủ giấc", example: "Children need 9 hours of sleep.", exampleVi: "Trẻ em cần ngủ 9 tiếng." }
+    ],
+    [
+      { emoji: "👂", word: "earache", stress: "EAR-ache", ipa: "/ˈɪəreɪk/", pos: "Danh từ", meaning: "đau tai", collocation: "have an earache - bị đau tai", example: "He stayed home with an earache.", exampleVi: "Cậu ấy ở nhà vì đau tai." },
+      { emoji: "😣", word: "backache", stress: "BACK-ache", ipa: "/ˈbækeɪk/", pos: "Danh từ", meaning: "đau lưng", collocation: "get a backache - bị đau lưng", example: "Don't carry heavy boxes with a backache.", exampleVi: "Đừng khiêng đồ nặng khi đau lưng." },
+      { emoji: "🩹", word: "plaster", stress: "PLAS-ter", ipa: "/ˈplɑːstə(r)/", pos: "Danh từ", meaning: "băng dán cá nhân", collocation: "put on a plaster - dán băng cá nhân", example: "Put a plaster on that cut.", exampleVi: "Dán băng cá nhân lên vết cắt đó." },
+      { emoji: "🧴", word: "suncream", stress: "SUN-cream", ipa: "/ˈsʌnkriːm/", pos: "Danh từ", meaning: "kem chống nắng", collocation: "apply suncream - thoa kem chống nắng", example: "Use suncream at the beach.", exampleVi: "Dùng kem chống nắng ở bãi biển." },
+      { emoji: "🍊", word: "vitamin", stress: "VI-ta-min", ipa: "/ˈvɪtəmɪn/", pos: "Danh từ", meaning: "vi-ta-min", collocation: "rich in vitamins - giàu vitamin", example: "Oranges are full of vitamin C.", exampleVi: "Cam rất giàu vitamin C." },
+      { emoji: "❤️", word: "heart", stress: "HEART", ipa: "/hɑːt/", pos: "Danh từ", meaning: "trái tim", collocation: "heart rate - nhịp tim", example: "Exercise keeps your heart strong.", exampleVi: "Tập thể dục giúp tim khỏe mạnh." },
+      { emoji: "🧠", word: "brain", stress: "BRAIN", ipa: "/breɪn/", pos: "Danh từ", meaning: "bộ não", collocation: "brain power - trí lực", example: "Reading exercises your brain.", exampleVi: "Đọc sách rèn luyện trí não." },
+      { emoji: "🦴", word: "bone", stress: "BONE", ipa: "/bəʊn/", pos: "Danh từ", meaning: "xương", collocation: "strong bones - xương chắc khỏe", example: "Milk helps build strong bones.", exampleVi: "Sữa giúp xương chắc khỏe." },
+      { emoji: "💪", word: "muscle", stress: "MUS-cle", ipa: "/ˈmʌsl/", pos: "Danh từ", meaning: "cơ bắp", collocation: "build muscles - phát triển cơ bắp", example: "Swimming works many muscles.", exampleVi: "Bơi lội vận động nhiều nhóm cơ.", note: "Chữ 'c' trong 'muscle' bị câm (/ˈmʌsl/)." },
+      { emoji: "🏥", word: "symptom", stress: "SYMP-tom", ipa: "/ˈsɪmptəm/", pos: "Danh từ", meaning: "triệu chứng (bệnh)", collocation: "flu symptoms - triệu chứng cúm", example: "Fever is a common symptom.", exampleVi: "Sốt là một triệu chứng phổ biến." }
+    ]
+  );
+})();
+
+// === BỔ SUNG ĐỢT 2: CHỦ ĐỀ 6 - 10 (MỖI CHỦ ĐỀ +20 TỪ) ===
+(function () {
+  function mergeTopicWords(id, extraBasic, extraExtended) {
+    var topic = window.ENGLISH_TOPICS.find(function (t) { return t.id === id; });
+    if (!topic) return;
+    topic.basic.push.apply(topic.basic, extraBasic);
+    topic.extended.push.apply(topic.extended, extraExtended);
+  }
+
+  mergeTopicWords("clothes",
+    [
+      { emoji: "🧥", word: "vest", stress: "VEST", ipa: "/vest/", pos: "Danh từ", meaning: "áo ghi-lê / áo ba lỗ", collocation: "blue vest - áo ghi-lê xanh", example: "He is wearing a vest.", exampleVi: "Cậu ấy đang mặc áo ghi-lê." },
+      { emoji: "👒", word: "cap", stress: "CAP", ipa: "/kæp/", pos: "Danh từ", meaning: "mũ lưỡi trai", collocation: "baseball cap - mũ lưỡi trai", example: "Put on your cap in the sun.", exampleVi: "Đội mũ lưỡi trai khi ra nắng." },
+      { emoji: "👡", word: "sandals", stress: "SAN-dals", ipa: "/ˈsændlz/", pos: "Danh từ số nhiều", meaning: "đôi dép quai hậu / xăng-đan", collocation: "wear sandals - đi dép xăng-đan", example: "I wear sandals in summer.", exampleVi: "Tôi đi xăng-đan vào mùa hè." },
+      { emoji: "🥿", word: "slippers", stress: "SLIP-pers", ipa: "/ˈslɪpəz/", pos: "Danh từ số nhiều", meaning: "đôi dép đi trong nhà", collocation: "bedroom slippers - dép đi trong nhà", example: "Take off shoes and wear slippers.", exampleVi: "Cởi giày và đi dép trong nhà." },
+      { emoji: "👔", word: "tie", stress: "TIE", ipa: "/taɪ/", pos: "Danh từ", meaning: "cà vạt", collocation: "wear a tie - thắt cà vạt", example: "Dad wears a tie to work.", exampleVi: "Bố thắt cà vạt đi làm." },
+      { emoji: "👖", word: "belt", stress: "BELT", ipa: "/belt/", pos: "Danh từ", meaning: "thắt lưng, dây nịt", collocation: "leather belt - thắt lưng da", example: "This belt is black.", exampleVi: "Chiếc thắt lưng này màu đen." },
+      { emoji: "👘", word: "pyjamas", stress: "py-JA-mas", ipa: "/pəˈdʒɑːməz/", pos: "Danh từ số nhiều", meaning: "bộ đồ ngủ pi-ja-ma", collocation: "warm pyjamas - đồ ngủ ấm áp", example: "Put on your pyjamas before bed.", exampleVi: "Mặc đồ ngủ trước khi lên giường." },
+      { emoji: "👕", word: "wear", stress: "WEAR", ipa: "/weə(r)/", pos: "Động từ", meaning: "mặc, đội, đeo", collocation: "wear a uniform - mặc đồng phục", example: "What is she wearing today?", exampleVi: "Hôm nay cô ấy mặc gì?" },
+      { emoji: "🧥", word: "put on", stress: "put ON", ipa: "/pʊt ɒn/", pos: "Cụm động từ", meaning: "mặc vào, đội vào", collocation: "put on a coat - mặc áo khoác vào", example: "Put on your shoes quickly.", exampleVi: "Đi giày vào nhanh lên." },
+      { emoji: "👟", word: "take off", stress: "take OFF", ipa: "/teɪk ɒf/", pos: "Cụm động từ", meaning: "cởi ra, tháo ra", collocation: "take off your hat - cởi mũ ra", example: "Take off your shoes at the door.", exampleVi: "Cởi giày ở cửa nhé.", note: "'take off' khi nói về máy bay nghĩa là 'cất cánh'." }
+    ],
+    [
+      { emoji: "🧥", word: "hoodie", stress: "HOO-die", ipa: "/ˈhʊdi/", pos: "Danh từ", meaning: "áo nỉ có mũ trùm", collocation: "cosy hoodie - áo hoodie ấm", example: "Teens love wearing hoodies.", exampleVi: "Tuổi teen thích mặc áo hoodie." },
+      { emoji: "👜", word: "handbag", stress: "HAND-bag", ipa: "/ˈhændbæɡ/", pos: "Danh từ", meaning: "túi xách tay", collocation: "leather handbag - túi xách da", example: "Mum carries a brown handbag.", exampleVi: "Mẹ mang một chiếc túi xách nâu." },
+      { emoji: "💍", word: "jewellery", stress: "JE-wel-le-ry", ipa: "/ˈdʒuːəlri/", pos: "Danh từ không đếm được", meaning: "trang sức", collocation: "silver jewellery - trang sức bạc", example: "She rarely wears jewellery.", exampleVi: "Cô ấy hiếm khi đeo trang sức.", note: "Không thêm 's' vào 'jewellery'." },
+      { emoji: "🧶", word: "cotton", stress: "COT-ton", ipa: "/ˈkɒtn/", pos: "Danh từ", meaning: "vải bông, cô-tông", collocation: "100% cotton - chất liệu 100% cotton", example: "Cotton T-shirts are cool in summer.", exampleVi: "Áo phông cotton rất mát mùa hè." },
+      { emoji: "🧵", word: "silk", stress: "SILK", ipa: "/sɪlk/", pos: "Danh từ", meaning: "lụa tơ tằm", collocation: "Van Phuc silk - lụa Vạn Phúc", example: "This scarf is made of silk.", exampleVi: "Chiếc khăn này làm bằng lụa." },
+      { emoji: "🐑", word: "wool", stress: "WOOL", ipa: "/wʊl/", pos: "Danh từ", meaning: "len", collocation: "warm wool - len ấm", example: "Winter jumpers are made of wool.", exampleVi: "Áo len mùa đông làm từ len." },
+      { emoji: "🦓", word: "striped", stress: "STRIPED", ipa: "/straɪpt/", pos: "Tính từ", meaning: "có kẻ sọc", collocation: "striped shirt - áo kẻ sọc", example: "He wore a blue striped shirt.", exampleVi: "Anh ấy mặc áo kẻ sọc xanh." },
+      { emoji: "👗", word: "tight", stress: "TIGHT", ipa: "/taɪt/", pos: "Tính từ", meaning: "chật, bó sát", collocation: "too tight - quá chật", example: "These jeans are too tight for me.", exampleVi: "Quần jean này quá chật với tôi." },
+      { emoji: "👕", word: "loose", stress: "LOOSE", ipa: "/luːs/", pos: "Tính từ", meaning: "rộng rãi, thùng thình", collocation: "loose T-shirt - áo phông rộng", example: "I prefer loose clothes for sports.", exampleVi: "Tôi thích đồ rộng khi chơi thể thao.", note: "Không nhầm 'loose' (/luːs/ - rộng) với 'lose' (/luːz/ - đánh mất)." },
+      { emoji: "🏷️", word: "price tag", stress: "PRICE tag", ipa: "/ˈpraɪs tæɡ/", pos: "Cụm danh từ", meaning: "nhãn giá tiền", collocation: "check the price tag - xem nhãn giá", example: "Look at the price tag first.", exampleVi: "Hãy xem nhãn giá trước." }
+    ]
+  );
+
+  mergeTopicWords("home",
+    [
+      { emoji: "🛋️", word: "sofa", stress: "SO-fa", ipa: "/ˈsəʊfə/", pos: "Danh từ", meaning: "ghế sô-pha", collocation: "sit on the sofa - ngồi trên ghế sô-pha", example: "Our sofa is very soft.", exampleVi: "Ghế sô-pha nhà tôi rất êm." },
+      { emoji: "🪑", word: "armchair", stress: "ARM-chair", ipa: "/ˈɑːmtʃeə(r)/", pos: "Danh từ", meaning: "ghế bành có tay vịn", collocation: "comfortable armchair - ghế bành êm ái", example: "Grandpa sits in his armchair.", exampleVi: "Ông ngồi trên chiếc ghế bành." },
+      { emoji: "🕰️", word: "clock", stress: "CLOCK", ipa: "/klɒk/", pos: "Danh từ", meaning: "đồng hồ treo tường / để bàn", collocation: "wall clock - đồng hồ treo tường", example: "The clock is above the TV.", exampleVi: "Đồng hồ ở phía trên TV." },
+      { emoji: "🖼️", word: "picture", stress: "PIC-ture", ipa: "/ˈpɪktʃə(r)/", pos: "Danh từ", meaning: "bức tranh, bức ảnh", collocation: "hang a picture - treo tranh", example: "There is a nice picture on the wall.", exampleVi: "Có bức tranh đẹp trên tường." },
+      { emoji: "🛏️", word: "pillow", stress: "PIL-low", ipa: "/ˈpɪləʊ/", pos: "Danh từ", meaning: "cái gối", collocation: "soft pillow - chiếc gối mềm", example: "I sleep on a soft pillow.", exampleVi: "Tôi ngủ trên chiếc gối mềm." },
+      { emoji: "🛏️", word: "blanket", stress: "BLAN-ket", ipa: "/ˈblæŋkɪt/", pos: "Danh từ", meaning: "cái chăn, mền", collocation: "warm blanket - chăn ấm", example: "Use a blanket when it's cold.", exampleVi: "Đắp chăn khi trời lạnh." },
+      { emoji: "🧱", word: "wall", stress: "WALL", ipa: "/wɔːl/", pos: "Danh từ", meaning: "bức tường", collocation: "paint the wall - sơn tường", example: "The wall is light blue.", exampleVi: "Bức tường màu xanh nhạt." },
+      { emoji: "🪵", word: "floor", stress: "FLOOR", ipa: "/flɔː(r)/", pos: "Danh từ", meaning: "sàn nhà / tầng nhà", collocation: "clean the floor - lau sàn nhà", example: "She sweeps the floor daily.", exampleVi: "Cô ấy quét sàn mỗi ngày.", note: "Khi chỉ tầng nhà dùng giới từ 'on': on the second floor." },
+      { emoji: "🚪", word: "gate", stress: "GATE", ipa: "/ɡeɪt/", pos: "Danh từ", meaning: "cái cổng", collocation: "front gate - cổng trước", example: "Lock the gate at night.", exampleVi: "Khóa cổng vào ban đêm." },
+      { emoji: "🏡", word: "yard", stress: "YARD", ipa: "/jɑːd/", pos: "Danh từ", meaning: "cái sân", collocation: "backyard - sân sau", example: "The children play in the yard.", exampleVi: "Bọn trẻ chơi ngoài sân." }
+    ],
+    [
+      { emoji: "🚪", word: "wardrobe", stress: "WAR-drobe", ipa: "/ˈwɔːdrəʊb/", pos: "Danh từ", meaning: "tủ quần áo", collocation: "wooden wardrobe - tủ quần áo gỗ", example: "Hang your coat in the wardrobe.", exampleVi: "Treo áo khoác trong tủ quần áo." },
+      { emoji: "📚", word: "bookshelf", stress: "BOOK-shelf", ipa: "/ˈbʊkʃelf/", pos: "Danh từ", meaning: "giá sách, kệ sách", collocation: "tidy bookshelf - giá sách gọn gàng", example: "Put books back on the bookshelf.", exampleVi: "Đặt sách lại lên giá sách.", note: "Số nhiều là 'bookshelves'." },
+      { emoji: "🍽️", word: "cupboard", stress: "CUP-board", ipa: "/ˈkʌbəd/", pos: "Danh từ", meaning: "tủ đựng bát đĩa", collocation: "kitchen cupboard - tủ bếp", example: "Cups are in the cupboard.", exampleVi: "Cốc chén ở trong tủ bếp.", note: "Chữ 'p' bị câm (/ˈkʌbəd/)." },
+      { emoji: "🪟", word: "curtain", stress: "CUR-tain", ipa: "/ˈkɜːtn/", pos: "Danh từ", meaning: "rèm cửa", collocation: "draw the curtains - kéo rèm cửa", example: "Open the curtains for sunlight.", exampleVi: "Mở rèm ra cho nắng vào." },
+      { emoji: "🧶", word: "rug", stress: "RUG", ipa: "/rʌɡ/", pos: "Danh từ", meaning: "tấm thảm trải sàn nhỏ", collocation: "soft rug - thảm mềm", example: "There is a rug under the table.", exampleVi: "Có tấm thảm dưới gầm bàn." },
+      { emoji: "🚰", word: "sink", stress: "SINK", ipa: "/sɪŋk/", pos: "Danh từ", meaning: "bồn rửa (bát/tay)", collocation: "kitchen sink - bồn rửa bát", example: "Wash vegetables in the sink.", exampleVi: "Rửa rau ở bồn rửa." },
+      { emoji: "🪜", word: "staircase", stress: "STAIR-case", ipa: "/ˈsteəkeɪs/", pos: "Danh từ", meaning: "cầu thang bộ", collocation: "walk up the staircase - đi lên cầu thang", example: "Be careful on the staircase.", exampleVi: "Cẩn thận khi đi cầu thang." },
+      { emoji: "🏠", word: "roof", stress: "ROOF", ipa: "/ruːf/", pos: "Danh từ", meaning: "mái nhà", collocation: "red tiled roof - mái ngói đỏ", example: "The storm damaged the roof.", exampleVi: "Cơn bão làm hỏng mái nhà." },
+      { emoji: "🍲", word: "dining room", stress: "DI-ning room", ipa: "/ˈdaɪnɪŋ ruːm/", pos: "Cụm danh từ", meaning: "phòng ăn", collocation: "eat in the dining room - ăn ở phòng ăn", example: "We gather in the dining room.", exampleVi: "Chúng tôi quây quần ở phòng ăn.", note: "Chính tả 'dining' chỉ có 1 chữ 'n' ở giữa." },
+      { emoji: "🏘️", word: "neighbourhood", stress: "NEIGH-bour-hood", ipa: "/ˈneɪbəhʊd/", pos: "Danh từ", meaning: "khu phố, hàng xóm láng giềng", collocation: "quiet neighbourhood - khu phố yên tĩnh", example: "My neighbourhood is safe and clean.", exampleVi: "Khu phố của tôi an toàn và sạch sẽ." }
+    ]
+  );
+
+  mergeTopicWords("weather_nature",
+    [
+      { emoji: "☀️", word: "sun", stress: "SUN", ipa: "/sʌn/", pos: "Danh từ", meaning: "mặt trời", collocation: "bright sun - mặt trời chói chang", example: "The sun rises in the east.", exampleVi: "Mặt trời mọc ở hướng đông." },
+      { emoji: "🌙", word: "moon", stress: "MOON", ipa: "/muːn/", pos: "Danh từ", meaning: "mặt trăng", collocation: "full moon - trăng tròn", example: "The moon is bright tonight.", exampleVi: "Tối nay trăng thật sáng." },
+      { emoji: "⭐", word: "star", stress: "STAR", ipa: "/stɑː(r)/", pos: "Danh từ", meaning: "ngôi sao", collocation: "count the stars - đếm sao", example: "I see many stars in the sky.", exampleVi: "Tôi thấy nhiều sao trên trời." },
+      { emoji: "☁️", word: "cloud", stress: "CLOUD", ipa: "/klaʊd/", pos: "Danh từ", meaning: "đám mây", collocation: "white clouds - mây trắng", example: "Dark clouds bring rain.", exampleVi: "Mây đen mang theo mưa." },
+      { emoji: "❄️", word: "snowy", stress: "SNOW-y", ipa: "/ˈsnəʊi/", pos: "Tính từ", meaning: "có tuyết rơi", collocation: "snowy winter - mùa đông có tuyết", example: "It is snowy in Sapa sometimes.", exampleVi: "Thỉnh thoảng Sa Pa có tuyết rơi." },
+      { emoji: "🔥", word: "hot", stress: "HOT", ipa: "/hɒt/", pos: "Tính từ", meaning: "nóng bức", collocation: "hot weather - thời tiết nóng", example: "It is very hot in July.", exampleVi: "Tháng Bảy trời rất nóng." },
+      { emoji: "🧊", word: "cold", stress: "COLD", ipa: "/kəʊld/", pos: "Tính từ", meaning: "lạnh lẽo", collocation: "cold wind - gió lạnh", example: "Wear a coat in cold weather.", exampleVi: "Mặc áo khoác khi trời lạnh." },
+      { emoji: "🌤️", word: "warm", stress: "WARM", ipa: "/wɔːm/", pos: "Tính từ", meaning: "ấm áp", collocation: "warm sunshine - nắng ấm", example: "Spring days are warm.", exampleVi: "Những ngày xuân thật ấm áp." },
+      { emoji: "🍃", word: "cool", stress: "COOL", ipa: "/kuːl/", pos: "Tính từ", meaning: "mát mẻ", collocation: "cool breeze - làn gió mát", example: "Autumn evenings are cool.", exampleVi: "Buổi tối mùa thu thật mát mẻ." },
+      { emoji: "🏖️", word: "beach", stress: "BEACH", ipa: "/biːtʃ/", pos: "Danh từ", meaning: "bãi biển", collocation: "sandy beach - bãi biển cát trắng", example: "We walked on the beach.", exampleVi: "Chúng tôi đi dạo trên bãi biển." }
+    ],
+    [
+      { emoji: "⛈️", word: "stormy", stress: "STOR-my", ipa: "/ˈstɔːmi/", pos: "Tính từ", meaning: "có bão", collocation: "stormy night - đêm giông bão", example: "Stay indoors on stormy days.", exampleVi: "Ở trong nhà vào ngày có bão." },
+      { emoji: "💧", word: "humid", stress: "HU-mid", ipa: "/ˈhjuːmɪd/", pos: "Tính từ", meaning: "ẩm ướt, nồm ẩm", collocation: "hot and humid - nóng ẩm", example: "Spring in Ha Noi is humid.", exampleVi: "Mùa xuân ở Hà Nội hay ẩm ướt." },
+      { emoji: "🌳", word: "forest", stress: "FO-rest", ipa: "/ˈfɒrɪst/", pos: "Danh từ", meaning: "khu rừng", collocation: "tropical forest - rừng nhiệt đới", example: "Forests produce fresh oxygen.", exampleVi: "Rừng tạo ra khí oxy trong lành." },
+      { emoji: "🌾", word: "valley", stress: "VAL-ley", ipa: "/ˈvæli/", pos: "Danh từ", meaning: "thung lũng", collocation: "green valley - thung lũng xanh", example: "The village lies in a valley.", exampleVi: "Ngôi làng nằm trong thung lũng." },
+      { emoji: "🌊", word: "ocean", stress: "O-cean", ipa: "/ˈəʊʃn/", pos: "Danh từ", meaning: "đại dương", collocation: "the Pacific Ocean - Thái Bình Dương", example: "Whales live in the ocean.", exampleVi: "Cá voi sống ở đại dương." },
+      { emoji: "🪸", word: "coral reef", stress: "CO-ral reef", ipa: "/ˈkɒrəl riːf/", pos: "Cụm danh từ", meaning: "rạn san hô", collocation: "protect coral reefs - bảo vệ rạn san hô", example: "Coral reefs are full of sea life.", exampleVi: "Rạn san hô đầy sinh vật biển." },
+      { emoji: "🌫️", word: "pollution", stress: "pol-LU-tion", ipa: "/pəˈluːʃn/", pos: "Danh từ", meaning: "sự ô nhiễm", collocation: "air pollution - ô nhiễm không khí", example: "Planting trees reduces pollution.", exampleVi: "Trồng cây giúp giảm ô nhiễm." },
+      { emoji: "🌡️", word: "climate change", stress: "CLI-mate change", ipa: "/ˈklaɪmət tʃeɪndʒ/", pos: "Cụm danh từ", meaning: "biến đổi khí hậu", collocation: "fight climate change - chống biến đổi khí hậu", example: "Climate change affects every country.", exampleVi: "Biến đổi khí hậu ảnh hưởng mọi nước." },
+      { emoji: "🌱", word: "biodiversity", stress: "bi-o-di-VER-si-ty", ipa: "/ˌbaɪəʊdaɪˈvɜːsəti/", pos: "Danh từ", meaning: "đa dạng sinh học", collocation: "rich biodiversity - đa dạng sinh học phong phú", example: "Rainforests have high biodiversity.", exampleVi: "Rừng mưa có đa dạng sinh học cao." },
+      { emoji: "🛡️", word: "preserve", stress: "pre-SERVE", ipa: "/prɪˈzɜːv/", pos: "Động từ", meaning: "bảo tồn, giữ gìn", collocation: "preserve nature - bảo tồn thiên nhiên", example: "We must preserve natural wonders.", exampleVi: "Chúng ta phải bảo tồn kỳ quan thiên nhiên." }
+    ]
+  );
+
+  mergeTopicWords("transport",
+    [
+      { emoji: "🚂", word: "subway", stress: "SUB-way", ipa: "/ˈsʌbweɪ/", pos: "Danh từ", meaning: "tàu điện ngầm (Mỹ)", collocation: "take the subway - đi tàu điện ngầm", example: "People take the subway in New York.", exampleVi: "Người ta đi tàu điện ngầm ở New York." },
+      { emoji: "🚐", word: "van", stress: "VAN", ipa: "/væn/", pos: "Danh từ", meaning: "xe tải nhỏ, xe van", collocation: "delivery van - xe giao hàng", example: "The van carries school books.", exampleVi: "Xe van chở sách giáo khoa." },
+      { emoji: "🛴", word: "scooter", stress: "SCOO-ter", ipa: "/ˈskʊtə(r)/", pos: "Danh từ", meaning: "xe trượt / xe tay ga nhỏ", collocation: "electric scooter - xe điện trượt", example: "He rides a scooter in the park.", exampleVi: "Cậu ấy đi xe scooter trong công viên." },
+      { emoji: "🛹", word: "skateboard", stress: "SKATE-board", ipa: "/ˈskeɪtbɔːd/", pos: "Danh từ", meaning: "ván trượt", collocation: "ride a skateboard - trượt ván", example: "My brother has a new skateboard.", exampleVi: "Anh tôi có ván trượt mới." },
+      { emoji: "🛣️", word: "street", stress: "STREET", ipa: "/striːt/", pos: "Danh từ", meaning: "đường phố", collocation: "busy street - phố đông đúc", example: "Walk safely on the street.", exampleVi: "Đi lại an toàn trên phố." },
+      { emoji: "🚶", word: "pavement", stress: "PAVE-ment", ipa: "/ˈpeɪvmənt/", pos: "Danh từ", meaning: "vỉa hè", collocation: "walk on the pavement - đi trên vỉa hè", example: "Always walk on the pavement.", exampleVi: "Luôn đi bộ trên vỉa hè." },
+      { emoji: "🛑", word: "stop", stress: "STOP", ipa: "/stɒp/", pos: "Động từ", meaning: "dừng lại", collocation: "bus stop - trạm xe buýt", example: "Stop at the red light!", exampleVi: "Dừng lại ở đèn đỏ!" },
+      { emoji: "⬆️", word: "go straight", stress: "go STRAIGHT", ipa: "/ɡəʊ streɪt/", pos: "Cụm động từ", meaning: "đi thẳng", collocation: "go straight ahead - đi thẳng về trước", example: "Go straight for 100 metres.", exampleVi: "Đi thẳng khoảng 100 mét." },
+      { emoji: "⬅️", word: "turn left", stress: "turn LEFT", ipa: "/tɜːn left/", pos: "Cụm động từ", meaning: "rẽ trái", collocation: "turn left at the corner - rẽ trái ở góc đường", example: "Turn left after the bridge.", exampleVi: "Rẽ trái sau cây cầu." },
+      { emoji: "➡️", word: "turn right", stress: "turn RIGHT", ipa: "/tɜːn raɪt/", pos: "Cụm động từ", meaning: "rẽ phải", collocation: "turn right here - rẽ phải ở đây", example: "Turn right at the crossroads.", exampleVi: "Rẽ phải ở ngã tư." }
+    ],
+    [
+      { emoji: "🚦", word: "crossroads", stress: "CROSS-roads", ipa: "/ˈkrɒsrəʊdz/", pos: "Danh từ", meaning: "ngã tư", collocation: "at the crossroads - ở ngã tư", example: "Slow down at the crossroads.", exampleVi: "Giảm tốc độ ở ngã tư." },
+      { emoji: "🛣️", word: "highway", stress: "HIGH-way", ipa: "/ˈhaɪweɪ/", pos: "Danh từ", meaning: "đường cao tốc", collocation: "national highway - quốc lộ", example: "Cars move fast on the highway.", exampleVi: "Ô tô chạy nhanh trên cao tốc." },
+      { emoji: "🚴", word: "cycle lane", stress: "CY-cle lane", ipa: "/ˈsaɪkl leɪn/", pos: "Cụm danh từ", meaning: "làn đường xe đạp", collocation: "ride in the cycle lane - đi trong làn xe đạp", example: "Use the cycle lane for safety.", exampleVi: "Đi vào làn xe đạp cho an toàn." },
+      { emoji: "🎫", word: "passenger", stress: "PAS-sen-ger", ipa: "/ˈpæsɪndʒə(r)/", pos: "Danh từ", meaning: "hành khách", collocation: "bus passengers - hành khách xe buýt", example: "Passengers must wear seat belts.", exampleVi: "Hành khách phải thắt dây an toàn." },
+      { emoji: "👮", word: "traffic rules", stress: "TRAF-fic rules", ipa: "/ˈtræfɪk ruːlz/", pos: "Cụm danh từ", meaning: "luật giao thông", collocation: "obey traffic rules - tuân thủ luật giao thông", example: "Everyone must obey traffic rules.", exampleVi: "Mọi người phải tuân thủ luật giao thông." },
+      { emoji: "💸", word: "fine", stress: "FINE", ipa: "/faɪn/", pos: "Danh từ / Động từ", meaning: "tiền phạt / phạt tiền", collocation: "pay a fine - nộp phạt", example: "You'll get a fine for speeding.", exampleVi: "Bạn sẽ bị phạt vì chạy quá tốc độ." },
+      { emoji: "✈️", word: "airport", stress: "AIR-port", ipa: "/ˈeəpɔːt/", pos: "Danh từ", meaning: "sân bay", collocation: "international airport - sân bay quốc tế", example: "Arrive at the airport early.", exampleVi: "Đến sân bay sớm nhé." },
+      { emoji: "⚓", word: "harbour", stress: "HAR-bour", ipa: "/ˈhɑːbə(r)/", pos: "Danh từ", meaning: "bến cảng", collocation: "boats in the harbour - thuyền ở bến cảng", example: "The ferry arrived at the harbour.", exampleVi: "Chuyến phà đã cập cảng." },
+      { emoji: "🔋", word: "electric vehicle", stress: "e-LEC-tric VE-hi-cle", ipa: "/ɪˈlektrɪk ˈviːəkl/", pos: "Cụm danh từ", meaning: "xe điện", collocation: "eco-friendly electric vehicle - xe điện thân thiện môi trường", example: "Electric vehicles are getting popular.", exampleVi: "Xe điện đang trở nên phổ biến.", note: "Chữ 'h' trong 'vehicle' bị câm (/ˈviːəkl/)." },
+      { emoji: "🚀", word: "teleporter", stress: "TE-le-por-ter", ipa: "/ˈtelɪpɔːtə(r)/", pos: "Danh từ", meaning: "máy dịch chuyển tức thời", collocation: "future teleporter - máy dịch chuyển tương lai", example: "A teleporter saves travel time.", exampleVi: "Máy dịch chuyển giúp tiết kiệm thời gian." }
+    ]
+  );
+
+  mergeTopicWords("jobs",
+    [
+      { emoji: "🎒", word: "student", stress: "STU-dent", ipa: "/ˈstjuːdnt/", pos: "Danh từ", meaning: "học sinh, sinh viên", collocation: "primary student - học sinh tiểu học", example: "I am a Grade 4 student.", exampleVi: "Tôi là học sinh lớp 4." },
+      { emoji: "🏫", word: "pupil", stress: "PU-pil", ipa: "/ˈpjuːpl/", pos: "Danh từ", meaning: "học sinh (tiểu học)", collocation: "good pupil - học sinh ngoan", example: "All pupils wear uniforms.", exampleVi: "Mọi học sinh đều mặc đồng phục." },
+      { emoji: "🎬", word: "actor", stress: "AC-tor", ipa: "/ˈæktə(r)/", pos: "Danh từ", meaning: "nam diễn viên", collocation: "film actor - diễn viên điện ảnh", example: "He is a famous actor.", exampleVi: "Anh ấy là diễn viên nổi tiếng.", note: "Dùng 'an actor'." },
+      { emoji: "🎭", word: "actress", stress: "AC-tress", ipa: "/ˈæktrəs/", pos: "Danh từ", meaning: "nữ diễn viên", collocation: "talented actress - nữ diễn viên tài năng", example: "She wants to be an actress.", exampleVi: "Cô ấy muốn làm nữ diễn viên." },
+      { emoji: "🕺", word: "dancer", stress: "DAN-cer", ipa: "/ˈdɑːnsə(r)/", pos: "Danh từ", meaning: "vũ công, người múa", collocation: "ballet dancer - vũ công ba-lê", example: "She is a graceful dancer.", exampleVi: "Cô ấy là một vũ công uyển chuyển." },
+      { emoji: "⚽", word: "footballer", stress: "FOOT-bal-ler", ipa: "/ˈfʊtbɔːlə(r)/", pos: "Danh từ", meaning: "cầu thủ bóng đá", collocation: "famous footballer - cầu thủ nổi tiếng", example: "He wants to be a footballer.", exampleVi: "Cậu ấy muốn làm cầu thủ bóng đá." },
+      { emoji: "🍰", word: "baker", stress: "BA-ker", ipa: "/ˈbeɪkə(r)/", pos: "Danh từ", meaning: "thợ làm bánh", collocation: "at the baker's - ở tiệm bánh", example: "The baker makes fresh bread.", exampleVi: "Thợ làm bánh làm bánh mì tươi." },
+      { emoji: "🏢", word: "office worker", stress: "OF-fice WOR-ker", ipa: "/ˈɒfɪs ˈwɜːkə(r)/", pos: "Cụm danh từ", meaning: "nhân viên văn phòng", collocation: "busy office worker - nhân viên văn phòng bận rộn", example: "My mum is an office worker.", exampleVi: "Mẹ tôi là nhân viên văn phòng." },
+      { emoji: "💼", word: "job", stress: "JOB", ipa: "/dʒɒb/", pos: "Danh từ", meaning: "nghề nghiệp, công việc", collocation: "dream job - công việc mơ ước", example: "What is your father's job?", exampleVi: "Nghề của bố bạn là gì?" },
+      { emoji: "🏢", word: "work", stress: "WORK", ipa: "/wɜːk/", pos: "Động từ / Danh từ", meaning: "làm việc / công việc", collocation: "work hard - làm việc chăm chỉ", example: "Where does your uncle work?", exampleVi: "Chú bạn làm việc ở đâu?" }
+    ],
+    [
+      { emoji: "🎹", word: "musician", stress: "mu-SI-cian", ipa: "/mjuˈzɪʃn/", pos: "Danh từ", meaning: "nhạc sĩ", collocation: "gifted musician - nhạc sĩ tài ba", example: "Trinh Cong Son was a great musician.", exampleVi: "Trịnh Công Sơn là nhạc sĩ tài ba." },
+      { emoji: "💻", word: "programmer", stress: "PRO-gram-mer", ipa: "/ˈprəʊɡræmə(r)/", pos: "Danh từ", meaning: "lập trình viên", collocation: "computer programmer - lập trình viên máy tính", example: "He wants to be a game programmer.", exampleVi: "Cậu ấy muốn làm lập trình viên game." },
+      { emoji: "✂️", word: "designer", stress: "de-SIGN-er", ipa: "/dɪˈzaɪnə(r)/", pos: "Danh từ", meaning: "nhà thiết kế", collocation: "fashion designer - nhà thiết kế thời trang", example: "A fashion designer creates new clothes.", exampleVi: "Nhà thiết kế thời trang tạo ra trang phục mới." },
+      { emoji: "🧳", word: "tour guide", stress: "TOUR guide", ipa: "/ˈtʊə ɡaɪd/", pos: "Cụm danh từ", meaning: "hướng dẫn viên du lịch", collocation: "friendly tour guide - hướng dẫn viên thân thiện", example: "The tour guide explained the history.", exampleVi: "Hướng dẫn viên giải thích lịch sử." },
+      { emoji: "🔭", word: "astronomer", stress: "as-TRO-no-mer", ipa: "/əˈstrɒnəmə(r)/", pos: "Danh từ", meaning: "nhà thiên văn học", collocation: "famous astronomer - nhà thiên văn học nổi tiếng", example: "Astronomers study stars and planets.", exampleVi: "Nhà thiên văn học nghiên cứu sao và hành tinh." },
+      { emoji: "📖", word: "linguist", stress: "LIN-guist", ipa: "/ˈlɪŋɡwɪst/", pos: "Danh từ", meaning: "nhà ngôn ngữ học", collocation: "study as a linguist - nghiên cứu ngôn ngữ", example: "Linguists study how languages change.", exampleVi: "Nhà ngôn ngữ học nghiên cứu sự biến đổi ngôn ngữ." },
+      { emoji: "🩺", word: "surgeon", stress: "SUR-geon", ipa: "/ˈsɜːdʒən/", pos: "Danh từ", meaning: "bác sĩ phẫu thuật", collocation: "skilled surgeon - bác sĩ phẫu thuật giỏi", example: "A surgeon needs steady hands.", exampleVi: "Bác sĩ phẫu thuật cần đôi tay vững." },
+      { emoji: "🤝", word: "volunteer", stress: "vo-lun-TEER", ipa: "/ˌvɒlənˈtɪə(r)/", pos: "Danh từ / Động từ", meaning: "tình nguyện viên", collocation: "community volunteer - tình nguyện viên cộng đồng", example: "She works as a volunteer.", exampleVi: "Cô ấy làm tình nguyện viên." },
+      { emoji: "🛠️", word: "apprenticeship", stress: "ap-PREN-tice-ship", ipa: "/əˈprentɪʃɪp/", pos: "Danh từ", meaning: "kỳ học nghề, tập sự", collocation: "complete an apprenticeship - hoàn thành học nghề", example: "He did a two-year apprenticeship.", exampleVi: "Cậu ấy đã học nghề hai năm." },
+      { emoji: "🚀", word: "career path", stress: "ca-REER path", ipa: "/kəˈrɪə pɑːθ/", pos: "Cụm danh từ", meaning: "con đường sự nghiệp", collocation: "choose a career path - chọn hướng sự nghiệp", example: "Plan your career path early.", exampleVi: "Hãy lên kế hoạch sự nghiệp sớm." }
+    ]
+  );
+})();
+
+// === BỔ SUNG ĐỢT 3: CHỦ ĐỀ 11 - 15 (MỖI CHỦ ĐỀ +20 TỪ) ===
+(function () {
+  function mergeTopicWords(id, extraBasic, extraExtended) {
+    var topic = window.ENGLISH_TOPICS.find(function (t) { return t.id === id; });
+    if (!topic) return;
+    topic.basic.push.apply(topic.basic, extraBasic);
+    topic.extended.push.apply(topic.extended, extraExtended);
+  }
+
+  mergeTopicWords("sports_hobbies",
+    [
+      { emoji: "🎾", word: "tennis", stress: "TEN-nis", ipa: "/ˈtenɪs/", pos: "Danh từ", meaning: "môn quần vợt", collocation: "play tennis - chơi quần vợt", example: "He plays tennis on Sundays.", exampleVi: "Cậu ấy chơi quần vợt vào Chủ nhật." },
+      { emoji: "🏐", word: "volleyball", stress: "VOL-ley-ball", ipa: "/ˈvɒlibɔːl/", pos: "Danh từ", meaning: "môn bóng chuyền", collocation: "beach volleyball - bóng chuyền bãi biển", example: "Girls play volleyball at school.", exampleVi: "Các bạn nữ chơi bóng chuyền ở trường." },
+      { emoji: "🚲", word: "cycling", stress: "CY-cling", ipa: "/ˈsaɪklɪŋ/", pos: "Danh từ / V-ing", meaning: "đạp xe", collocation: "go cycling - đi đạp xe", example: "Cycling in the park is fun.", exampleVi: "Đạp xe trong công viên thật vui." },
+      { emoji: "⛸️", word: "skating", stress: "SKA-ting", ipa: "/ˈskeɪtɪŋ/", pos: "Danh từ / V-ing", meaning: "trượt pa-tanh / trượt băng", collocation: "roller skating - trượt patinh bánh xe", example: "She likes skating with friends.", exampleVi: "Cô ấy thích trượt pa-tanh với bạn." },
+      { emoji: "💃", word: "dancing", stress: "DAN-cing", ipa: "/ˈdɑːnsɪŋ/", pos: "Danh từ / V-ing", meaning: "nhảy múa", collocation: "dancing club - câu lạc bộ nhảy", example: "My hobby is dancing.", exampleVi: "Sở thích của tôi là nhảy múa." },
+      { emoji: "✏️", word: "drawing", stress: "DRAW-ing", ipa: "/ˈdrɔːɪŋ/", pos: "Danh từ / V-ing", meaning: "vẽ (bằng bút)", collocation: "like drawing - thích vẽ", example: "He likes drawing animals.", exampleVi: "Cậu ấy thích vẽ động vật." },
+      { emoji: "🪢", word: "skipping", stress: "SKIP-ping", ipa: "/ˈskɪpɪŋ/", pos: "Danh từ / V-ing", meaning: "nhảy dây", collocation: "skipping rope - dây nhảy", example: "The girls are skipping.", exampleVi: "Các bạn nữ đang nhảy dây." },
+      { emoji: "🧩", word: "puzzle", stress: "PUZ-zle", ipa: "/ˈpʌzl/", pos: "Danh từ", meaning: "trò chơi xếp hình / ô chữ", collocation: "do word puzzles - giải ô chữ", example: "I do puzzles at break time.", exampleVi: "Tôi giải ô chữ vào giờ ra chơi." },
+      { emoji: "🎹", word: "play the piano", stress: "play the pi-A-no", ipa: "/pleɪ ðə piˈænəʊ/", pos: "Cụm động từ", meaning: "chơi đàn pi-a-nô", collocation: "practise the piano - tập đàn piano", example: "She can play the piano.", exampleVi: "Cô ấy biết chơi đàn piano." },
+      { emoji: "🎸", word: "play the guitar", stress: "play the gui-TAR", ipa: "/pleɪ ðə ɡɪˈtɑː(r)/", pos: "Cụm động từ", meaning: "chơi đàn ghi-ta", collocation: "acoustic guitar - đàn ghi-ta thùng", example: "Nam plays the guitar well.", exampleVi: "Nam chơi đàn ghi-ta rất hay." }
+    ],
+    [
+      { emoji: "🏇", word: "horse-riding", stress: "HORSE-ri-ding", ipa: "/ˈhɔːs raɪdɪŋ/", pos: "Danh từ", meaning: "cưỡi ngựa", collocation: "go horse-riding - đi cưỡi ngựa", example: "Horse-riding is an exciting hobby.", exampleVi: "Cưỡi ngựa là sở thích thú vị." },
+      { emoji: "⛵", word: "sailing", stress: "SAI-ling", ipa: "/ˈseɪlɪŋ/", pos: "Danh từ", meaning: "chèo thuyền buồm", collocation: "go sailing - đi chèo thuyền buồm", example: "We tried sailing on the lake.", exampleVi: "Chúng tôi thử chèo thuyền buồm trên hồ." },
+      { emoji: "🥾", word: "hiking", stress: "HI-king", ipa: "/ˈhaɪkɪŋ/", pos: "Danh từ", meaning: "đi bộ đường dài / leo núi", collocation: "go hiking - đi bộ đường dài", example: "They love hiking in the mountains.", exampleVi: "Họ thích đi bộ đường dài trên núi." },
+      { emoji: "⛺", word: "camping", stress: "CAM-ping", ipa: "/ˈkæmpɪŋ/", pos: "Danh từ", meaning: "cắm trại", collocation: "go camping - đi cắm trại", example: "Our class went camping last week.", exampleVi: "Lớp tôi đi cắm trại tuần trước." },
+      { emoji: "🤿", word: "snorkelling", stress: "SNOR-kel-ling", ipa: "/ˈsnɔːkəlɪŋ/", pos: "Danh từ", meaning: "lặn biển bằng ống thở", collocation: "go snorkelling - đi lặn ngắm san hô", example: "Snorkelling in Phu Quoc is amazing.", exampleVi: "Lặn biển ở Phú Quốc thật tuyệt." },
+      { emoji: "🎻", word: "violin", stress: "vi-o-LIN", ipa: "/ˌvaɪəˈlɪn/", pos: "Danh từ", meaning: "đàn vi-ô-lông", collocation: "play the violin - chơi đàn vi-ô-lông", example: "She practises the violin daily.", exampleVi: "Cô ấy tập đàn vi-ô-lông mỗi ngày." },
+      { emoji: "🏟️", word: "marathon", stress: "MA-ra-thon", ipa: "/ˈmærəθən/", pos: "Danh từ", meaning: "cuộc chạy đua ma-ra-tông", collocation: "run a marathon - chạy ma-ra-tông", example: "Thousands joined the city marathon.", exampleVi: "Hàng nghìn người tham gia giải chạy." },
+      { emoji: "🏅", word: "medal", stress: "ME-dal", ipa: "/ˈmedl/", pos: "Danh từ", meaning: "huy chương", collocation: "gold medal - huy chương vàng", example: "She won a gold medal.", exampleVi: "Cô ấy giành huy chương vàng." },
+      { emoji: "🤝", word: "teamwork", stress: "TEAM-work", ipa: "/ˈtiːmwɜːk/", pos: "Danh từ không đếm được", meaning: "tinh thần làm việc nhóm", collocation: "good teamwork - làm việc nhóm tốt", example: "Football teaches us teamwork.", exampleVi: "Bóng đá dạy chúng ta tinh thần đồng đội." },
+      { emoji: "🎯", word: "be keen on", stress: "be KEEN on", ipa: "/bi kiːn ɒn/", pos: "Cụm tính từ", meaning: "hào hứng, thích thú", collocation: "be keen on + V-ing - thích làm gì", example: "I am keen on making models.", exampleVi: "Tôi rất thích làm mô hình." }
+    ]
+  );
+
+  mergeTopicWords("feelings_personality",
+    [
+      { emoji: "😃", word: "excited", stress: "ex-CI-ted", ipa: "/ɪkˈsaɪtɪd/", pos: "Tính từ", meaning: "hào hứng, phấn khởi (cảm xúc người)", collocation: "excited about - hào hứng về", example: "I am excited about the trip.", exampleVi: "Tôi rất hào hứng về chuyến đi.", note: "Dùng '-ed' cho cảm xúc con người; '-ing' (exciting) cho sự vật." },
+      { emoji: "😑", word: "bored", stress: "BORED", ipa: "/bɔːd/", pos: "Tính từ", meaning: "cảm thấy chán", collocation: "feel bored - thấy chán", example: "He feels bored with nothing to do.", exampleVi: "Cậu ấy thấy chán khi không có việc gì." },
+      { emoji: "😨", word: "afraid", stress: "a-FRAID", ipa: "/əˈfreɪd/", pos: "Tính từ", meaning: "sợ hãi", collocation: "be afraid of - sợ cái gì", example: "She is afraid of snakes.", exampleVi: "Cô ấy sợ rắn." },
+      { emoji: "😲", word: "surprised", stress: "sur-PRISED", ipa: "/səˈpraɪzd/", pos: "Tính từ", meaning: "ngạc nhiên", collocation: "surprised at - ngạc nhiên trước", example: "We were surprised at the news.", exampleVi: "Chúng tôi ngạc nhiên trước tin tức đó." },
+      { emoji: "😟", word: "worried", stress: "WOR-ried", ipa: "/ˈwʌrid/", pos: "Tính từ", meaning: "lo lắng", collocation: "worried about - lo lắng về", example: "Don't be worried about the test.", exampleVi: "Đừng lo lắng về bài kiểm tra." },
+      { emoji: "😌", word: "calm", stress: "CALM", ipa: "/kɑːm/", pos: "Tính từ", meaning: "bình tĩnh, điềm tĩnh", collocation: "stay calm - giữ bình tĩnh", example: "Stay calm during an earthquake.", exampleVi: "Giữ bình tĩnh khi có động đất.", note: "Chữ 'l' trong 'calm' bị câm (/kɑːm/)." },
+      { emoji: "🦁", word: "brave", stress: "BRAVE", ipa: "/breɪv/", pos: "Tính từ", meaning: "dũng cảm", collocation: "brave firefighter - lính cứu hỏa dũng cảm", example: "You are very brave!", exampleVi: "Bạn thật dũng cảm!" },
+      { emoji: "🙏", word: "polite", stress: "po-LITE", ipa: "/pəˈlaɪt/", pos: "Tính từ", meaning: "lễ phép, lịch sự", collocation: "polite to elders - lễ phép với người lớn", example: "Be polite to your teachers.", exampleVi: "Hãy lễ phép với thầy cô." },
+      { emoji: "🤫", word: "quiet", stress: "QUI-et", ipa: "/ˈkwaɪət/", pos: "Tính từ", meaning: "trầm tính, yên lặng", collocation: "keep quiet - giữ trật tự", example: "She is quiet but very kind.", exampleVi: "Cô ấy ít nói nhưng rất tốt bụng." },
+      { emoji: "🐢", word: "lazy", stress: "LA-zy", ipa: "/ˈleɪzi/", pos: "Tính từ", meaning: "lười biếng", collocation: "lazy grasshopper - châu chấu lười biếng", example: "Don't be lazy; do your homework.", exampleVi: "Đừng lười biếng, hãy làm bài tập đi." }
+    ],
+    [
+      { emoji: "🗣️", word: "talkative", stress: "TAL-ka-tive", ipa: "/ˈtɔːkətɪv/", pos: "Tính từ", meaning: "hay nói, hoạt ngôn", collocation: "talkative classmate - bạn cùng lớp hay nói", example: "My deskmate is cheerful and talkative.", exampleVi: "Bạn cùng bàn tôi vui vẻ và hay nói." },
+      { emoji: "🤗", word: "hospitable", stress: "hos-PI-ta-ble", ipa: "/hɒˈspɪtəbl/", pos: "Tính từ", meaning: "hiếu khách", collocation: "hospitable people - người dân hiếu khách", example: "Country people are very hospitable.", exampleVi: "Người dân quê rất hiếu khách." },
+      { emoji: "🌟", word: "proud", stress: "PROUD", ipa: "/praʊd/", pos: "Tính từ", meaning: "tự hào", collocation: "be proud of - tự hào về", example: "Parents are proud of their children.", exampleVi: "Bố mẹ tự hào về con cái." },
+      { emoji: "🧐", word: "curious", stress: "CU-ri-ous", ipa: "/ˈkjʊəriəs/", pos: "Tính từ", meaning: "tò mò, ham học hỏi", collocation: "curious about - tò mò về", example: "Kids are curious about space.", exampleVi: "Trẻ em tò mò về vũ trụ." },
+      { emoji: "🌱", word: "mature", stress: "ma-TURE", ipa: "/məˈtʃʊə(r)/", pos: "Tính từ", meaning: "trưởng thành, chín chắn", collocation: "emotionally mature - chín chắn", example: "He acts very mature for his age.", exampleVi: "Cậu ấy cư xử rất chín chắn." },
+      { emoji: "🧭", word: "independent", stress: "in-de-PEN-dent", ipa: "/ˌɪndɪˈpendənt/", pos: "Tính từ", meaning: "độc lập, tự lập", collocation: "become independent - trở nên tự lập", example: "Teenagers learn to be independent.", exampleVi: "Tuổi teen học cách tự lập." },
+      { emoji: "🤝", word: "sympathetic", stress: "sym-pa-THE-tic", ipa: "/ˌsɪmpəˈθetɪk/", pos: "Tính từ", meaning: "thông cảm, đồng cảm", collocation: "sympathetic listener - người biết lắng nghe cảm thông", example: "A good friend is always sympathetic.", exampleVi: "Bạn tốt luôn biết thông cảm." },
+      { emoji: "😠", word: "frustrated", stress: "frus-TRA-ted", ipa: "/frʌˈstreɪtɪd/", pos: "Tính từ", meaning: "nản lòng, bực bội", collocation: "feel frustrated - cảm thấy nản lòng", example: "Don't feel frustrated by mistakes.", exampleVi: "Đừng nản lòng vì những lỗi sai." },
+      { emoji: "😶", word: "helpless", stress: "HELP-less", ipa: "/ˈhelpləs/", pos: "Tính từ", meaning: "bất lực, không thể tự xoay xở", collocation: "feel helpless - cảm thấy bất lực", example: "He felt helpless without a map.", exampleVi: "Anh ấy thấy bất lực khi không có bản đồ." },
+      { emoji: "🥹", word: "moving", stress: "MO-ving", ipa: "/ˈmuːvɪŋ/", pos: "Tính từ", meaning: "cảm động, xúc động", collocation: "moving story - câu chuyện cảm động", example: "That film was deeply moving.", exampleVi: "Bộ phim đó vô cùng cảm động." }
+    ]
+  );
+
+  mergeTopicWords("time_schedule",
+    [
+      { emoji: "📅", word: "Monday", stress: "MON-day", ipa: "/ˈmʌndeɪ/", pos: "Danh từ riêng", meaning: "thứ Hai", collocation: "on Monday - vào thứ Hai", example: "We wear uniforms on Mondays.", exampleVi: "Chúng tôi mặc đồng phục vào thứ Hai." },
+      { emoji: "📅", word: "Wednesday", stress: "WEDNES-day", ipa: "/ˈwenzdeɪ/", pos: "Danh từ riêng", meaning: "thứ Tư", collocation: "on Wednesday - vào thứ Tư", example: "We have Art on Wednesdays.", exampleVi: "Chúng tôi có môn Mỹ thuật vào thứ Tư.", note: "Chữ 'd' đầu bị câm (/ˈwenzdeɪ/)." },
+      { emoji: "📅", word: "Saturday", stress: "SA-tur-day", ipa: "/ˈsætədeɪ/", pos: "Danh từ riêng", meaning: "thứ Bảy", collocation: "on Saturday - vào thứ Bảy", example: "I go swimming on Saturdays.", exampleVi: "Tôi đi bơi vào thứ Bảy." },
+      { emoji: "📅", word: "Sunday", stress: "SUN-day", ipa: "/ˈsʌndeɪ/", pos: "Danh từ riêng", meaning: "Chủ nhật", collocation: "on Sunday morning - vào sáng Chủ nhật", example: "Sunday is a relaxing day.", exampleVi: "Chủ nhật là ngày thư giãn." },
+      { emoji: "📆", word: "week", stress: "WEEK", ipa: "/wiːk/", pos: "Danh từ", meaning: "tuần lễ", collocation: "last week - tuần trước", example: "There are seven days in a week.", exampleVi: "Có bảy ngày trong một tuần." },
+      { emoji: "🗓️", word: "month", stress: "MONTH", ipa: "/mʌnθ/", pos: "Danh từ", meaning: "tháng", collocation: "next month - tháng tới", example: "My birthday is next month.", exampleVi: "Sinh nhật tôi vào tháng tới." },
+      { emoji: "🎊", word: "year", stress: "YEAR", ipa: "/jɪə(r)/", pos: "Danh từ", meaning: "năm", collocation: "every year - mỗi năm", example: "Happy New Year!", exampleVi: "Chúc mừng năm mới!" },
+      { emoji: "⏰", word: "early", stress: "EAR-ly", ipa: "/ˈɜːli/", pos: "Trạng từ / Tính từ", meaning: "sớm", collocation: "get up early - dậy sớm", example: "I always arrive early.", exampleVi: "Tôi luôn đến sớm." },
+      { emoji: "⌛", word: "late", stress: "LATE", ipa: "/leɪt/", pos: "Trạng từ / Tính từ", meaning: "muộn, trễ", collocation: "late for school - đi học muộn", example: "Don't be late for class.", exampleVi: "Đừng đi học muộn nhé." },
+      { emoji: "🔄", word: "often", stress: "OF-ten", ipa: "/ˈɒfn/", pos: "Trạng từ", meaning: "thường xuyên", collocation: "how often - bao lâu một lần", example: "I often read before bed.", exampleVi: "Tôi thường đọc sách trước khi ngủ." }
+    ],
+    [
+      { emoji: "🔁", word: "usually", stress: "U-su-al-ly", ipa: "/ˈjuːʒuəli/", pos: "Trạng từ", meaning: "thường xuyên (mức độ cao)", collocation: "usually walk - thường đi bộ", example: "She usually drinks milk at breakfast.", exampleVi: "Cô ấy thường uống sữa bữa sáng." },
+      { emoji: "🎲", word: "sometimes", stress: "SOME-times", ipa: "/ˈsʌmtaɪmz/", pos: "Trạng từ", meaning: "thỉnh thoảng", collocation: "sometimes play chess - thỉnh thoảng chơi cờ", example: "Sometimes we eat out on Sundays.", exampleVi: "Thỉnh thoảng chúng tôi đi ăn ngoài Chủ nhật." },
+      { emoji: "🍂", word: "rarely", stress: "RARE-ly", ipa: "/ˈreəli/", pos: "Trạng từ", meaning: "hiếm khi", collocation: "rarely watch TV - hiếm khi xem TV", example: "He rarely plays video games.", exampleVi: "Cậu ấy hiếm khi chơi điện tử." },
+      { emoji: "⏱️", word: "punctual", stress: "PUNC-tu-al", ipa: "/ˈpʌŋktʃuəl/", pos: "Tính từ", meaning: "đúng giờ", collocation: "be punctual - đúng giờ", example: "Being punctual shows respect.", exampleVi: "Đúng giờ thể hiện sự tôn trọng." },
+      { emoji: "⏳", word: "temporary", stress: "TEM-po-ra-ry", ipa: "/ˈtemprəri/", pos: "Tính từ", meaning: "tạm thời", collocation: "temporary job - công việc tạm thời", example: "This is only a temporary solution.", exampleVi: "Đây chỉ là giải pháp tạm thời." },
+      { emoji: "♾️", word: "permanent", stress: "PER-ma-nent", ipa: "/ˈpɜːmənənt/", pos: "Tính từ", meaning: "lâu dài, vĩnh viễn", collocation: "permanent address - địa chỉ thường trú", example: "They found a permanent home.", exampleVi: "Họ đã tìm được ngôi nhà ổn định lâu dài." },
+      { emoji: "📆", word: "meanwhile", stress: "MEAN-while", ipa: "/ˈmiːnwaɪl/", pos: "Trạng từ", meaning: "trong khi đó", collocation: "meanwhile, at home - trong lúc đó, ở nhà", example: "Dad cooked; meanwhile, I cleaned.", exampleVi: "Bố nấu ăn; trong lúc đó tôi dọn dẹp." },
+      { emoji: "⏩", word: "eventually", stress: "e-VEN-tu-al-ly", ipa: "/ɪˈventʃuəli/", pos: "Trạng từ", meaning: "cuối cùng thì", collocation: "eventually succeed - cuối cùng cũng thành công", example: "Eventually, the tortoise won.", exampleVi: "Cuối cùng thì chú rùa đã thắng." },
+      { emoji: "🕰️", word: "century", stress: "CEN-tu-ry", ipa: "/ˈsentʃəri/", pos: "Danh từ", meaning: "thế kỷ (100 năm)", collocation: "21st century - thế kỷ 21", example: "This temple is over a century old.", exampleVi: "Ngôi đền này hơn một thế kỷ tuổi." },
+      { emoji: "⚡", word: "simultaneously", stress: "si-mul-TA-ne-ous-ly", ipa: "/ˌsɪmlˈteɪniəsli/", pos: "Trạng từ", meaning: "đồng thời, cùng lúc", collocation: "happen simultaneously - xảy ra đồng thời", example: "Two events happened simultaneously.", exampleVi: "Hai sự kiện diễn ra cùng lúc." }
+    ]
+  );
+
+  mergeTopicWords("city_places",
+    [
+      { emoji: "🏙️", word: "town", stress: "TOWN", ipa: "/taʊn/", pos: "Danh từ", meaning: "thị trấn", collocation: "small town - thị trấn nhỏ", example: "My school is in a quiet town.", exampleVi: "Trường tôi ở một thị trấn yên tĩnh." },
+      { emoji: "🏪", word: "shop", stress: "SHOP", ipa: "/ʃɒp/", pos: "Danh từ", meaning: "cửa hàng", collocation: "toy shop - cửa hàng đồ chơi", example: "Let's go to the gift shop.", exampleVi: "Hãy đến cửa hàng quà tặng." },
+      { emoji: "🛒", word: "supermarket", stress: "SU-per-mar-ket", ipa: "/ˈsuːpəmɑːkɪt/", pos: "Danh từ", meaning: "siêu thị", collocation: "go to the supermarket - đi siêu thị", example: "Mum buys food at the supermarket.", exampleVi: "Mẹ mua thức ăn ở siêu thị." },
+      { emoji: "📮", word: "post office", stress: "POST of-fice", ipa: "/ˈpəʊst ɒfɪs/", pos: "Cụm danh từ", meaning: "bưu điện", collocation: "send a letter at the post office - gửi thư ở bưu điện", example: "The post office is near here.", exampleVi: "Bưu điện ở gần đây." },
+      { emoji: "💊", word: "pharmacy", stress: "PHAR-ma-cy", ipa: "/ˈfɑːməsi/", pos: "Danh từ", meaning: "hiệu thuốc", collocation: "buy medicine at the pharmacy - mua thuốc ở hiệu thuốc", example: "There is a pharmacy opposite the park.", exampleVi: "Có hiệu thuốc đối diện công viên." },
+      { emoji: "🎭", word: "theatre", stress: "THE-a-tre", ipa: "/ˈθɪətə(r)/", pos: "Danh từ", meaning: "nhà hát", collocation: "water puppet theatre - nhà hát múa rối nước", example: "We watched a play at the theatre.", exampleVi: "Chúng tôi xem kịch ở nhà hát." },
+      { emoji: "🐠", word: "aquarium", stress: "a-QUA-ri-um", ipa: "/əˈkweəriəm/", pos: "Danh từ", meaning: "thủy cung", collocation: "visit the aquarium - thăm thủy cung", example: "We saw sharks at the aquarium.", exampleVi: "Chúng tôi thấy cá mập ở thủy cung." },
+      { emoji: "🎡", word: "funfair", stress: "FUN-fair", ipa: "/ˈfʌnfeə(r)/", pos: "Danh từ", meaning: "hội chợ vui chơi", collocation: "games at the funfair - trò chơi ở hội chợ", example: "Children love going to the funfair.", exampleVi: "Trẻ em thích đi hội chợ." },
+      { emoji: "🛕", word: "pagoda", stress: "pa-GO-da", ipa: "/pəˈɡəʊdə/", pos: "Danh từ", meaning: "ngôi chùa", collocation: "ancient pagoda - ngôi chùa cổ", example: "They visited Bai Dinh Pagoda.", exampleVi: "Họ đã thăm chùa Bái Đính." },
+      { emoji: "🏞️", word: "square", stress: "SQUARE", ipa: "/skweə(r)/", pos: "Danh từ", meaning: "quảng trường", collocation: "city square - quảng trường thành phố", example: "People gather at the square.", exampleVi: "Mọi người tụ họp ở quảng trường." }
+    ],
+    [
+      { emoji: "🛍️", word: "open-air market", stress: "O-pen-air MAR-ket", ipa: "/ˌəʊpən ˈeə ˈmɑːkɪt/", pos: "Cụm danh từ", meaning: "chợ ngoài trời", collocation: "shop at an open-air market - mua sắm ở chợ ngoài trời", example: "Fresh vegetables are sold at the open-air market.", exampleVi: "Rau tươi được bán ở chợ ngoài trời." },
+      { emoji: "🏰", word: "palace", stress: "PA-lace", ipa: "/ˈpælɪs/", pos: "Danh từ", meaning: "cung điện", collocation: "royal palace - cung điện hoàng gia", example: "Hue has a magnificent imperial palace.", exampleVi: "Huế có hoàng thành tráng lệ." },
+      { emoji: "🏛️", word: "heritage site", stress: "HE-ri-tage site", ipa: "/ˈherɪtɪdʒ saɪt/", pos: "Cụm danh từ", meaning: "di sản (văn hóa/thiên nhiên)", collocation: "World Heritage Site - Di sản Thế giới", example: "Ha Long Bay is a World Heritage Site.", exampleVi: "Vịnh Hạ Long là Di sản Thế giới." },
+      { emoji: "✈️", word: "destination", stress: "des-ti-NA-tion", ipa: "/ˌdestɪˈneɪʃn/", pos: "Danh từ", meaning: "điểm đến du lịch", collocation: "popular destination - điểm đến nổi tiếng", example: "Phu Quoc is a top destination.", exampleVi: "Phú Quốc là điểm đến hàng đầu." },
+      { emoji: "🏡", word: "homestay", stress: "HOME-stay", ipa: "/ˈhəʊmsteɪ/", pos: "Danh từ", meaning: "nhà dân cho khách du lịch ở", collocation: "stay at a homestay - ở homestay", example: "We booked a cosy homestay.", exampleVi: "Chúng tôi đặt một homestay ấm cúng." },
+      { emoji: "🏙️", word: "cosmopolitan", stress: "cos-mo-PO-li-tan", ipa: "/ˌkɒzməˈpɒlɪtən/", pos: "Tính từ", meaning: "đa văn hóa, mang tính quốc tế", collocation: "cosmopolitan city - thành phố đa văn hóa", example: "London is a cosmopolitan city.", exampleVi: "Luân Đôn là thành phố đa văn hóa." },
+      { emoji: "🌆", word: "bustling", stress: "BUS-tling", ipa: "/ˈbʌslɪŋ/", pos: "Tính từ", meaning: "hối hả, nhộn nhịp", collocation: "bustling streets - đường phố nhộn nhịp", example: "The night market is bustling.", exampleVi: "Chợ đêm thật nhộn nhịp." },
+      { emoji: "📍", word: "locate", stress: "lo-CATE", ipa: "/ləʊˈkeɪt/", pos: "Động từ", meaning: "nằm ở, tọa lạc", collocation: "be located in - nằm ở", example: "The museum is located in the centre.", exampleVi: "Bảo tàng nằm ở trung tâm." },
+      { emoji: "🚗", word: "convenient", stress: "con-VE-ni-ent", ipa: "/kənˈviːniənt/", pos: "Tính từ", meaning: "thuận tiện, tiện lợi", collocation: "convenient location - vị trí thuận tiện", example: "Living near a metro is convenient.", exampleVi: "Sống gần tàu điện rất tiện lợi." },
+      { emoji: "🌿", word: "nature reserve", stress: "NA-ture re-SERVE", ipa: "/ˈneɪtʃə rɪˈzɜːv/", pos: "Cụm danh từ", meaning: "khu bảo tồn thiên nhiên", collocation: "visit a nature reserve - thăm khu bảo tồn", example: "Rare birds live in the nature reserve.", exampleVi: "Chim quý sống trong khu bảo tồn." }
+    ]
+  );
+
+  mergeTopicWords("technology_life",
+    [
+      { emoji: "📱", word: "phone", stress: "PHONE", ipa: "/fəʊn/", pos: "Danh từ", meaning: "điện thoại", collocation: "answer the phone - nghe điện thoại", example: "My phone is on the table.", exampleVi: "Điện thoại của tôi ở trên bàn." },
+      { emoji: "💻", word: "laptop", stress: "LAP-top", ipa: "/ˈlæptɒp/", pos: "Danh từ", meaning: "máy tính xách tay", collocation: "carry a laptop - mang theo laptop", example: "She studies on her laptop.", exampleVi: "Cô ấy học trên máy tính xách tay." },
+      { emoji: "⌨️", word: "keyboard", stress: "KEY-board", ipa: "/ˈkiːbɔːd/", pos: "Danh từ", meaning: "bàn phím", collocation: "type on a keyboard - gõ bàn phím", example: "The keyboard is clean.", exampleVi: "Bàn phím rất sạch." },
+      { emoji: "🖱️", word: "mouse", stress: "MOUSE", ipa: "/maʊs/", pos: "Danh từ", meaning: "chuột máy tính", collocation: "click the mouse - nhấp chuột", example: "Click the mouse to open.", exampleVi: "Nhấp chuột để mở." },
+      { emoji: "🖥️", word: "screen", stress: "SCREEN", ipa: "/skriːn/", pos: "Danh từ", meaning: "màn hình", collocation: "big screen - màn hình lớn", example: "Don't look at the screen too long.", exampleVi: "Đừng nhìn màn hình quá lâu." },
+      { emoji: "🖨️", word: "printer", stress: "PRIN-ter", ipa: "/ˈprɪntə(r)/", pos: "Danh từ", meaning: "máy in", collocation: "3D printer - máy in 3D", example: "Print your essay on the printer.", exampleVi: "In bài luận của bạn bằng máy in." },
+      { emoji: "🔋", word: "battery", stress: "BAT-te-ry", ipa: "/ˈbætri/", pos: "Danh từ", meaning: "pin", collocation: "low battery - pin yếu", example: "My phone battery is low.", exampleVi: "Pin điện thoại của tôi yếu rồi." },
+      { emoji: "🔊", word: "speaker", stress: "SPEA-ker", ipa: "/ˈspiːkə(r)/", pos: "Danh từ", meaning: "cái loa", collocation: "smart speaker - loa thông minh", example: "Turn down the speaker, please.", exampleVi: "Vặn nhỏ loa xuống chút nhé." },
+      { emoji: "🔍", word: "search", stress: "SEARCH", ipa: "/sɜːtʃ/", pos: "Động từ", meaning: "tìm kiếm", collocation: "search online - tìm kiếm trực tuyến", example: "Search for new words online.", exampleVi: "Tìm từ mới trên mạng." },
+      { emoji: "📥", word: "download", stress: "down-LOAD", ipa: "/ˌdaʊnˈləʊd/", pos: "Động từ", meaning: "tải xuống", collocation: "download an app - tải ứng dụng", example: "Download this learning app.", exampleVi: "Tải ứng dụng học tập này về." }
+    ],
+    [
+      { emoji: "🔒", word: "password", stress: "PASS-word", ipa: "/ˈpɑːswɜːd/", pos: "Danh từ", meaning: "mật khẩu", collocation: "strong password - mật khẩu mạnh", example: "Never share your password.", exampleVi: "Không bao giờ chia sẻ mật khẩu." },
+      { emoji: "📢", word: "notification", stress: "no-ti-fi-CA-tion", ipa: "/ˌnəʊtɪfɪˈkeɪʃn/", pos: "Danh từ", meaning: "thông báo (trên máy/ứng dụng)", collocation: "turn off notifications - tắt thông báo", example: "Notifications can distract you.", exampleVi: "Thông báo có thể làm bạn xao nhãng." },
+      { emoji: "💬", word: "social media", stress: "SO-cial ME-di-a", ipa: "/ˌsəʊʃl ˈmiːdiə/", pos: "Cụm danh từ", meaning: "mạng xã hội", collocation: "use social media wisely - dùng mạng xã hội khôn ngoan", example: "Limit your time on social media.", exampleVi: "Hạn chế thời gian dùng mạng xã hội." },
+      { emoji: "📹", word: "video conference", stress: "VI-de-o CON-fe-rence", ipa: "/ˈvɪdiəʊ ˈkɒnfərəns/", pos: "Cụm danh từ", meaning: "hội nghị trực tuyến", collocation: "join a video conference - tham gia họp trực tuyến", example: "We had a video conference today.", exampleVi: "Hôm nay chúng tôi họp trực tuyến." },
+      { emoji: "👆", word: "fingerprint", stress: "FIN-ger-print", ipa: "/ˈfɪŋɡəprɪnt/", pos: "Danh từ", meaning: "dấu vân tay", collocation: "fingerprint scanner - máy quét vân tay", example: "Unlock the phone with your fingerprint.", exampleVi: "Mở khóa điện thoại bằng vân tay." },
+      { emoji: "📡", word: "transmit", stress: "trans-MIT", ipa: "/trænzˈmɪt/", pos: "Động từ", meaning: "truyền tải (tín hiệu)", collocation: "transmit data - truyền dữ liệu", example: "Satellites transmit TV signals.", exampleVi: "Vệ tinh truyền tải tín hiệu TV." },
+      { emoji: "🖥️", word: "software", stress: "SOFT-ware", ipa: "/ˈsɒftweə(r)/", pos: "Danh từ không đếm được", meaning: "phần mềm", collocation: "update software - cập nhật phần mềm", example: "Install the new software.", exampleVi: "Cài đặt phần mềm mới.", note: "'software' KHÔNG thêm 's'!" },
+      { emoji: "⚙️", word: "automatic", stress: "au-to-MA-tic", ipa: "/ˌɔːtəˈmætɪk/", pos: "Tính từ", meaning: "tự động", collocation: "automatic door - cửa tự động", example: "Modern homes have automatic lights.", exampleVi: "Nhà hiện đại có đèn tự động." },
+      { emoji: "🕰️", word: "obsolete", stress: "ob-so-LETE", ipa: "/ˌɒbsəˈliːt/", pos: "Tính từ", meaning: "lỗi thời, cổ lỗ", collocation: "become obsolete - trở nên lỗi thời", example: "Old floppy disks are now obsolete.", exampleVi: "Đĩa mềm cũ nay đã lỗi thời." },
+      { emoji: "📜", word: "patent", stress: "PA-tent", ipa: "/ˈpætnt/", pos: "Danh từ", meaning: "bằng sáng chế", collocation: "apply for a patent - xin cấp bằng sáng chế", example: "The inventor got a patent.", exampleVi: "Nhà phát minh đã nhận bằng sáng chế." }
+    ]
+  );
+})();
