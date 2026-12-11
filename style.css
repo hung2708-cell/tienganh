@@ -1394,3 +1394,129 @@ body {
   color: #166534;
   border-color: #86efac;
 }
+
+/* Main Menu Tabs (Lessons vs Topic Library) */
+.main-menu-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.main-menu-btn {
+  min-height: 46px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 2px solid var(--border);
+  background: #f8fafc;
+  color: var(--text-muted);
+  font-size: 0.96rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.main-menu-btn.active {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  border-color: var(--primary-dark);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.22);
+}
+
+/* 5-Part Upgraded Vocabulary Card */
+.vocab-emoji-hero {
+  font-size: 2.6rem;
+  line-height: 1.1;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.vocab-stress-pill {
+  display: inline-block;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1e40af;
+  font-size: 0.84rem;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 8px;
+  margin-right: 6px;
+  letter-spacing: 0.02em;
+}
+
+.vocab-ipa-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.vocab-collocation {
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  color: #166534;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.vocab-note-warn {
+  margin-top: 10px;
+  padding: 8px 11px;
+  background: #fff7ed;
+  border-left: 4px solid #f97316;
+  color: #9a3412;
+  border-radius: 0 8px 8px 0;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+/* Topic Vocabulary Library Controls */
+.topic-controls-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+  box-shadow: var(--shadow);
+  margin-bottom: 14px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+@media (min-width: 680px) {
+  .topic-controls-card {
+    grid-template-columns: 1.2fr 1fr;
+    align-items: end;
+  }
+}
+
+.topic-select-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.topic-select-group label {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.topic-quick-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.topic-practice-panel {
+  margin-bottom: 16px;
+}

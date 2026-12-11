@@ -52,7 +52,17 @@
         <button id="closeCelebrationBtn" type="button" class="btn-close-mini" aria-label="Đóng thông báo">✕</button>
       </div>
 
-      <nav class="quick-nav" aria-label="Chọn lớp, chế độ và bài học">
+      <!-- Main Section Switcher -->
+      <div class="main-menu-tabs" role="tablist" aria-label="Menu chính">
+        <button id="mainTabLessonsBtn" class="main-menu-btn active" type="button">
+          📖 Học theo Lớp (1–9)
+        </button>
+        <button id="mainTabTopicsBtn" class="main-menu-btn" type="button">
+          📚 Kho Từ Vựng Chủ Đề (420+ từ)
+        </button>
+      </div>
+
+      <nav id="quickNavBar" class="quick-nav" aria-label="Chọn lớp, chế độ và bài học">
         <div class="nav-group">
           <label for="gradeSelect">1. Chọn Lớp</label>
           <select id="gradeSelect" class="nav-select">
@@ -182,6 +192,70 @@
         <div id="srsContainer" class="srs-container"></div>
       </section>
 
+      <!-- Topic Vocabulary Library View -->
+      <section id="topicsView" class="hidden">
+        <div class="topic-controls-card">
+          <div class="topic-select-group">
+            <label for="topicSelect">1. Chọn Chủ đề (15 chủ đề)</label>
+            <select id="topicSelect" class="nav-select"></select>
+          </div>
+          <div class="topic-select-group">
+            <span class="nav-label">2. Chọn Mức độ</span>
+            <div class="mode-toggle" role="group" aria-label="Mức độ từ vựng chủ đề">
+              <button type="button" id="topicLevelBasicBtn" class="mode-btn active" data-level="basic">
+                🌱 Cơ bản (Tiểu học)
+              </button>
+              <button type="button" id="topicLevelExtBtn" class="mode-btn" data-level="extended">
+                🚀 Mở rộng (THCS)
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="lesson-banner">
+          <div>
+            <span id="topicMetaTag" class="lesson-tag">Chủ đề • Cơ bản (Tiểu học)</span>
+            <h2 id="topicTitle">1. Gia đình (Family)</h2>
+            <p id="topicDesc" class="lesson-desc"></p>
+          </div>
+          <div class="topic-quick-actions">
+            <button id="topicQuizBtn" class="btn-primary" type="button">📝 Trắc nghiệm nhanh</button>
+            <button id="topicMatchBtn" class="btn-secondary" type="button">🎮 Game nối từ</button>
+          </div>
+        </div>
+
+        <!-- Topic Quick Quiz Panel -->
+        <div id="topicQuizPanel" class="topic-practice-panel hidden">
+          <div class="practice-header">
+            <div class="practice-stats">
+              <span>📝 Trắc nghiệm nhanh chủ đề: <strong id="topicQuizScore">0/0</strong></span>
+            </div>
+            <div class="mistake-actions">
+              <button id="topicQuizRestartBtn" class="btn-secondary" type="button">🔄 Đề mới</button>
+              <button id="topicQuizCloseBtn" class="btn-outline-danger" type="button">✕ Đóng</button>
+            </div>
+          </div>
+          <div id="topicQuizList" class="practice-list"></div>
+        </div>
+
+        <!-- Topic Quick Match Game Panel -->
+        <div id="topicMatchPanel" class="topic-practice-panel hidden">
+          <div class="practice-header">
+            <div class="practice-stats">
+              <span>🎮 Game nối từ chủ đề • ⏱️ <strong id="topicMatchTimer">0.0s</strong></span>
+            </div>
+            <div class="mistake-actions">
+              <button id="topicMatchRestartBtn" class="btn-secondary" type="button">🔀 Ván mới</button>
+              <button id="topicMatchCloseBtn" class="btn-outline-danger" type="button">✕ Đóng</button>
+            </div>
+          </div>
+          <div id="topicMatchFeedback" class="match-feedback hidden"></div>
+          <div id="topicMatchBoard" class="match-board"></div>
+        </div>
+
+        <div id="topicVocabGrid" class="vocab-grid"></div>
+      </section>
+
       <!-- Mistake Review View -->
       <section id="mistakeView" class="hidden">
         <div class="mistake-banner">
@@ -255,6 +329,7 @@
   <script src="data/lop7.js"></script>
   <script src="data/lop8.js"></script>
   <script src="data/lop9.js"></script>
+  <script src="data/topics.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

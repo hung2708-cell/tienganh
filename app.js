@@ -14,16 +14,22 @@
   const SRS_INTERVAL_DAYS = { 1: 1, 2: 3, 3: 7, 4: 30 };
 
   const state = {
+    mainSection: "lessons", // "lessons" | "topics"
     grade: 1,
     mode: "global", // "global" | "advanced"
     unitId: "unit1",
     activeTab: "vocab",
+    topicId: "family",
+    topicLevel: "basic", // "basic" | "extended"
     inReviewMode: false,
     sessionAnswers: {} // { [questionId]: { isCorrect, userAnswer } }
   };
 
   // DOM References
   const els = {
+    mainTabLessonsBtn: document.getElementById("mainTabLessonsBtn"),
+    mainTabTopicsBtn: document.getElementById("mainTabTopicsBtn"),
+    quickNavBar: document.getElementById("quickNavBar"),
     gradeSelect: document.getElementById("gradeSelect"),
     modeGlobalBtn: document.getElementById("modeGlobalBtn"),
     modeAdvancedBtn: document.getElementById("modeAdvancedBtn"),
@@ -53,6 +59,27 @@
     lessonView: document.getElementById("lessonView"),
     mistakeView: document.getElementById("mistakeView"),
     srsView: document.getElementById("srsView"),
+    topicsView: document.getElementById("topicsView"),
+    topicSelect: document.getElementById("topicSelect"),
+    topicLevelBasicBtn: document.getElementById("topicLevelBasicBtn"),
+    topicLevelExtBtn: document.getElementById("topicLevelExtBtn"),
+    topicMetaTag: document.getElementById("topicMetaTag"),
+    topicTitle: document.getElementById("topicTitle"),
+    topicDesc: document.getElementById("topicDesc"),
+    topicQuizBtn: document.getElementById("topicQuizBtn"),
+    topicMatchBtn: document.getElementById("topicMatchBtn"),
+    topicQuizPanel: document.getElementById("topicQuizPanel"),
+    topicQuizScore: document.getElementById("topicQuizScore"),
+    topicQuizRestartBtn: document.getElementById("topicQuizRestartBtn"),
+    topicQuizCloseBtn: document.getElementById("topicQuizCloseBtn"),
+    topicQuizList: document.getElementById("topicQuizList"),
+    topicMatchPanel: document.getElementById("topicMatchPanel"),
+    topicMatchTimer: document.getElementById("topicMatchTimer"),
+    topicMatchRestartBtn: document.getElementById("topicMatchRestartBtn"),
+    topicMatchCloseBtn: document.getElementById("topicMatchCloseBtn"),
+    topicMatchFeedback: document.getElementById("topicMatchFeedback"),
+    topicMatchBoard: document.getElementById("topicMatchBoard"),
+    topicVocabGrid: document.getElementById("topicVocabGrid"),
     lessonMetaTag: document.getElementById("lessonMetaTag"),
     lessonTitle: document.getElementById("lessonTitle"),
     lessonDesc: document.getElementById("lessonDesc"),
@@ -613,6 +640,116 @@
     }
   }
 
+  // Upgraded 5-Part Vocab Card Helpers
+  function getVocabEmoji(item) {
+    if (item.emoji) return item.emoji;
+    const pos = String(item.pos || "").toLowerCase();
+    if (pos.includes("động từ")) return "🏃";
+    if (pos.includes("tính từ")) return "✨";
+    if (pos.includes("trạng từ")) return "⚡";
+    if (pos.includes("giới từ")) return "📍";
+    if (pos.includes("số")) return "🔢";
+    return "📘";
+  }
+
+  function getStressHint(item) {
+    if (item.stress) return item.stress;
+    const ipa = String(item.ipa || "");
+    const word = String(item.word || "").trim();
+    if (!word) return "";
+    // If single syllable or no primary stress mark, return uppercase word
+    if (!ipa.includes("ˈ")) return word.toUpperCase();
+    // Heuristic: if primary stress is at start of IPA, mark 1st syllable; else show word with stress marker
+    const afterStress = ipa.split("ˈ")[1] || "";
+    const beforeStress = ipa.split("ˈ")[0] || "";
+    const cleanBefore = beforeStress.replace(/[\/ˌ.\s]/g, "");
+    if (!cleanBefore) {
+      return `${word} (nhấn âm 1)`;
+    }
+    return `${word} (nhấn sau '${afterStress.slice(0, 3)}...')`;
+  }
+
+  function createVocabCard(item) {
+    const card = document.createElement("article");
+    card.className = "vocab-card";
+    const srsLevel = getWordSrsLevel(item.word);
+    const srsText = srsLevel > 0 ? getSrsLevelLabel(srsLevel) : "Mới";
+    const srsClass = srsLevel > 0 ? `lvl-${srsLevel}` : "";
+    const emoji = getVocabEmoji(item);
+    const stressHint = getStressHint(item);
+
+    card.innerHTML = `
+      <div class="vocab-emoji-hero">
+        <span aria-hidden="true">${emoji}</span>
+        <div class="vocab-badges">
+          <span class="vocab-pos">${escapeHtml(item.pos || "Từ vựng")}</span>
+          <span class="srs-level-badge ${srsClass}">${escapeHtml(srsText)}</span>
+        </div>
+      </div>
+      <div class="vocab-top">
+        <h3 class="vocab-word">${escapeHtml(item.word)}</h3>
+      </div>
+      <div class="vocab-ipa-row">
+        ${stressHint ? `<span class="vocab-stress-pill" title="Gợi ý trọng âm">${escapeHtml(stressHint)}</span>` : ""}
+        <span class="vocab-ipa">${escapeHtml(item.ipa || "")}</span>
+      </div>
+      <div class="vocab-meaning">${escapeHtml(item.meaning)}</div>
+      ${item.collocation ? `<div class="vocab-collocation">🔗 Cụm từ: <strong>${escapeHtml(item.collocation)}</strong></div>` : ""}
+      <div class="vocab-example">
+        <div class="ex-en">💬 ${escapeHtml(item.example)}</div>
+        <div class="ex-vi">${escapeHtml(item.exampleVi || "")}</div>
+      </div>
+      <div class="vocab-actions">
+        <button type="button" class="btn-speak normal">🔊 Đọc chuẩn (1.0x)</button>
+        <button type="button" class="btn-speak slow">🐢 Đọc chậm (0.65x)</button>
+        <button type="button" class="btn-speak mic mic-word">🎙️ Luyện đọc từ</button>
+        <button type="button" class="btn-speak btn-speak-ex">🗣️ Nghe câu ví dụ</button>
+        <button type="button" class="btn-speak mic mic-ex" style="grid-column: span 2;">🎙️ Luyện đọc cả câu ví dụ</button>
+      </div>
+      <div class="speak-result hidden"></div>
+      ${item.note ? `<div class="vocab-note-warn">⚠️ Lưu ý dễ nhầm: ${escapeHtml(item.note)}</div>` : ""}
+    `;
+
+    const srsBadgeEl = card.querySelector(".srs-level-badge");
+    const speakResultEl = card.querySelector(".speak-result");
+
+    const refreshCardSrsBadge = (lvl) => {
+      srsBadgeEl.className = `srs-level-badge lvl-${lvl}`;
+      srsBadgeEl.textContent = getSrsLevelLabel(lvl);
+    };
+
+    card.querySelector(".btn-speak.normal").addEventListener("click", () => {
+      speakText(item.word, 1.0, card);
+      enrollSrsWordIfNew(item);
+      refreshCardSrsBadge(getWordSrsLevel(item.word));
+    });
+    card.querySelector(".btn-speak.slow").addEventListener("click", () => {
+      speakText(item.word, 0.65, card);
+      enrollSrsWordIfNew(item);
+      refreshCardSrsBadge(getWordSrsLevel(item.word));
+    });
+    card.querySelector(".btn-speak-ex").addEventListener("click", () => {
+      speakText(item.example, 0.95, card);
+    });
+
+    const micWordBtn = card.querySelector(".mic-word");
+    micWordBtn.addEventListener("click", () => {
+      startPronunciationCheck(item.word, micWordBtn, speakResultEl, (passed) => {
+        const curLvl = getWordSrsLevel(item.word);
+        const nextLvl = passed ? Math.min(4, (curLvl || 1) + 1) : 1;
+        setWordSrsLevel(item, nextLvl, !passed);
+        refreshCardSrsBadge(nextLvl);
+      });
+    });
+
+    const micExBtn = card.querySelector(".mic-ex");
+    micExBtn.addEventListener("click", () => {
+      startPronunciationCheck(item.example, micExBtn, speakResultEl);
+    });
+
+    return card;
+  }
+
   // Tab 1: Vocabulary
   function renderVocab(vocabList) {
     els.vocabGrid.innerHTML = "";
@@ -622,74 +759,7 @@
     }
 
     vocabList.forEach((item) => {
-      const card = document.createElement("article");
-      card.className = "vocab-card";
-      const srsLevel = getWordSrsLevel(item.word);
-      const srsText = srsLevel > 0 ? getSrsLevelLabel(srsLevel) : "Mới";
-      const srsClass = srsLevel > 0 ? `lvl-${srsLevel}` : "";
-
-      card.innerHTML = `
-        <div class="vocab-top">
-          <h3 class="vocab-word">${escapeHtml(item.word)}</h3>
-          <div class="vocab-badges">
-            <span class="vocab-pos">${escapeHtml(item.pos || "từ vựng")}</span>
-            <span class="srs-level-badge ${srsClass}">${escapeHtml(srsText)}</span>
-          </div>
-        </div>
-        <div class="vocab-ipa">${escapeHtml(item.ipa || "")}</div>
-        <div class="vocab-meaning">${escapeHtml(item.meaning)}</div>
-        <div class="vocab-example">
-          <div class="ex-en">💬 ${escapeHtml(item.example)}</div>
-          <div class="ex-vi">${escapeHtml(item.exampleVi || "")}</div>
-        </div>
-        <div class="vocab-actions">
-          <button type="button" class="btn-speak normal">🔊 Đọc chuẩn (1.0x)</button>
-          <button type="button" class="btn-speak slow">🐢 Đọc chậm (0.65x)</button>
-          <button type="button" class="btn-speak mic mic-word">🎙️ Luyện đọc từ</button>
-          <button type="button" class="btn-speak btn-speak-ex">🗣️ Nghe câu ví dụ</button>
-          <button type="button" class="btn-speak mic mic-ex" style="grid-column: span 2;">🎙️ Luyện đọc cả câu ví dụ</button>
-        </div>
-        <div class="speak-result hidden"></div>
-      `;
-
-      const srsBadgeEl = card.querySelector(".srs-level-badge");
-      const speakResultEl = card.querySelector(".speak-result");
-
-      const refreshCardSrsBadge = (lvl) => {
-        srsBadgeEl.className = `srs-level-badge lvl-${lvl}`;
-        srsBadgeEl.textContent = getSrsLevelLabel(lvl);
-      };
-
-      card.querySelector(".btn-speak.normal").addEventListener("click", () => {
-        speakText(item.word, 1.0, card);
-        enrollSrsWordIfNew(item);
-        refreshCardSrsBadge(getWordSrsLevel(item.word));
-      });
-      card.querySelector(".btn-speak.slow").addEventListener("click", () => {
-        speakText(item.word, 0.65, card);
-        enrollSrsWordIfNew(item);
-        refreshCardSrsBadge(getWordSrsLevel(item.word));
-      });
-      card.querySelector(".btn-speak-ex").addEventListener("click", () => {
-        speakText(item.example, 0.95, card);
-      });
-
-      const micWordBtn = card.querySelector(".mic-word");
-      micWordBtn.addEventListener("click", () => {
-        startPronunciationCheck(item.word, micWordBtn, speakResultEl, (passed) => {
-          const curLvl = getWordSrsLevel(item.word);
-          const nextLvl = passed ? Math.min(4, (curLvl || 1) + 1) : 1;
-          setWordSrsLevel(item, nextLvl, !passed);
-          refreshCardSrsBadge(nextLvl);
-        });
-      });
-
-      const micExBtn = card.querySelector(".mic-ex");
-      micExBtn.addEventListener("click", () => {
-        startPronunciationCheck(item.example, micExBtn, speakResultEl);
-      });
-
-      els.vocabGrid.appendChild(card);
+      els.vocabGrid.appendChild(createVocabCard(item));
     });
   }
 
@@ -1343,15 +1413,243 @@
     state.inReviewMode = false;
     els.lessonView.classList.add("hidden");
     els.mistakeView.classList.add("hidden");
+    if (els.topicsView) els.topicsView.classList.add("hidden");
     els.srsView.classList.remove("hidden");
     renderSrsView();
   }
 
   function closeSrsView() {
     els.srsView.classList.add("hidden");
-    els.lessonView.classList.remove("hidden");
-    const unit = getCurrentUnit();
-    if (unit) renderVocab(unit.vocab || []);
+    if (state.mainSection === "topics" && els.topicsView) {
+      els.topicsView.classList.remove("hidden");
+      renderTopicsView();
+    } else {
+      els.lessonView.classList.remove("hidden");
+      const unit = getCurrentUnit();
+      if (unit) renderVocab(unit.vocab || []);
+    }
+  }
+
+  // Topic Vocabulary Library (15 Topics)
+  let topicMatchTimerId = null;
+
+  function stopTopicMatchTimer() {
+    if (topicMatchTimerId) {
+      clearInterval(topicMatchTimerId);
+      topicMatchTimerId = null;
+    }
+  }
+
+  function getCurrentTopic() {
+    const list = window.ENGLISH_TOPICS || [];
+    return list.find((t) => t.id === state.topicId) || list[0] || null;
+  }
+
+  function populateTopicSelect() {
+    if (!els.topicSelect) return;
+    const list = window.ENGLISH_TOPICS || [];
+    els.topicSelect.innerHTML = "";
+    list.forEach((t) => {
+      const opt = document.createElement("option");
+      opt.value = t.id;
+      opt.textContent = `${t.icon} ${t.title}`;
+      els.topicSelect.appendChild(opt);
+    });
+    if (list.some((t) => t.id === state.topicId)) {
+      els.topicSelect.value = state.topicId;
+    } else if (list.length > 0) {
+      state.topicId = list[0].id;
+      els.topicSelect.value = state.topicId;
+    }
+  }
+
+  function renderTopicsView() {
+    const topic = getCurrentTopic();
+    if (!topic) return;
+
+    els.topicLevelBasicBtn.classList.toggle("active", state.topicLevel === "basic");
+    els.topicLevelExtBtn.classList.toggle("active", state.topicLevel === "extended");
+
+    const words = topic[state.topicLevel] || [];
+    const levelLabel = state.topicLevel === "basic" ? "Cơ bản (Tiểu học)" : "Mở rộng (THCS)";
+    els.topicMetaTag.textContent = `Chủ đề • ${levelLabel} • ${words.length} từ`;
+    els.topicTitle.textContent = `${topic.icon} ${topic.title}`;
+    els.topicDesc.textContent = topic.description || "";
+
+    els.topicQuizPanel.classList.add("hidden");
+    els.topicMatchPanel.classList.add("hidden");
+    stopTopicMatchTimer();
+
+    els.topicVocabGrid.innerHTML = "";
+    words.forEach((item) => {
+      els.topicVocabGrid.appendChild(createVocabCard(item));
+    });
+  }
+
+  function renderTopicQuickQuiz() {
+    const topic = getCurrentTopic();
+    if (!topic) return;
+    const words = topic[state.topicLevel] || [];
+    if (words.length < 4) return;
+
+    els.topicMatchPanel.classList.add("hidden");
+    stopTopicMatchTimer();
+    els.topicQuizPanel.classList.remove("hidden");
+    els.topicQuizList.innerHTML = "";
+
+    const sample = shuffleArray(words).slice(0, Math.min(6, words.length));
+    let answered = 0;
+    let correctCount = 0;
+    els.topicQuizScore.textContent = `0/${sample.length}`;
+
+    sample.forEach((item, idx) => {
+      const distractors = shuffleArray(words.filter((w) => w.word !== item.word))
+        .slice(0, 3)
+        .map((w) => w.meaning);
+      const options = shuffleArray([item.meaning, ...distractors]);
+      const qObj = {
+        id: `topic_${topic.id}_${state.topicLevel}_${idx}_${Date.now()}`,
+        type: "mcq",
+        prompt: `Từ "${item.word}" (${item.ipa}) có nghĩa là gì?`,
+        options,
+        answer: item.meaning,
+        explanation: `"${item.word}" (${item.pos}) nghĩa là "${item.meaning}". Ví dụ: ${item.example} (${item.exampleVi})`
+      };
+      const card = createQuestionCard(qObj, idx, {
+        isReviewMode: false,
+        onAnswered: (_qId, isCorrect) => {
+          recordDailyAnswer(isCorrect);
+          answered += 1;
+          if (isCorrect) correctCount += 1;
+          els.topicQuizScore.textContent = `${correctCount}/${sample.length}`;
+        }
+      });
+      els.topicQuizList.appendChild(card);
+    });
+  }
+
+  function renderTopicMatchGame() {
+    const topic = getCurrentTopic();
+    if (!topic) return;
+    const words = topic[state.topicLevel] || [];
+    if (words.length < 2) return;
+
+    els.topicQuizPanel.classList.add("hidden");
+    els.topicMatchPanel.classList.remove("hidden");
+    stopTopicMatchTimer();
+    els.topicMatchTimer.textContent = "0.0s";
+    els.topicMatchFeedback.classList.add("hidden");
+    els.topicMatchBoard.innerHTML = "";
+
+    const chosen = shuffleArray(words).slice(0, Math.min(6, words.length));
+    let startTime = 0;
+    let selected = null;
+    let matchedPairs = 0;
+    let locked = false;
+
+    const cards = [];
+    chosen.forEach((item, idx) => {
+      cards.push({ pairId: idx, lang: "en", text: item.word, item });
+      cards.push({ pairId: idx, lang: "vi", text: item.meaning, item });
+    });
+
+    shuffleArray(cards).forEach((c) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `match-card lang-${c.lang}`;
+      btn.textContent = c.text;
+
+      btn.addEventListener("click", () => {
+        if (locked || btn.classList.contains("matched")) return;
+
+        if (!topicMatchTimerId) {
+          startTime = performance.now();
+          topicMatchTimerId = setInterval(() => {
+            const elapsed = (performance.now() - startTime) / 1000;
+            els.topicMatchTimer.textContent = `${elapsed.toFixed(1)}s`;
+          }, 100);
+        }
+
+        if (!selected) {
+          selected = { btn, card: c };
+          btn.classList.add("selected");
+          return;
+        }
+
+        const first = selected;
+        if (first.btn === btn) {
+          btn.classList.remove("selected");
+          selected = null;
+          return;
+        }
+        if (first.card.lang === c.lang) {
+          first.btn.classList.remove("selected");
+          selected = { btn, card: c };
+          btn.classList.add("selected");
+          return;
+        }
+
+        if (first.card.pairId === c.pairId) {
+          playMatchSound(true);
+          first.btn.classList.remove("selected");
+          first.btn.classList.add("matched");
+          btn.classList.add("matched");
+          selected = null;
+          matchedPairs += 1;
+          enrollSrsWordIfNew(c.item);
+
+          if (matchedPairs === chosen.length) {
+            stopTopicMatchTimer();
+            const finalTime = (performance.now() - startTime) / 1000;
+            els.topicMatchTimer.textContent = `${finalTime.toFixed(1)}s`;
+            els.topicMatchFeedback.className = "match-feedback win";
+            els.topicMatchFeedback.textContent = `🎉 Tuyệt vời! Bạn đã nối xong ${chosen.length} cặp từ chủ đề trong ${finalTime.toFixed(1)} giây!`;
+            els.topicMatchFeedback.classList.remove("hidden");
+          }
+        } else {
+          playMatchSound(false);
+          locked = true;
+          first.btn.classList.remove("selected");
+          first.btn.classList.add("wrong-shake");
+          btn.classList.add("wrong-shake");
+
+          const enItem = first.card.lang === "en" ? first.card.item : c.item;
+          setWordSrsLevel(enItem, 1, true);
+          els.topicMatchFeedback.className = "match-feedback info";
+          els.topicMatchFeedback.innerHTML = `💡 Chưa khớp! <strong>"${escapeHtml(enItem.word)}"</strong> nghĩa là <strong>"${escapeHtml(enItem.meaning)}"</strong>.`;
+          els.topicMatchFeedback.classList.remove("hidden");
+
+          setTimeout(() => {
+            first.btn.classList.remove("wrong-shake");
+            btn.classList.remove("wrong-shake");
+            selected = null;
+            locked = false;
+          }, 420);
+        }
+      });
+
+      els.topicMatchBoard.appendChild(btn);
+    });
+  }
+
+  function switchMainSection(section) {
+    state.mainSection = section;
+    if (els.mainTabLessonsBtn) els.mainTabLessonsBtn.classList.toggle("active", section === "lessons");
+    if (els.mainTabTopicsBtn) els.mainTabTopicsBtn.classList.toggle("active", section === "topics");
+    if (els.quickNavBar) els.quickNavBar.classList.toggle("hidden", section === "topics");
+
+    els.mistakeView.classList.add("hidden");
+    if (els.srsView) els.srsView.classList.add("hidden");
+
+    if (section === "topics") {
+      els.lessonView.classList.add("hidden");
+      if (els.topicsView) els.topicsView.classList.remove("hidden");
+      renderTopicsView();
+    } else {
+      if (els.topicsView) els.topicsView.classList.add("hidden");
+      els.lessonView.classList.remove("hidden");
+      renderLesson();
+    }
   }
 
   function switchTab(tabName) {
@@ -1371,6 +1669,7 @@
     state.inReviewMode = true;
     els.lessonView.classList.add("hidden");
     if (els.srsView) els.srsView.classList.add("hidden");
+    if (els.topicsView) els.topicsView.classList.add("hidden");
     els.mistakeView.classList.remove("hidden");
     renderMistakeView();
   }
@@ -1379,7 +1678,11 @@
     state.inReviewMode = false;
     els.mistakeView.classList.add("hidden");
     if (els.srsView) els.srsView.classList.add("hidden");
-    els.lessonView.classList.remove("hidden");
+    if (state.mainSection === "topics" && els.topicsView) {
+      els.topicsView.classList.remove("hidden");
+    } else {
+      els.lessonView.classList.remove("hidden");
+    }
   }
 
   function persistNavState() {
@@ -1393,6 +1696,54 @@
 
   // Event Listeners
   function bindEvents() {
+    if (els.mainTabLessonsBtn) {
+      els.mainTabLessonsBtn.addEventListener("click", () => switchMainSection("lessons"));
+    }
+    if (els.mainTabTopicsBtn) {
+      els.mainTabTopicsBtn.addEventListener("click", () => switchMainSection("topics"));
+    }
+    if (els.topicSelect) {
+      els.topicSelect.addEventListener("change", () => {
+        state.topicId = els.topicSelect.value;
+        renderTopicsView();
+      });
+    }
+    if (els.topicLevelBasicBtn) {
+      els.topicLevelBasicBtn.addEventListener("click", () => {
+        if (state.topicLevel === "basic") return;
+        state.topicLevel = "basic";
+        renderTopicsView();
+      });
+    }
+    if (els.topicLevelExtBtn) {
+      els.topicLevelExtBtn.addEventListener("click", () => {
+        if (state.topicLevel === "extended") return;
+        state.topicLevel = "extended";
+        renderTopicsView();
+      });
+    }
+    if (els.topicQuizBtn) {
+      els.topicQuizBtn.addEventListener("click", renderTopicQuickQuiz);
+    }
+    if (els.topicQuizRestartBtn) {
+      els.topicQuizRestartBtn.addEventListener("click", renderTopicQuickQuiz);
+    }
+    if (els.topicQuizCloseBtn) {
+      els.topicQuizCloseBtn.addEventListener("click", () => els.topicQuizPanel.classList.add("hidden"));
+    }
+    if (els.topicMatchBtn) {
+      els.topicMatchBtn.addEventListener("click", renderTopicMatchGame);
+    }
+    if (els.topicMatchRestartBtn) {
+      els.topicMatchRestartBtn.addEventListener("click", renderTopicMatchGame);
+    }
+    if (els.topicMatchCloseBtn) {
+      els.topicMatchCloseBtn.addEventListener("click", () => {
+        stopTopicMatchTimer();
+        els.topicMatchPanel.classList.add("hidden");
+      });
+    }
+
     els.gradeSelect.addEventListener("change", () => {
       state.grade = Number(els.gradeSelect.value);
       closeMistakeReview();
@@ -1523,6 +1874,7 @@
     updateMistakeBadge();
     updateHeaderStats();
     populateUnits();
+    populateTopicSelect();
     switchTab(state.activeTab);
     renderLesson();
     bindEvents();
