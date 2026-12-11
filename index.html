@@ -3,7 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#2563eb" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Tiếng Anh 1-9" />
   <title>Học Tiếng Anh Lớp 1 - 9 | Global Success & Nâng Cao</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -67,6 +74,9 @@
           </button>
           <button id="openExamBtn" class="btn-pill btn-exam" type="button" title="Tạo đề kiểm tra tổng hợp 15 phút hoặc 45 phút">
             <span>📝 Thi thử / Kiểm tra</span>
+          </button>
+          <button id="installAppBtn" class="btn-pill btn-install-app hidden" type="button" title="Cài đặt ứng dụng lên màn hình chính">
+            <span>📲 Cài App vào máy</span>
           </button>
         </div>
 
@@ -199,6 +209,11 @@
             <span class="tab-step">Bước 4</span>
             <span class="tab-name">Nối từ</span>
           </button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="roleplay" id="tabBtnRoleplay">
+            <span class="tab-icon" aria-hidden="true">🗣️</span>
+            <span class="tab-step">Bước 5</span>
+            <span class="tab-name">Hội thoại</span>
+          </button>
         </div>
 
         <!-- Tab 1: Vocabulary & Pronunciation -->
@@ -277,6 +292,28 @@
           </div>
           <div id="matchFeedback" class="match-feedback hidden"></div>
           <div id="matchBoard" class="match-board"></div>
+        </section>
+
+        <!-- Tab 5: Role-play Conversation -->
+        <section id="tabRoleplay" class="tab-panel" role="tabpanel" aria-labelledby="tabBtnRoleplay">
+          <div class="roleplay-toolbar">
+            <div class="roleplay-select-row">
+              <select id="roleplaySelect" class="nav-select hidden" aria-label="Chọn đoạn hội thoại"></select>
+              <div class="roleplay-modes" role="group" aria-label="Chế độ hội thoại">
+                <button type="button" class="rp-mode-btn active" data-rpmode="listen">🔊 Nghe toàn bộ</button>
+                <button type="button" class="rp-mode-btn" data-rpmode="roleA">🎭 Đóng vai A</button>
+                <button type="button" class="rp-mode-btn" data-rpmode="roleB">🎭 Đóng vai B</button>
+              </div>
+            </div>
+            <div class="roleplay-toggles">
+              <button type="button" id="rpToggleViBtn" class="rp-toggle-pill active">👁️ Hiện nghĩa Việt</button>
+              <button type="button" id="rpChallengeBtn" class="rp-toggle-pill">⚡ Thử thách (Che từ khóa)</button>
+              <button type="button" id="rpRestartBtn" class="btn-secondary">🔄 Bắt đầu lại</button>
+            </div>
+          </div>
+
+          <div id="roleplayStatusBanner" class="rp-status-banner hidden"></div>
+          <div id="roleplayChatArea" class="rp-chat-area"></div>
         </section>
       </section>
 
@@ -530,6 +567,27 @@
       <div class="modal-footer">
         <span></span>
         <button id="closeRewardShopFooterBtn" class="btn-primary" type="button">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- iOS Safari Install Guide Modal -->
+  <div id="iosInstallModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="iosInstallTitle">
+    <div class="modal-card" style="max-width: 460px;">
+      <div class="modal-header">
+        <h2 id="iosInstallTitle">📲 Cài App trên iPhone / iPad</h2>
+        <button id="closeIosInstallBtn" class="modal-close" type="button" aria-label="Đóng hướng dẫn">✕</button>
+      </div>
+      <div class="modal-body">
+        <p style="margin:0; font-size:0.95rem;">Để mở học nhanh như một ứng dụng độc lập ngoài màn hình chính trên Safari:</p>
+        <ol class="ios-steps-list">
+          <li><strong>Bước 1:</strong> Bấm nút <strong>Chia sẻ (Share)</strong> — biểu tượng ô vuông có mũi tên hướng lên <strong>⎋</strong> ở thanh công cụ Safari.</li>
+          <li><strong>Bước 2:</strong> Cuộn xuống và chọn <strong>"Thêm vào MH chính" (Add to Home Screen)</strong>, sau đó bấm <strong>Thêm</strong> ở góc trên bên phải.</li>
+        </ol>
+      </div>
+      <div class="modal-footer">
+        <span></span>
+        <button id="closeIosInstallFooterBtn" class="btn-primary" type="button">Đã hiểu</button>
       </div>
     </div>
   </div>

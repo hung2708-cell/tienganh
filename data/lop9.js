@@ -1055,3 +1055,49 @@ window.ENGLISH_DATA[9].advanced.units.push(
     ]
   }
 );
+
+// Role-play Dialogues for Units 1-3 (Global Success Grade 9)
+(function () {
+  const dlgMap = {
+    unit1: [
+      {
+        title: "Hội thoại 1: Cộng đồng địa phương",
+        turns: [
+          { speaker: "Mi", role: "A", en: "Where are you going this weekend, Ann?", vi: "Cuối tuần này bạn định đi đâu thế, Ann?", ipa: "/weər ɑːr juː ˈɡəʊɪŋ ðɪs ˈwiːkend æn/" },
+          { speaker: "Ann", role: "B", en: "I am visiting Bat Trang pottery village to learn about local artisans.", vi: "Mình sẽ thăm làng gốm Bát Tràng để tìm hiểu về các nghệ nhân địa phương.", ipa: "/aɪ æm ˈvɪzɪtɪŋ bɑːt tʃɑːŋ ˈpɒtəri ˈvɪlɪdʒ tuː lɜːn əˈbaʊt ˈləʊkl ˈɑːtɪzənz/" },
+          { speaker: "Mi", role: "A", en: "That is a great way to preserve traditional crafts!", vi: "Đó là một cách tuyệt vời để bảo tồn nghề thủ công truyền thống!", ipa: "/ðæt ɪz ə ɡreɪt weɪ tuː prɪˈzɜːv trəˈdɪʃənl krɑːfts/" },
+          { speaker: "Ann", role: "B", en: "Definitely! I will bring you a handmade ceramic souvenir.", vi: "Chắc chắn rồi! Mình sẽ mang về cho bạn một món quà gốm làm bằng tay.", ipa: "/ˈdefɪnətli aɪ wɪl brɪŋ juː ə ˌhændˈmeɪd səˈræmɪk ˌsuːvəˈnɪər/" }
+        ]
+      }
+    ],
+    unit2: [
+      {
+        title: "Hội thoại 1: Cuộc sống đô thị",
+        turns: [
+          { speaker: "Trang", role: "A", en: "How do you feel about living in a bustling city, Ben?", vi: "Bạn cảm thấy thế nào khi sống ở một thành phố nhộn nhịp, Ben?", ipa: "/haʊ duː juː fiːl əˈbaʊt ˈlɪvɪŋ ɪn ə ˈbʌslɪŋ ˈsɪti ben/" },
+          { speaker: "Ben", role: "B", en: "It is convenient with modern metros, though traffic jams can be annoying.", vi: "Rất tiện lợi với tàu điện hiện đại, dù kẹt xe đôi lúc hơi khó chịu.", ipa: "/ɪt ɪz kənˈviːniənt wɪð ˈmɒdn ˈmetrəʊz ðəʊ ˈtræfɪk dʒæmz kæn biː əˈnɔɪɪŋ/" },
+          { speaker: "Trang", role: "A", en: "True, air pollution is also a big concern during rush hour.", vi: "Đúng vậy, ô nhiễm không khí cũng là nỗi lo lớn vào giờ cao điểm.", ipa: "/truː eər pəˈluːʃn ɪz ˈɔːlsəʊ ə bɪɡ kənˈsɜːn ˈdjʊərɪŋ rʌʃ ˈaʊər/" },
+          { speaker: "Ben", role: "B", en: "Hopefully more green parks will make our city more liveable.", vi: "Hy vọng nhiều công viên xanh hơn sẽ giúp thành phố đáng sống hơn.", ipa: "/ˈhəʊpfəli mɔːr ɡriːn pɑːks wɪl meɪk ˈaʊər ˈsɪti mɔːr ˈlɪvəbl/" }
+        ]
+      }
+    ],
+    unit3: [
+      {
+        title: "Hội thoại 1: Sống khỏe cho tuổi teen",
+        turns: [
+          { speaker: "Nick", role: "A", en: "How can students balance study and health before exams?", vi: "Học sinh làm sao để cân bằng việc học và sức khỏe trước kỳ thi?", ipa: "/haʊ kæn ˈstjuːdnts ˈbæləns ˈstʌdi ænd helθ bɪˈfɔːr ɪɡˈzæmz/" },
+          { speaker: "Phong", role: "B", en: "We should set priorities and avoid cramming all night.", vi: "Chúng ta nên sắp xếp thứ tự ưu tiên và tránh học nhồi nhét thâu đêm.", ipa: "/wiː ʃʊd set praɪˈɒrətiz ænd əˈvɔɪd ˈkræmɪŋ ɔːl naɪt/" },
+          { speaker: "Nick", role: "A", en: "What about physical exercise?", vi: "Thế còn tập thể dục thì sao?", ipa: "/wɒt əˈbaʊt ˈfɪzɪkl ˈeksəsaɪz/" },
+          { speaker: "Phong", role: "B", en: "Thirty minutes of jogging daily keeps both mind and body strong.", vi: "Ba mươi phút chạy bộ mỗi ngày giúp cả trí óc và cơ thể khỏe mạnh.", ipa: "/ˈθɜːti ˈmɪnɪts ɒv ˈdʒɒɡɪŋ ˈdeɪli kiːps bəʊθ maɪnd ænd ˈbɒdi strɒŋ/" }
+        ]
+      }
+    ]
+  };
+  const g9 = window.ENGLISH_DATA && window.ENGLISH_DATA[9];
+  if (!g9) return;
+  ["global", "advanced"].forEach((m) => {
+    if (g9[m] && Array.isArray(g9[m].units)) {
+      g9[m].units.forEach((u) => { if (dlgMap[u.id]) u.dialogues = dlgMap[u.id]; });
+    }
+  });
+})();

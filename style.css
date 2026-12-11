@@ -445,10 +445,10 @@ body {
   color: var(--primary-dark);
 }
 
-/* 4-Step Segmented Control Tabs (Always 4-in-1 row on mobile!) */
+/* 5-Step Segmented Control Tabs (Always 5-in-1 row on mobile!) */
 .tabs-bar {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   gap: 4px;
   background: #e2e8f0;
   padding: 4px;
@@ -2378,4 +2378,269 @@ body {
   background: #f8fafc;
   margin-bottom: 6px;
   font-size: 0.86rem;
+}
+
+/* PWA Install Button & iOS Modal */
+.btn-install-app {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  background: #ecfeff;
+  color: #0e7490;
+  border: 1.5px solid #67e8f9;
+  border-radius: 999px;
+  padding: 5px 10px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease;
+}
+
+.btn-install-app:hover {
+  background: #cffafe;
+}
+
+.ios-steps-list {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 0.94rem;
+  color: var(--text-main);
+}
+
+/* Step 5: Chat-style Role-play UI */
+.roleplay-toolbar {
+  background: var(--bg-card);
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 12px;
+  margin-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: var(--shadow-sm);
+}
+
+.roleplay-select-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.roleplay-modes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  flex: 1;
+}
+
+.rp-mode-btn {
+  min-height: 40px;
+  padding: 7px 10px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  background: #f8fafc;
+  color: var(--text-muted);
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.rp-mode-btn.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+}
+
+.roleplay-toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.rp-toggle-pill {
+  border: 1.5px solid var(--border);
+  background: #f8fafc;
+  color: var(--text-muted);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.rp-toggle-pill.active {
+  background: #eff6ff;
+  border-color: var(--primary);
+  color: var(--primary-dark);
+}
+
+.rp-status-banner {
+  background: linear-gradient(135deg, #eff6ff 0%, #f0fdf4 100%);
+  border: 1.5px solid #bfdbfe;
+  border-radius: 12px;
+  padding: 10px 14px;
+  margin-bottom: 12px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--primary-dark);
+}
+
+.rp-chat-area {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.rp-turn-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.rp-turn-row.role-A {
+  justify-content: flex-start;
+}
+
+.rp-turn-row.role-B {
+  flex-direction: row-reverse;
+  justify-content: flex-start;
+}
+
+.rp-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #e0f2fe;
+  border: 2px solid #bae6fd;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  flex-shrink: 0;
+}
+
+.rp-turn-row.role-B .rp-avatar {
+  background: #fef3c7;
+  border-color: #fde68a;
+}
+
+.rp-bubble {
+  max-width: 82%;
+  background: #ffffff;
+  border: 1.5px solid var(--border);
+  border-radius: 16px;
+  padding: 12px 14px;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.rp-turn-row.role-A .rp-bubble {
+  border-bottom-left-radius: 4px;
+}
+
+.rp-turn-row.role-B .rp-bubble {
+  border-bottom-right-radius: 4px;
+  background: #f8fbff;
+}
+
+.rp-turn-row.active-turn .rp-bubble {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
+}
+
+.rp-turn-row.passed-turn .rp-bubble {
+  border-color: #86efac;
+  background: #f0fdf4;
+}
+
+.rp-speaker-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.rp-speaker-name {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--primary);
+  text-transform: uppercase;
+}
+
+.rp-bot-wave {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #16a34a;
+}
+
+.rp-en-line {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-main);
+  line-height: 1.45;
+}
+
+.rp-word-ok {
+  color: #15803d;
+  background: #dcfce7;
+  padding: 1px 4px;
+  border-radius: 5px;
+}
+
+.rp-word-miss {
+  color: #b91c1c;
+  background: #fee2e2;
+  padding: 1px 4px;
+  border-radius: 5px;
+}
+
+.rp-blank-word {
+  display: inline-block;
+  min-width: 44px;
+  border-bottom: 2px dashed var(--primary);
+  color: var(--primary);
+  text-align: center;
+  font-weight: 800;
+}
+
+.rp-ipa-line {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.rp-vi-line {
+  font-size: 0.88rem;
+  color: #475569;
+  margin-top: 4px;
+  padding-top: 4px;
+  border-top: 1px dashed #e2e8f0;
+}
+
+.rp-controls-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.rp-mic-feedback {
+  margin-top: 8px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #f8fafc;
 }

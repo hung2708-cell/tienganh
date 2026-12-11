@@ -1642,3 +1642,49 @@ window.ENGLISH_DATA[3].advanced.units.push(
     ]
   }
 );
+
+// Role-play Dialogues for Units 1-3 (Global Success Grade 3)
+(function () {
+  const dlgMap = {
+    unit1: [
+      {
+        title: "Hội thoại 1: Chào hỏi buổi sáng",
+        turns: [
+          { speaker: "Mai", role: "A", en: "Hello, Ben. How are you?", vi: "Chào Ben. Bạn có khỏe không?", ipa: "/həˈləʊ ben haʊ ɑːr juː/" },
+          { speaker: "Ben", role: "B", en: "Hi, Mai. I am fine, thank you. And you?", vi: "Chào Mai. Mình khỏe, cảm ơn bạn. Còn bạn?", ipa: "/haɪ maɪ aɪ æm faɪn θæŋk juː ænd juː/" },
+          { speaker: "Mai", role: "A", en: "I am great! Nice to meet you.", vi: "Mình rất khỏe! Rất vui được gặp bạn.", ipa: "/aɪ æm ɡreɪt naɪs tuː miːt juː/" },
+          { speaker: "Ben", role: "B", en: "Nice to meet you too!", vi: "Mình cũng rất vui được gặp bạn!", ipa: "/naɪs tuː miːt juː tuː/" }
+        ]
+      }
+    ],
+    unit2: [
+      {
+        title: "Hội thoại 1: Hỏi tên và tuổi",
+        turns: [
+          { speaker: "Nam", role: "A", en: "What is your name?", vi: "Tên của bạn là gì?", ipa: "/wɒt ɪz jɔːr neɪm/" },
+          { speaker: "Lucy", role: "B", en: "My name is Lucy. How old are you?", vi: "Tên mình là Lucy. Bạn bao nhiêu tuổi?", ipa: "/maɪ neɪm ɪz ˈluːsi haʊ əʊld ɑːr juː/" },
+          { speaker: "Nam", role: "A", en: "I am eight years old.", vi: "Mình tám tuổi.", ipa: "/aɪ æm eɪt jɪərz əʊld/" },
+          { speaker: "Lucy", role: "B", en: "I am eight years old too!", vi: "Mình cũng tám tuổi!", ipa: "/aɪ æm eɪt jɪərz əʊld tuː/" }
+        ]
+      }
+    ],
+    unit3: [
+      {
+        title: "Hội thoại 1: Giới thiệu bạn bè",
+        turns: [
+          { speaker: "Minh", role: "A", en: "Who is that?", vi: "Kia là ai thế?", ipa: "/huː ɪz ðæt/" },
+          { speaker: "Mai", role: "B", en: "That is my friend, Linh.", vi: "Đó là bạn của mình, Linh.", ipa: "/ðæt ɪz maɪ frend lɪŋ/" },
+          { speaker: "Minh", role: "A", en: "Is this Mary?", vi: "Đây có phải là Mary không?", ipa: "/ɪz ðɪs ˈmeəri/" },
+          { speaker: "Mai", role: "B", en: "No, it is not. It is Lucy.", vi: "Không phải đâu. Đó là Lucy.", ipa: "/nəʊ ɪt ɪz nɒt ɪt ɪz ˈluːsi/" }
+        ]
+      }
+    ]
+  };
+  const g3 = window.ENGLISH_DATA && window.ENGLISH_DATA[3];
+  if (!g3) return;
+  ["global", "advanced"].forEach((m) => {
+    if (g3[m] && Array.isArray(g3[m].units)) {
+      g3[m].units.forEach((u) => { if (dlgMap[u.id]) u.dialogues = dlgMap[u.id]; });
+    }
+  });
+})();

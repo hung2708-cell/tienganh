@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3b82f6" />
+      <stop offset="100%" stop-color="#1d4ed8" />
+    </linearGradient>
+    <linearGradient id="starGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fde047" />
+      <stop offset="100%" stop-color="#f59e0b" />
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded Blue Background -->
+  <rect x="0" y="0" width="512" height="512" rx="112" ry="112" fill="url(#bgGrad)" />
+
+  <!-- Subtle Glow Circle -->
+  <circle cx="256" cy="256" r="196" fill="#ffffff" fill-opacity="0.08" />
+
+  <!-- Open Book -->
+  <path d="M96 190 C96 172, 110 162, 128 164 L244 182 L244 374 L122 354 C106 351, 96 340, 96 324 Z" fill="#ffffff" />
+  <path d="M416 190 C416 172, 402 162, 384 164 L268 182 L268 374 L390 354 C406 351, 416 340, 416 324 Z" fill="#eff6ff" />
+  <!-- Book Spine -->
+  <rect x="244" y="182" width="24" height="192" rx="6" fill="#bfdbfe" />
+
+  <!-- Book Page Lines -->
+  <line x1="128" y1="216" x2="216" y2="228" stroke="#93c5fd" stroke-width="10" stroke-linecap="round" />
+  <line x1="128" y1="252" x2="216" y2="264" stroke="#93c5fd" stroke-width="10" stroke-linecap="round" />
+  <line x1="128" y1="288" x2="200" y2="298" stroke="#93c5fd" stroke-width="10" stroke-linecap="round" />
+
+  <!-- Bold EN Badge on Right Page -->
+  <rect x="288" y="218" width="106" height="74" rx="18" fill="#2563eb" />
+  <text x="341" y="272" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="48" font-weight="900" fill="#ffffff">EN</text>
+
+  <!-- Golden Star at Top -->
+  <polygon points="256,58 275,104 324,108 286,140 298,188 256,162 214,188 226,140 188,108 237,104" fill="url(#starGrad)" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" />
+
+  <!-- Bottom 1-9 Pill -->
+  <rect x="176" y="400" width="160" height="48" rx="24" fill="#ffffff" fill-opacity="0.95" />
+  <text x="256" y="434" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="800" fill="#1d4ed8">LỚP 1–9</text>
+</svg>

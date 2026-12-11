@@ -1051,3 +1051,49 @@ window.ENGLISH_DATA[7].advanced.units.push(
     ]
   }
 );
+
+// Role-play Dialogues for Units 1-3 (Global Success Grade 7)
+(function () {
+  const dlgMap = {
+    unit1: [
+      {
+        title: "Hội thoại 1: Sở thích của chúng ta",
+        turns: [
+          { speaker: "Trang", role: "A", en: "What is your hobby, Ann?", vi: "Sở thích của bạn là gì thế, Ann?", ipa: "/wɒt ɪz jɔːr ˈhɒbi æn/" },
+          { speaker: "Ann", role: "B", en: "I love building dollhouses and collecting teddy bears.", vi: "Mình thích làm nhà búp bê và sưu tầm gấu bông.", ipa: "/aɪ lʌv ˈbɪldɪŋ ˈdɒlhaʊzɪz ænd kəˈlektɪŋ ˈtedi beərz/" },
+          { speaker: "Trang", role: "A", en: "That sounds creative! I enjoy gardening with my mum.", vi: "Nghe sáng tạo thật đấy! Mình thì thích làm vườn cùng mẹ.", ipa: "/ðæt saʊndz kriˈeɪtɪv aɪ ɪnˈdʒɔɪ ˈɡɑːdnɪŋ wɪð maɪ mʌm/" },
+          { speaker: "Ann", role: "B", en: "Gardening is great! It helps us relax outdoors.", vi: "Làm vườn tuyệt lắm! Nó giúp chúng ta thư giãn ngoài trời.", ipa: "/ˈɡɑːdnɪŋ ɪz ɡreɪt ɪt helps ʌs rɪˈlæks ˌaʊtˈdɔːrz/" }
+        ]
+      }
+    ],
+    unit2: [
+      {
+        title: "Hội thoại 1: Sống khỏe mỗi ngày",
+        turns: [
+          { speaker: "Mi", role: "A", en: "You look energetic today, Mark! What is your secret?", vi: "Hôm nay trông bạn tràn đầy năng lượng thế Mark! Bí quyết là gì vậy?", ipa: "/juː lʊk ˌenəˈdʒetɪk təˈdeɪ mɑːk wɒt ɪz jɔːr ˈsiːkrət/" },
+          { speaker: "Mark", role: "B", en: "I eat more vegetables, drink enough water, and cycle every morning.", vi: "Mình ăn nhiều rau, uống đủ nước và đạp xe mỗi sáng.", ipa: "/aɪ iːt mɔːr ˈvedʒtəblz drɪŋk ɪˈnʌf ˈwɔːtər ænd ˈsaɪkl ˈevri ˈmɔːnɪŋ/" },
+          { speaker: "Mi", role: "A", en: "Do you stay up late?", vi: "Bạn có thức khuya không?", ipa: "/duː juː steɪ ʌp leɪt/" },
+          { speaker: "Mark", role: "B", en: "Never! Sleeping eight hours helps us avoid tiredness.", vi: "Không bao giờ! Ngủ đủ tám tiếng giúp tránh mệt mỏi.", ipa: "/ˈnevər ˈsliːpɪŋ eɪt ˈaʊərz helps ʌs əˈvɔɪd ˈtaɪədnəs/" }
+        ]
+      }
+    ],
+    unit3: [
+      {
+        title: "Hội thoại 1: Hoạt động cộng đồng",
+        turns: [
+          { speaker: "Minh", role: "A", en: "What did your club do last Sunday?", vi: "Chủ nhật tuần trước câu lạc bộ của bạn đã làm gì?", ipa: "/wɒt dɪd jɔːr klʌb duː lɑːst ˈsʌndeɪ/" },
+          { speaker: "Tom", role: "B", en: "We planted trees in the park and picked up litter.", vi: "Chúng mình trồng cây ở công viên và nhặt rác.", ipa: "/wiː ˈplɑːntɪd triːz ɪn ðə pɑːk ænd pɪkt ʌp ˈlɪtər/" },
+          { speaker: "Minh", role: "A", en: "Awesome! Did you also donate books to rural children?", vi: "Tuyệt vời! Các bạn có quyên góp sách cho trẻ em vùng cao không?", ipa: "/ˈɔːsəm dɪd juː ˈɔːlsəʊ dəʊˈneɪt bʊks tuː ˈrʊərəl ˈtʃɪldrən/" },
+          { speaker: "Tom", role: "B", en: "Yes, we collected over two hundred old textbooks.", vi: "Có chứ, chúng mình đã quyên góp hơn hai trăm cuốn sách giáo khoa cũ.", ipa: "/jes wiː kəˈlektɪd ˈəʊvər tuː ˈhʌndrəd əʊld ˈtekstbʊks/" }
+        ]
+      }
+    ]
+  };
+  const g7 = window.ENGLISH_DATA && window.ENGLISH_DATA[7];
+  if (!g7) return;
+  ["global", "advanced"].forEach((m) => {
+    if (g7[m] && Array.isArray(g7[m].units)) {
+      g7[m].units.forEach((u) => { if (dlgMap[u.id]) u.dialogues = dlgMap[u.id]; });
+    }
+  });
+})();

@@ -1340,3 +1340,49 @@ window.ENGLISH_DATA[1].advanced.units.push(
     ]
   }
 );
+
+// Role-play Dialogues for Units 1-3 (Global Success Grade 1)
+(function () {
+  const dlgMap = {
+    unit1: [
+      {
+        title: "Hội thoại 1: Làm quen ở sân trường",
+        turns: [
+          { speaker: "Ba", role: "A", en: "Hi! I am Ba.", vi: "Chào bạn! Mình là Ba.", ipa: "/haɪ aɪ æm bɑː/" },
+          { speaker: "Bill", role: "B", en: "Hello, Ba. I am Bill.", vi: "Chào Ba. Mình là Bill.", ipa: "/həˈləʊ bɑː aɪ æm bɪl/" },
+          { speaker: "Ba", role: "A", en: "Look! A ball and a bike!", vi: "Nhìn kìa! Một quả bóng và một chiếc xe đạp!", ipa: "/lʊk ə bɔːl ænd ə baɪk/" },
+          { speaker: "Bill", role: "B", en: "Let us play with the ball!", vi: "Chúng mình cùng chơi bóng nhé!", ipa: "/lets pleɪ wɪð ðə bɔːl/" }
+        ]
+      }
+    ],
+    unit2: [
+      {
+        title: "Hội thoại 1: Trong phòng ăn",
+        turns: [
+          { speaker: "Mai", role: "A", en: "What is on the table?", vi: "Có gì trên bàn thế?", ipa: "/wɒt ɪz ɒn ðə ˈteɪbl/" },
+          { speaker: "Nam", role: "B", en: "It is a birthday cake.", vi: "Đó là một chiếc bánh sinh nhật.", ipa: "/ɪt ɪz ə ˈbɜːθdeɪ keɪk/" },
+          { speaker: "Mai", role: "A", en: "I like cake and milk.", vi: "Mình thích bánh ngọt và sữa.", ipa: "/aɪ laɪk keɪk ænd mɪlk/" },
+          { speaker: "Nam", role: "B", en: "Me too! They are yummy.", vi: "Mình cũng vậy! Ngon lắm.", ipa: "/miː tuː ðeɪ ɑːr ˈjʌmi/" }
+        ]
+      }
+    ],
+    unit3: [
+      {
+        title: "Hội thoại 1: Ở chợ phố",
+        turns: [
+          { speaker: "Lucy", role: "A", en: "Look at the apples!", vi: "Hãy nhìn những quả táo kìa!", ipa: "/lʊk æt ði ˈæplz/" },
+          { speaker: "Ben", role: "B", en: "They are red and big.", vi: "Chúng màu đỏ và to nữa.", ipa: "/ðeɪ ɑːr red ænd bɪɡ/" },
+          { speaker: "Lucy", role: "A", en: "I have a bag.", vi: "Mình có một chiếc túi.", ipa: "/aɪ hæv ə bæɡ/" },
+          { speaker: "Ben", role: "B", en: "Great! Put the apples in the bag.", vi: "Tuyệt! Hãy bỏ táo vào túi nhé.", ipa: "/ɡreɪt pʊt ði ˈæplz ɪn ðə bæɡ/" }
+        ]
+      }
+    ]
+  };
+  const g1 = window.ENGLISH_DATA && window.ENGLISH_DATA[1];
+  if (!g1) return;
+  ["global", "advanced"].forEach((m) => {
+    if (g1[m] && Array.isArray(g1[m].units)) {
+      g1[m].units.forEach((u) => { if (dlgMap[u.id]) u.dialogues = dlgMap[u.id]; });
+    }
+  });
+})();

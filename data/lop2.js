@@ -1349,3 +1349,49 @@ window.ENGLISH_DATA[2].advanced.units.push(
     ]
   }
 );
+
+// Role-play Dialogues for Units 1-3 (Global Success Grade 2)
+(function () {
+  const dlgMap = {
+    unit1: [
+      {
+        title: "Hội thoại 1: Tiệc sinh nhật",
+        turns: [
+          { speaker: "Mai", role: "A", en: "Happy birthday, Nam!", vi: "Chúc mừng sinh nhật Nam!", ipa: "/ˈhæpi ˈbɜːθdeɪ næm/" },
+          { speaker: "Nam", role: "B", en: "Thank you, Mai. Please have some popcorn.", vi: "Cảm ơn Mai. Mời bạn ăn bỏng ngô nhé.", ipa: "/θæŋk juː maɪ pliːz hæv sʌm ˈpɒpkɔːn/" },
+          { speaker: "Mai", role: "A", en: "The pizza and pasta are delicious!", vi: "Pizza và mì Ý ngon quá!", ipa: "/ðə ˈpiːtsə ænd ˈpæstə ɑːr dɪˈlɪʃəs/" },
+          { speaker: "Nam", role: "B", en: "I am so happy today!", vi: "Hôm nay mình vui quá!", ipa: "/aɪ æm səʊ ˈhæpi təˈdeɪ/" }
+        ]
+      }
+    ],
+    unit2: [
+      {
+        title: "Hội thoại 1: Ở sân sau",
+        turns: [
+          { speaker: "Lucy", role: "A", en: "Look at the kite in the sky!", vi: "Nhìn con diều trên bầu trời kìa!", ipa: "/lʊk æt ðə kaɪt ɪn ðə skaɪ/" },
+          { speaker: "Ben", role: "B", en: "He is flying a kite.", vi: "Bạn ấy đang thả diều đấy.", ipa: "/hiː ɪz ˈflaɪɪŋ ə kaɪt/" },
+          { speaker: "Lucy", role: "A", en: "Is she riding a bike?", vi: "Bạn nữ kia đang đạp xe phải không?", ipa: "/ɪz ʃiː ˈraɪdɪŋ ə baɪk/" },
+          { speaker: "Ben", role: "B", en: "Yes, she is. She can ride fast!", vi: "Đúng rồi. Bạn ấy đạp xe nhanh lắm!", ipa: "/jes ʃiː ɪz ʃiː kæn raɪd fɑːst/" }
+        ]
+      }
+    ],
+    unit3: [
+      {
+        title: "Hội thoại 1: Ở bờ biển",
+        turns: [
+          { speaker: "Minh", role: "A", en: "Look at the sea! It is so blue.", vi: "Nhìn biển kìa! Nước xanh quá.", ipa: "/lʊk æt ðə siː ɪt ɪz səʊ bluː/" },
+          { speaker: "Lan", role: "B", en: "I can see a big sail.", vi: "Mình thấy một cánh buồm lớn.", ipa: "/aɪ kæn siː ə bɪɡ seɪl/" },
+          { speaker: "Minh", role: "A", en: "Let us walk on the sand.", vi: "Chúng mình cùng đi dạo trên cát nhé.", ipa: "/lets wɔːk ɒn ðə sænd/" },
+          { speaker: "Lan", role: "B", en: "Good idea! The sun is shining.", vi: "Ý hay đấy! Trời đang nắng đẹp.", ipa: "/ɡʊd aɪˈdɪə ðə sʌn ɪz ˈʃaɪnɪŋ/" }
+        ]
+      }
+    ]
+  };
+  const g2 = window.ENGLISH_DATA && window.ENGLISH_DATA[2];
+  if (!g2) return;
+  ["global", "advanced"].forEach((m) => {
+    if (g2[m] && Array.isArray(g2[m].units)) {
+      g2[m].units.forEach((u) => { if (dlgMap[u.id]) u.dialogues = dlgMap[u.id]; });
+    }
+  });
+})();

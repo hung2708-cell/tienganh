@@ -1631,3 +1631,49 @@ window.ENGLISH_DATA[4].advanced.units.push(
     ]
   }
 );
+
+// Role-play Dialogues for Units 1-3 (Global Success Grade 4)
+(function () {
+  const dlgMap = {
+    unit1: [
+      {
+        title: "Hội thoại 1: Bạn bè đến từ đâu?",
+        turns: [
+          { speaker: "Mai", role: "A", en: "Hi, I am Mai. Where are you from?", vi: "Chào bạn, mình là Mai. Bạn đến từ đâu?", ipa: "/haɪ aɪ æm maɪ weər ɑːr juː frɒm/" },
+          { speaker: "Lucy", role: "B", en: "Hello, Mai. I am from Britain.", vi: "Chào Mai. Mình đến từ nước Anh.", ipa: "/həˈləʊ maɪ aɪ æm frɒm ˈbrɪtn/" },
+          { speaker: "Mai", role: "A", en: "Where is Ben from?", vi: "Ben đến từ đâu thế?", ipa: "/weər ɪz ben frɒm/" },
+          { speaker: "Lucy", role: "B", en: "He is from Australia.", vi: "Bạn ấy đến từ nước Úc.", ipa: "/hiː ɪz frɒm ɒˈstreɪliə/" }
+        ]
+      }
+    ],
+    unit2: [
+      {
+        title: "Hội thoại 1: Thời gian và thói quen hằng ngày",
+        turns: [
+          { speaker: "Nam", role: "A", en: "What time is it, Minh?", vi: "Mấy giờ rồi Minh ơi?", ipa: "/wɒt taɪm ɪz ɪt mɪŋ/" },
+          { speaker: "Minh", role: "B", en: "It is six thirty. Time to get up!", vi: "Sáu giờ rưỡi rồi. Đến giờ thức dậy rồi!", ipa: "/ɪt ɪz sɪks ˈθɜːti taɪm tuː ɡet ʌp/" },
+          { speaker: "Nam", role: "A", en: "What time do you go to school?", vi: "Bạn đi học lúc mấy giờ?", ipa: "/wɒt taɪm duː juː ɡəʊ tuː skuːl/" },
+          { speaker: "Minh", role: "B", en: "I go to school at seven o'clock.", vi: "Mình đi học lúc bảy giờ đúng.", ipa: "/aɪ ɡəʊ tuː skuːl æt ˈsevn əˈklɒk/" }
+        ]
+      }
+    ],
+    unit3: [
+      {
+        title: "Hội thoại 1: Các ngày trong tuần",
+        turns: [
+          { speaker: "Linh", role: "A", en: "What day is it today?", vi: "Hôm nay là thứ mấy?", ipa: "/wɒt deɪ ɪz ɪt təˈdeɪ/" },
+          { speaker: "Ben", role: "B", en: "It is Friday!", vi: "Hôm nay là thứ Sáu!", ipa: "/ɪt ɪz ˈfraɪdeɪ/" },
+          { speaker: "Linh", role: "A", en: "What do you do on Sundays?", vi: "Bạn làm gì vào các ngày Chủ nhật?", ipa: "/wɒt duː juː duː ɒn ˈsʌndeɪz/" },
+          { speaker: "Ben", role: "B", en: "I do housework and listen to music.", vi: "Mình làm việc nhà và nghe nhạc.", ipa: "/aɪ duː ˈhaʊswɜːk ænd ˈlɪsn tuː ˈmjuːzɪk/" }
+        ]
+      }
+    ]
+  };
+  const g4 = window.ENGLISH_DATA && window.ENGLISH_DATA[4];
+  if (!g4) return;
+  ["global", "advanced"].forEach((m) => {
+    if (g4[m] && Array.isArray(g4[m].units)) {
+      g4[m].units.forEach((u) => { if (dlgMap[u.id]) u.dialogues = dlgMap[u.id]; });
+    }
+  });
+})();

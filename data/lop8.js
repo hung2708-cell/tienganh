@@ -1050,3 +1050,49 @@ window.ENGLISH_DATA[8].advanced.units.push(
     ]
   }
 );
+
+// Role-play Dialogues for Units 1-3 (Global Success Grade 8)
+(function () {
+  const dlgMap = {
+    unit1: [
+      {
+        title: "Hội thoại 1: Thời gian rảnh rỗi",
+        turns: [
+          { speaker: "Tom", role: "A", en: "What do you like doing in your free time, Trang?", vi: "Bạn thích làm gì vào thời gian rảnh thế Trang?", ipa: "/wɒt duː juː laɪk ˈduːɪŋ ɪn jɔːr friː taɪm træŋ/" },
+          { speaker: "Trang", role: "B", en: "I am keen on doing DIY and folding origami.", vi: "Mình rất thích tự làm đồ thủ công và gấp giấy origami.", ipa: "/aɪ æm kiːn ɒn ˈduːɪŋ diː aɪ waɪ ænd ˈfəʊldɪŋ ˌɒrɪˈɡɑːmi/" },
+          { speaker: "Tom", role: "A", en: "How about hanging out with friends?", vi: "Thế còn đi chơi cùng bạn bè thì sao?", ipa: "/haʊ əˈbaʊt ˈhæŋɪŋ aʊt wɪð frendz/" },
+          { speaker: "Trang", role: "B", en: "I love it too! We often go cycling around the lake on weekends.", vi: "Mình cũng thích lắm! Cuối tuần bọn mình hay đạp xe quanh hồ.", ipa: "/aɪ lʌv ɪt tuː wiː ˈɒfn ɡəʊ ˈsaɪklɪŋ əˈraʊnd ðə leɪk ɒn ˈwiːkendz/" }
+        ]
+      }
+    ],
+    unit2: [
+      {
+        title: "Hội thoại 1: Cuộc sống ở nông thôn",
+        turns: [
+          { speaker: "Mai", role: "A", en: "Have you ever visited the countryside during harvest time?", vi: "Bạn đã bao giờ về thăm nông thôn vào mùa gặt chưa?", ipa: "/hæv juː ˈevər ˈvɪzɪtɪd ðə ˈkʌntrisaɪd ˈdjʊərɪŋ ˈhɑːvɪst taɪm/" },
+          { speaker: "Nick", role: "B", en: "Yes! People there are hospitable and the air is much fresher.", vi: "Rồi! Người dân ở đó rất hiếu khách và không khí trong lành hơn nhiều.", ipa: "/jes ˈpiːpl ðeər ɑːr ˈhɒspɪtəbl ænd ði eər ɪz mʌtʃ ˈfreʃər/" },
+          { speaker: "Mai", role: "A", en: "What did you enjoy most there?", vi: "Bạn thích điều gì nhất ở đó?", ipa: "/wɒt dɪd juː ɪnˈdʒɔɪ məʊst ðeər/" },
+          { speaker: "Nick", role: "B", en: "Flying kites over the golden paddy fields was unforgettable!", vi: "Thả diều trên những cánh đồng lúa chín vàng thật khó quên!", ipa: "/ˈflaɪɪŋ kaɪts ˈəʊvər ðə ˈɡəʊldən ˈpædi fiːldz wɒz ˌʌnfəˈɡetəbl/" }
+        ]
+      }
+    ],
+    unit3: [
+      {
+        title: "Hội thoại 1: Áp lực tuổi teen",
+        turns: [
+          { speaker: "Minh", role: "A", en: "You seem stressed lately, Ann. Is everything okay?", vi: "Gần đây trông bạn hơi căng thẳng, Ann. Mọi chuyện ổn chứ?", ipa: "/juː siːm strest ˈleɪtli æn ɪz ˈevriθɪŋ əʊˈkeɪ/" },
+          { speaker: "Ann", role: "B", en: "I have too much schoolwork and an upcoming maths test.", vi: "Mình có nhiều bài tập quá và sắp có bài kiểm tra Toán.", ipa: "/aɪ hæv tuː mʌtʃ ˈskuːlwɜːk ænd ən ˈʌpkʌmɪŋ mæθs test/" },
+          { speaker: "Minh", role: "A", en: "Try making a weekly schedule and taking short breaks.", vi: "Hãy thử lập thời gian biểu tuần và nghỉ giải lao ngắn nhé.", ipa: "/traɪ ˈmeɪkɪŋ ə ˈwiːkli ˈʃedjuːl ænd ˈteɪkɪŋ ʃɔːt breɪks/" },
+          { speaker: "Ann", role: "B", en: "Thanks, Minh! Talking to you makes me feel much calmer.", vi: "Cảm ơn Minh! Nói chuyện với bạn giúp mình bình tĩnh hơn nhiều.", ipa: "/θæŋks mɪŋ ˈtɔːkɪŋ tuː juː meɪks miː fiːl mʌtʃ ˈkɑːmər/" }
+        ]
+      }
+    ]
+  };
+  const g8 = window.ENGLISH_DATA && window.ENGLISH_DATA[8];
+  if (!g8) return;
+  ["global", "advanced"].forEach((m) => {
+    if (g8[m] && Array.isArray(g8[m].units)) {
+      g8[m].units.forEach((u) => { if (dlgMap[u.id]) u.dialogues = dlgMap[u.id]; });
+    }
+  });
+})();

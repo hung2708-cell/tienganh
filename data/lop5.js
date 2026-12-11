@@ -1636,3 +1636,49 @@ window.ENGLISH_DATA[5].advanced.units.push(
     ]
   }
 );
+
+// Role-play Dialogues for Units 1-3 (Global Success Grade 5)
+(function () {
+  const dlgMap = {
+    unit1: [
+      {
+        title: "Hội thoại 1: Giới thiệu bản thân",
+        turns: [
+          { speaker: "Mai", role: "A", en: "Can you tell me about yourself, Ben?", vi: "Bạn kể cho mình nghe về bản thân bạn được không, Ben?", ipa: "/kæn juː tel miː əˈbaʊt jɔːˈself ben/" },
+          { speaker: "Ben", role: "B", en: "Sure! I live in the city and I am in Class 5A.", vi: "Chắc chắn rồi! Mình sống ở thành phố và học lớp 5A.", ipa: "/ʃʊər aɪ lɪv ɪn ðə ˈsɪti ænd aɪ æm ɪn klɑːs faɪv eɪ/" },
+          { speaker: "Mai", role: "A", en: "What is your favourite animal?", vi: "Con vật yêu thích của bạn là gì?", ipa: "/wɒt ɪz jɔːr ˈfeɪvərɪt ˈænɪml/" },
+          { speaker: "Ben", role: "B", en: "It is a dolphin. Dolphins are smart!", vi: "Là cá heo. Cá heo rất thông minh!", ipa: "/ɪt ɪz ə ˈdɒlfɪn ˈdɒlfɪnz ɑːr smɑːt/" }
+        ]
+      }
+    ],
+    unit2: [
+      {
+        title: "Hội thoại 1: Ngôi nhà của chúng ta",
+        turns: [
+          { speaker: "Nam", role: "A", en: "Do you live in a house or a flat?", vi: "Bạn sống trong nhà riêng hay căn hộ chung cư?", ipa: "/duː juː lɪv ɪn ə haʊs ɔːr ə flæt/" },
+          { speaker: "Lucy", role: "B", en: "I live in a flat on Le Loi Street.", vi: "Mình sống trong một căn hộ trên đường Lê Lợi.", ipa: "/aɪ lɪv ɪn ə flæt ɒn leɪ lɔɪ striːt/" },
+          { speaker: "Nam", role: "A", en: "What is your address?", vi: "Địa chỉ nhà bạn là gì?", ipa: "/wɒt ɪz jɔːr əˈdres/" },
+          { speaker: "Lucy", role: "B", en: "It is sixty-five Le Loi Street.", vi: "Là số 65 đường Lê Lợi.", ipa: "/ɪt ɪz ˈsɪksti faɪv leɪ lɔɪ striːt/" }
+        ]
+      }
+    ],
+    unit3: [
+      {
+        title: "Hội thoại 1: Những người bạn nước ngoài",
+        turns: [
+          { speaker: "Minh", role: "A", en: "What nationality is he?", vi: "Cậu ấy mang quốc tịch gì thế?", ipa: "/wɒt ˌnæʃəˈnæləti ɪz hiː/" },
+          { speaker: "Mai", role: "B", en: "He is Japanese. He is very friendly.", vi: "Cậu ấy là người Nhật Bản. Cậu ấy rất thân thiện.", ipa: "/hiː ɪz ˌdʒæpəˈniːz hiː ɪz ˈveri ˈfrendli/" },
+          { speaker: "Minh", role: "A", en: "What is he like?", vi: "Tính cách cậu ấy như thế nào?", ipa: "/wɒt ɪz hiː laɪk/" },
+          { speaker: "Mai", role: "B", en: "He is helpful and clever.", vi: "Cậu ấy hay giúp đỡ mọi người và thông minh.", ipa: "/hiː ɪz ˈhelpfl ænd ˈklevər/" }
+        ]
+      }
+    ]
+  };
+  const g5 = window.ENGLISH_DATA && window.ENGLISH_DATA[5];
+  if (!g5) return;
+  ["global", "advanced"].forEach((m) => {
+    if (g5[m] && Array.isArray(g5[m].units)) {
+      g5[m].units.forEach((u) => { if (dlgMap[u.id]) u.dialogues = dlgMap[u.id]; });
+    }
+  });
+})();

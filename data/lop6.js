@@ -1056,3 +1056,50 @@ window.ENGLISH_DATA[6].advanced.units.push(
     ]
   }
 );
+
+// Role-play Dialogues for Units 1-3 (Global Success Grade 6)
+(function () {
+  const dlgMap = {
+    unit1: [
+      {
+        title: "Hội thoại 1: Ngày đầu ở trường mới",
+        turns: [
+          { speaker: "Phong", role: "A", en: "Hi, Vy. Are you ready for the new school year?", vi: "Chào Vy. Bạn đã sẵn sàng cho năm học mới chưa?", ipa: "/haɪ viː ɑːr juː ˈredi fɔːr ðə njuː skuːl jɪər/" },
+          { speaker: "Vy", role: "B", en: "Yes, I am so excited! I have new books and a smart uniform.", vi: "Rồi, mình hào hứng lắm! Mình có sách mới và đồng phục đẹp.", ipa: "/jes aɪ æm səʊ ɪkˈsaɪtɪd aɪ hæv njuː bʊks ænd ə smɑːt ˈjuːnɪfɔːm/" },
+          { speaker: "Phong", role: "A", en: "Look! Who is that girl with Duy?", vi: "Nhìn kìa! Bạn nữ đi cùng Duy là ai thế?", ipa: "/lʊk huː ɪz ðæt ɡɜːl wɪð zuːi/" },
+          { speaker: "Vy", role: "B", en: "That is our new classmate, Mi. Let us say hello!", vi: "Đó là bạn cùng lớp mới của chúng ta, Mi. Cùng ra chào bạn ấy đi!", ipa: "/ðæt ɪz ˈaʊər njuː ˈklɑːsmeɪt miː lets seɪ həˈləʊ/" },
+          { speaker: "Phong", role: "A", en: "Great! We can show her around the school.", vi: "Tuyệt! Chúng mình có thể dẫn bạn ấy đi tham quan trường.", ipa: "/ɡreɪt wiː kæn ʃəʊ hɜːr əˈraʊnd ðə skuːl/" }
+        ]
+      }
+    ],
+    unit2: [
+      {
+        title: "Hội thoại 1: Ngôi nhà của Mi",
+        turns: [
+          { speaker: "Nick", role: "A", en: "Wow, your house is lovely, Mi! Where do you live?", vi: "Ồ, nhà bạn dễ thương quá Mi ơi! Bạn sống ở đâu thế?", ipa: "/waʊ jɔːr haʊs ɪz ˈlʌvli miː weər duː juː lɪv/" },
+          { speaker: "Mi", role: "B", en: "I live in a town house with my parents and my brother.", vi: "Mình sống trong một căn nhà phố cùng bố mẹ và anh trai.", ipa: "/aɪ lɪv ɪn ə taʊn haʊs wɪð maɪ ˈpeərənts ænd maɪ ˈbrʌðər/" },
+          { speaker: "Nick", role: "A", en: "How many rooms are there in your house?", vi: "Nhà bạn có bao nhiêu phòng?", ipa: "/haʊ ˈmeni ruːmz ɑːr ðeər ɪn jɔːr haʊs/" },
+          { speaker: "Mi", role: "B", en: "There are six rooms, including a big living room and a kitchen.", vi: "Có sáu phòng, gồm một phòng khách lớn và một nhà bếp.", ipa: "/ðeər ɑːr sɪks ruːmz ɪnˈkluːdɪŋ ə bɪɡ ˈlɪvɪŋ ruːm ænd ə ˈkɪtʃɪn/" }
+        ]
+      }
+    ],
+    unit3: [
+      {
+        title: "Hội thoại 1: Miêu tả bạn thân",
+        turns: [
+          { speaker: "Chau", role: "A", en: "Can you pass me the biscuits, please?", vi: "Bạn đưa giúp mình gói bánh quy nhé?", ipa: "/kæn juː pɑːs miː ðə ˈbɪskɪts pliːz/" },
+          { speaker: "Phuc", role: "B", en: "Here you are! Look, Mai and Minh are coming.", vi: "Của bạn đây! Nhìn kìa, Mai và Minh đang tới.", ipa: "/hɪər juː ɑːr lʊk maɪ ænd mɪŋ ɑːr ˈkʌmɪŋ/" },
+          { speaker: "Chau", role: "A", en: "What is Mai like?", vi: "Tính cách của Mai thế nào?", ipa: "/wɒt ɪz maɪ laɪk/" },
+          { speaker: "Phuc", role: "B", en: "She is kind, creative, and always helps her friends.", vi: "Bạn ấy tốt bụng, sáng tạo và luôn giúp đỡ bạn bè.", ipa: "/ʃiː ɪz kaɪnd kriˈeɪtɪv ænd ˈɔːlweɪz helps hɜːr frendz/" }
+        ]
+      }
+    ]
+  };
+  const g6 = window.ENGLISH_DATA && window.ENGLISH_DATA[6];
+  if (!g6) return;
+  ["global", "advanced"].forEach((m) => {
+    if (g6[m] && Array.isArray(g6[m].units)) {
+      g6[m].units.forEach((u) => { if (dlgMap[u.id]) u.dialogues = dlgMap[u.id]; });
+    }
+  });
+})();

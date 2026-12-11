@@ -9,7 +9,8 @@
     SRS: "eng19_srs_v1",
     MATCH_BEST: "eng19_match_best_v1",
     SPEECH_RATE: "eng19_speech_rate_v1",
-    REWARDS: "eng19_rewards_v1"
+    REWARDS: "eng19_rewards_v1",
+    ROLEPLAY: "eng19_roleplay_v1"
   };
 
   const DEFAULT_SPEECH_RATE = 0.8;
@@ -53,6 +54,10 @@
     goalCelebrationBanner: document.getElementById("goalCelebrationBanner"),
     closeCelebrationBtn: document.getElementById("closeCelebrationBtn"),
     openStatsBtn: document.getElementById("openStatsBtn"),
+    installAppBtn: document.getElementById("installAppBtn"),
+    iosInstallModal: document.getElementById("iosInstallModal"),
+    closeIosInstallBtn: document.getElementById("closeIosInstallBtn"),
+    closeIosInstallFooterBtn: document.getElementById("closeIosInstallFooterBtn"),
     openRewardShopBtn: document.getElementById("openRewardShopBtn"),
     openExamBtn: document.getElementById("openExamBtn"),
     rewardShopModal: document.getElementById("rewardShopModal"),
@@ -149,8 +154,16 @@
       vocab: document.getElementById("tabVocab"),
       grammar: document.getElementById("tabGrammar"),
       practice: document.getElementById("tabPractice"),
-      match: document.getElementById("tabMatch")
+      match: document.getElementById("tabMatch"),
+      roleplay: document.getElementById("tabRoleplay")
     },
+    roleplaySelect: document.getElementById("roleplaySelect"),
+    rpModeBtns: document.querySelectorAll(".rp-mode-btn"),
+    rpToggleViBtn: document.getElementById("rpToggleViBtn"),
+    rpChallengeBtn: document.getElementById("rpChallengeBtn"),
+    rpRestartBtn: document.getElementById("rpRestartBtn"),
+    roleplayStatusBanner: document.getElementById("roleplayStatusBanner"),
+    roleplayChatArea: document.getElementById("roleplayChatArea"),
 
     speechWarning: document.getElementById("speechWarning"),
     micWarning: document.getElementById("micWarning"),
@@ -220,7 +233,8 @@
     STORAGE_KEYS.MATCH_BEST,
     STORAGE_KEYS.SPEECH_RATE,
     STORAGE_KEYS.STATE,
-    STORAGE_KEYS.REWARDS
+    STORAGE_KEYS.REWARDS,
+    STORAGE_KEYS.ROLEPLAY
   ];
 
   let firebaseAuth = null;
@@ -279,6 +293,7 @@
       speechRate: readJSON(STORAGE_KEYS.SPEECH_RATE, DEFAULT_SPEECH_RATE),
       state: readJSON(STORAGE_KEYS.STATE, null),
       rewards: getRewardsData(),
+      roleplay: readJSON(STORAGE_KEYS.ROLEPLAY, {}),
       updatedAt: Date.now()
     };
   }
@@ -463,6 +478,8 @@
             getRewardsData(),
             cloudData.rewards
           );
+          const localRoleplay = readJSON(STORAGE_KEYS.ROLEPLAY, {});
+          const mergedRoleplay = { ...(cloudData.roleplay || {}), ...localRoleplay };
 
           isApplyingCloudSync = true;
           try {
@@ -472,6 +489,7 @@
             writeJSON(STORAGE_KEYS.SRS, mergedSrs);
             writeJSON(STORAGE_KEYS.MATCH_BEST, mergedMatchBest);
             writeJSON(STORAGE_KEYS.REWARDS, mergedRewards);
+            writeJSON(STORAGE_KEYS.ROLEPLAY, mergedRoleplay);
             if (cloudData.speechRate) {
               writeJSON(STORAGE_KEYS.SPEECH_RATE, cloudData.speechRate);
             }
@@ -584,7 +602,10 @@
 
   function getTotalStars() {
     const map = getProgressMap();
-    return Object.values(map).reduce((sum, rec) => sum + (rec && rec.stars ? rec.stars : 0), 0);
+    const unitStars = Object.values(map).reduce((sum, rec) => sum + (rec && rec.stars ? rec.stars : 0), 0);
+    const rpMap = readJSON(STORAGE_KEYS.ROLEPLAY, {});
+    const rpStars = Object.values(rpMap).reduce((sum, rec) => sum + (rec && rec.stars ? rec.stars : 0), 0);
+    return unitStars + rpStars;
   }
 
   function getDefaultRewardsData() {
@@ -981,6 +1002,7 @@
     renderDictation(unit.vocab || []);
     renderSentenceBuilder(unit.vocab || []);
     renderMatchGame(unit.vocab || []);
+    renderRoleplay(unit);
   }
 
   // Pronunciation Assessment (SpeechRecognition)
@@ -3234,6 +3256,472 @@
     renderRewardShop();
   }
 
+  // Step 5: Chat-style Role-play Conversation
+  const rpState = {
+    dialogueIdx: 0,
+    mode: "listen", // "listen" | "roleA" | "roleB"
+    showVi: true,
+    challenge: false,
+    activeTurn: -1,
+    isRunning: false,
+    turnResults: {}, // { [turnIdx]: { passed, wordsHtml, feedback } }
+    timerId: null
+  };
+
+  function stopRoleplaySession() {
+    rpState.isRunning = false;
+    rpState.activeTurn = -1;
+    if (rpState.timerId) {
+      clearTimeout(rpState.timerId);
+      rpState.timerId = null;
+    }
+    if (activeRecognitionSession) {
+      activeRecognitionSession.abortSilently();
+    }
+    if (typeof window !== "undefined" && "speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+    }
+  }
+
+  function playTingSound() {
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      const ctx = new AudioCtx();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(880, ctx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(1320, ctx.currentTime + 0.14);
+      gain.gain.setValueAtTime(0.18, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.36);
+    } catch (e) {
+      // ignore audio context errors
+    }
+  }
+
+  function speakRoleplayLine(text, onDone) {
+    if (!isSpeechSupported()) {
+      rpState.timerId = setTimeout(() => {
+        if (onDone) onDone();
+      }, 1200);
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = "en-US";
+    utter.rate = getPreferredSpeechRate();
+    const voice = pickEnUSVoice();
+    if (voice) utter.voice = voice;
+
+    let called = false;
+    const finish = () => {
+      if (called) return;
+      called = true;
+      if (onDone) onDone();
+    };
+    utter.onend = finish;
+    utter.onerror = finish;
+    window.speechSynthesis.speak(utter);
+  }
+
+  function scoreRoleplayTurn(targetSentence, spokenText) {
+    const rawWords = String(targetSentence || "").trim().split(/\s+/).filter(Boolean);
+    const spokenWords = cleanSpeechText(spokenText).split(/\s+/).filter(Boolean);
+
+    let matchedCount = 0;
+    const wordsHtml = rawWords
+      .map((raw) => {
+        const cleanW = cleanSpeechText(raw);
+        if (!cleanW) return escapeHtml(raw);
+        const isMatched = spokenWords.some((sw) => {
+          if (sw === cleanW) return true;
+          if (cleanW.length >= 3 && levenshteinDistance(cleanW, sw) <= 1) return true;
+          return false;
+        });
+        if (isMatched) {
+          matchedCount++;
+          return `<span class="rp-word-ok">${escapeHtml(raw)}</span>`;
+        }
+        return `<span class="rp-word-miss">${escapeHtml(raw)}</span>`;
+      })
+      .join(" ");
+
+    const pct = rawWords.length ? Math.round((matchedCount / rawWords.length) * 100) : 0;
+    return {
+      passed: pct >= 70,
+      pct,
+      wordsHtml
+    };
+  }
+
+  function maskChallengeText(sentence) {
+    const tokens = String(sentence || "").trim().split(/\s+/).filter(Boolean);
+    return tokens
+      .map((tok, i) => {
+        const clean = tok.replace(/[^a-zA-Z0-9']/g, "");
+        if (clean.length >= 4 && i % 2 === 1) {
+          const punct = tok.slice(clean.length);
+          return `<span class="rp-blank-word" title="Từ khóa bị che">${clean[0]}___</span>${escapeHtml(punct)}`;
+        }
+        return escapeHtml(tok);
+      })
+      .join(" ");
+  }
+
+  function awardRoleplayStars(unit, dlgIdx) {
+    const key = `${state.grade}_${state.mode}_${unit.id}_dlg_${dlgIdx}`;
+    const rpMap = readJSON(STORAGE_KEYS.ROLEPLAY, {});
+    const isFirstTime = !rpMap[key];
+    if (isFirstTime) {
+      rpMap[key] = { stars: 3, completedAt: Date.now() };
+      writeJSON(STORAGE_KEYS.ROLEPLAY, rpMap);
+      updateHeaderStats();
+    }
+    return isFirstTime;
+  }
+
+  function renderRoleplay(unit) {
+    stopRoleplaySession();
+    if (!els.roleplayChatArea) return;
+
+    const dialogues = unit && Array.isArray(unit.dialogues) ? unit.dialogues : [];
+    if (els.roleplaySelect) {
+      els.roleplaySelect.innerHTML = "";
+      if (dialogues.length > 1) {
+        dialogues.forEach((d, idx) => {
+          const opt = document.createElement("option");
+          opt.value = String(idx);
+          opt.textContent = d.title || `Hội thoại ${idx + 1}`;
+          els.roleplaySelect.appendChild(opt);
+        });
+        rpState.dialogueIdx = Math.min(rpState.dialogueIdx, dialogues.length - 1);
+        els.roleplaySelect.value = String(rpState.dialogueIdx);
+        els.roleplaySelect.classList.remove("hidden");
+      } else {
+        rpState.dialogueIdx = 0;
+        els.roleplaySelect.classList.add("hidden");
+      }
+    }
+
+    if (!dialogues.length) {
+      if (els.roleplayStatusBanner) els.roleplayStatusBanner.classList.add("hidden");
+      els.roleplayChatArea.innerHTML = `
+        <div class="empty-state">
+          <h3>🗣️ Đang cập nhật hội thoại cho bài này</h3>
+          <p>Hiện tại các Unit 1, Unit 2 và Unit 3 của cả 9 lớp đã có sẵn hội thoại đóng vai chuẩn Global Success. Con hãy chọn Unit 1–3 để luyện nói ngay nhé!</p>
+        </div>
+      `;
+      return;
+    }
+
+    rpState.turnResults = {};
+    drawRoleplayChat(unit, dialogues[rpState.dialogueIdx]);
+  }
+
+  function drawRoleplayChat(unit, dlg) {
+    if (!els.roleplayChatArea || !dlg) return;
+    const turns = dlg.turns || [];
+    const studentRole = rpState.mode === "roleA" ? "A" : rpState.mode === "roleB" ? "B" : null;
+
+    if (els.roleplayStatusBanner) {
+      els.roleplayStatusBanner.classList.remove("hidden");
+      if (!rpState.isRunning) {
+        if (rpState.mode === "listen") {
+          els.roleplayStatusBanner.innerHTML = `🎧 <strong>${escapeHtml(dlg.title || "Hội thoại")}:</strong> Bấm nút <strong>🔊 Bắt đầu nghe</strong> để máy đọc mẫu toàn bộ đoạn hội thoại.`;
+        } else {
+          els.roleplayStatusBanner.innerHTML = `🎭 <strong>Đóng vai Nhân vật ${studentRole}:</strong> Hoàn thành toàn bộ hội thoại để nhận thưởng <strong>+3 ⭐</strong>!`;
+        }
+      }
+    }
+
+    els.roleplayChatArea.innerHTML = "";
+
+    // Start CTA if not running yet
+    if (!rpState.isRunning && rpState.activeTurn === -1) {
+      const startWrap = document.createElement("div");
+      startWrap.style.cssText = "display:flex; justify-content:center; margin-bottom:4px;";
+      const startBtn = document.createElement("button");
+      startBtn.type = "button";
+      startBtn.className = "btn-primary";
+      startBtn.textContent = rpState.mode === "listen" ? "▶️ Bắt đầu nghe hội thoại" : `🎙️ Bắt đầu đóng vai Nhân vật ${studentRole}`;
+      startBtn.addEventListener("click", () => startRoleplayRun(unit, dlg));
+      startWrap.appendChild(startBtn);
+      els.roleplayChatArea.appendChild(startWrap);
+    }
+
+    turns.forEach((turn, idx) => {
+      const isActive = rpState.isRunning && rpState.activeTurn === idx;
+      const result = rpState.turnResults[idx];
+      const isStudentTurn = studentRole && turn.role === studentRole;
+      const avatar = turn.role === "A" ? "🧑‍🎓" : "👧";
+
+      const row = document.createElement("div");
+      row.className = `rp-turn-row role-${turn.role}${isActive ? " active-turn" : ""}${result && result.passed ? " passed-turn" : ""}`;
+      row.id = `rpTurnRow_${idx}`;
+
+      let enHtml = escapeHtml(turn.en);
+      if (result && result.wordsHtml) {
+        enHtml = result.wordsHtml;
+      } else if (rpState.challenge && isStudentTurn && !(result && result.passed)) {
+        enHtml = maskChallengeText(turn.en);
+      }
+
+      const isBotSpeaking = isActive && (!studentRole || !isStudentTurn);
+
+      row.innerHTML = `
+        <div class="rp-avatar" aria-hidden="true">${avatar}</div>
+        <div class="rp-bubble">
+          <div class="rp-speaker-head">
+            <span class="rp-speaker-name">${escapeHtml(turn.speaker)} (Vai ${turn.role})</span>
+            ${isBotSpeaking ? '<span class="rp-bot-wave">🔊 Đang nói...</span>' : ""}
+          </div>
+          <div class="rp-en-line">${enHtml}</div>
+          ${turn.ipa ? `<div class="rp-ipa-line">${escapeHtml(turn.ipa)}</div>` : ""}
+          ${rpState.showVi && turn.vi ? `<div class="rp-vi-line">${escapeHtml(turn.vi)}</div>` : ""}
+          <div class="rp-controls-slot"></div>
+        </div>
+      `;
+
+      const slot = row.querySelector(".rp-controls-slot");
+      if (isActive && isStudentTurn) {
+        const ctrlRow = document.createElement("div");
+        ctrlRow.className = "rp-controls-row";
+
+        const micBtn = document.createElement("button");
+        micBtn.type = "button";
+        micBtn.className = "btn-speak mic";
+        micBtn.textContent = "🎙️ Bấm để nói";
+
+        const sampleBtn = document.createElement("button");
+        sampleBtn.type = "button";
+        sampleBtn.className = "btn-mini";
+        sampleBtn.textContent = "🔊 Nghe mẫu trước";
+        sampleBtn.addEventListener("click", () => {
+          speakText(turn.en, getPreferredSpeechRate());
+        });
+
+        const skipBtn = document.createElement("button");
+        skipBtn.type = "button";
+        skipBtn.className = "btn-mini";
+        skipBtn.textContent = "⏭️ Bỏ qua câu này";
+        skipBtn.addEventListener("click", () => {
+          if (activeRecognitionSession) activeRecognitionSession.abortSilently();
+          rpState.turnResults[idx] = { passed: true, feedback: "Đã bỏ qua câu này." };
+          advanceRoleplayTurn(unit, dlg, idx + 1);
+        });
+
+        const fbDiv = document.createElement("div");
+        fbDiv.className = "rp-mic-feedback hidden";
+
+        if (result && result.feedback) {
+          fbDiv.textContent = result.feedback;
+          fbDiv.classList.remove("hidden");
+        }
+
+        const triggerMic = () => {
+          runRoleplayMicForTurn(turn, idx, micBtn, fbDiv, unit, dlg);
+        };
+        micBtn.addEventListener("click", triggerMic);
+
+        ctrlRow.appendChild(micBtn);
+        ctrlRow.appendChild(sampleBtn);
+        ctrlRow.appendChild(skipBtn);
+        slot.appendChild(ctrlRow);
+        slot.appendChild(fbDiv);
+
+        // Auto-activate mic when entering student's turn if no attempt yet
+        if (!result) {
+          setTimeout(() => {
+            if (rpState.isRunning && rpState.activeTurn === idx && document.body.contains(micBtn)) {
+              triggerMic();
+            }
+          }, 250);
+        }
+      } else if (!isActive) {
+        const miniPlay = document.createElement("button");
+        miniPlay.type = "button";
+        miniPlay.className = "btn-mini";
+        miniPlay.style.marginTop = "6px";
+        miniPlay.textContent = "🔊 Nghe lại câu";
+        miniPlay.addEventListener("click", () => speakText(turn.en, getPreferredSpeechRate()));
+        slot.appendChild(miniPlay);
+      }
+
+      els.roleplayChatArea.appendChild(row);
+    });
+
+    if (rpState.activeTurn >= 0) {
+      const activeEl = document.getElementById(`rpTurnRow_${rpState.activeTurn}`);
+      if (activeEl && activeEl.scrollIntoView) {
+        activeEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    }
+  }
+
+  function runRoleplayMicForTurn(turn, idx, micBtn, fbDiv, unit, dlg) {
+    const Ctor = getSpeechRecognitionCtor();
+    if (!Ctor || !isMicContextAllowed()) {
+      fbDiv.textContent = !Ctor
+        ? "⚠️ Trình duyệt chưa hỗ trợ Micro. Hãy dùng Chrome/Edge hoặc bấm 'Bỏ qua câu này'."
+        : "⚠️ Trình duyệt chặn Micro trên file://. Hãy chạy qua localhost/HTTPS hoặc bấm 'Bỏ qua câu này'.";
+      fbDiv.classList.remove("hidden");
+      return;
+    }
+
+    if (activeRecognitionSession && activeRecognitionSession.btnEl === micBtn) {
+      activeRecognitionSession.stopByUser();
+      return;
+    }
+    if (activeRecognitionSession) activeRecognitionSession.abortSilently();
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+
+    const recognition = new Ctor();
+    recognition.lang = "en-US";
+    recognition.interimResults = true;
+    recognition.maxAlternatives = 3;
+
+    micBtn.classList.add("listening");
+    micBtn.textContent = "🔴 Đang nghe... Hãy đọc câu này!";
+    fbDiv.textContent = "🔴 Đang nghe... Hãy đọc to câu thoại nhé!";
+    fbDiv.classList.remove("hidden");
+
+    let finished = false;
+    let aborted = false;
+    let lastInterim = "";
+
+    const resetMic = () => {
+      micBtn.classList.remove("listening");
+      micBtn.textContent = "🎙️ Đọc lại";
+      if (activeRecognitionSession && activeRecognitionSession.btnEl === micBtn) {
+        activeRecognitionSession = null;
+      }
+    };
+
+    const handleTranscript = (transcript) => {
+      const evalRes = scoreRoleplayTurn(turn.en, transcript);
+      recordDailyAnswer(evalRes.passed);
+      if (evalRes.passed) {
+        playTingSound();
+        rpState.turnResults[idx] = {
+          passed: true,
+          wordsHtml: evalRes.wordsHtml,
+          feedback: `✅ Chuẩn xác (${evalRes.pct}%)! Đang chuyển lượt...`
+        };
+        drawRoleplayChat(unit, dlg);
+        rpState.timerId = setTimeout(() => {
+          advanceRoleplayTurn(unit, dlg, idx + 1);
+        }, 900);
+      } else {
+        rpState.turnResults[idx] = {
+          passed: false,
+          wordsHtml: evalRes.wordsHtml,
+          feedback: `💡 Khớp ${evalRes.pct}% (cần >= 70%). Các từ màu đỏ bị thiếu/sai — bấm '🎙️ Đọc lại' hoặc 'Bỏ qua câu này' nhé!`
+        };
+        drawRoleplayChat(unit, dlg);
+      }
+    };
+
+    activeRecognitionSession = {
+      btnEl: micBtn,
+      stopByUser: () => { try { recognition.stop(); } catch (e) { finished = true; resetMic(); } },
+      abortSilently: () => { aborted = true; finished = true; resetMic(); try { recognition.abort(); } catch (e) {} }
+    };
+
+    recognition.onresult = (event) => {
+      if (aborted || !event.results || !event.results.length) return;
+      const live = Array.from(event.results).map((r) => r[0].transcript).join(" ").trim();
+      if (live) lastInterim = live;
+      const last = event.results[event.results.length - 1];
+      if (!last.isFinal) {
+        fbDiv.textContent = `🎙️ Đang nhận diện: "${live}"`;
+        return;
+      }
+      finished = true;
+      resetMic();
+      handleTranscript(live);
+    };
+
+    recognition.onerror = (event) => {
+      if (aborted) return;
+      finished = true;
+      resetMic();
+      if (event.error === "aborted" && lastInterim) {
+        handleTranscript(lastInterim);
+        return;
+      }
+      fbDiv.textContent = getMicErrorMessage(event.error);
+      fbDiv.classList.remove("hidden");
+    };
+
+    recognition.onend = () => {
+      if (aborted || finished) return;
+      finished = true;
+      resetMic();
+      if (lastInterim) {
+        handleTranscript(lastInterim);
+      } else {
+        fbDiv.textContent = "⚠️ Chưa nghe thấy giọng nói. Bấm '🎙️ Đọc lại' nhé!";
+      }
+    };
+
+    try {
+      recognition.start();
+    } catch (err) {
+      finished = true;
+      resetMic();
+    }
+  }
+
+  function startRoleplayRun(unit, dlg) {
+    stopRoleplaySession();
+    rpState.isRunning = true;
+    rpState.turnResults = {};
+    advanceRoleplayTurn(unit, dlg, 0);
+  }
+
+  function advanceRoleplayTurn(unit, dlg, nextIdx) {
+    const turns = dlg.turns || [];
+    if (!rpState.isRunning) return;
+
+    if (nextIdx >= turns.length) {
+      rpState.isRunning = false;
+      rpState.activeTurn = -1;
+      drawRoleplayChat(unit, dlg);
+      if (els.roleplayStatusBanner) {
+        if (rpState.mode === "roleA" || rpState.mode === "roleB") {
+          const gotBonus = awardRoleplayStars(unit, rpState.dialogueIdx);
+          els.roleplayStatusBanner.innerHTML = gotBonus
+            ? "🎉 <strong>Hoàn thành xuất sắc đoạn hội thoại!</strong> Con được thưởng thêm <strong>+3 ⭐</strong> vào tổng điểm!"
+            : "🎉 <strong>Hoàn thành đoạn hội thoại!</strong> (Đã nhận +3 ⭐ cho bài này trước đó).";
+        } else {
+          els.roleplayStatusBanner.innerHTML = "✅ <strong>Đã nghe xong toàn bộ đoạn hội thoại!</strong> Hãy thử chuyển sang <strong>Đóng vai A</strong> hoặc <strong>Đóng vai B</strong> nhé!";
+        }
+      }
+      return;
+    }
+
+    rpState.activeTurn = nextIdx;
+    drawRoleplayChat(unit, dlg);
+
+    const turn = turns[nextIdx];
+    const studentRole = rpState.mode === "roleA" ? "A" : rpState.mode === "roleB" ? "B" : null;
+    const isBotTurn = !studentRole || turn.role !== studentRole;
+
+    if (isBotTurn) {
+      speakRoleplayLine(turn.en, () => {
+        if (!rpState.isRunning || rpState.activeTurn !== nextIdx) return;
+        rpState.timerId = setTimeout(() => {
+          advanceRoleplayTurn(unit, dlg, nextIdx + 1);
+        }, 800);
+      });
+    }
+  }
+
   function bindEvents() {
     if (els.mainTabLessonsBtn) {
       els.mainTabLessonsBtn.addEventListener("click", () => switchMainSection("lessons"));
@@ -3383,6 +3871,7 @@
           localStorage.removeItem(STORAGE_KEYS.SRS);
           localStorage.removeItem(STORAGE_KEYS.MATCH_BEST);
           localStorage.removeItem(STORAGE_KEYS.REWARDS);
+          localStorage.removeItem(STORAGE_KEYS.ROLEPLAY);
         } catch (err) {
           // Ignore storage errors
         }
@@ -3480,6 +3969,62 @@
     if (els.saveRewardItemBtn) els.saveRewardItemBtn.addEventListener("click", saveRewardFormItem);
     if (els.cancelRewardEditBtn) els.cancelRewardEditBtn.addEventListener("click", resetRewardForm);
 
+    if (els.closeIosInstallBtn && els.iosInstallModal) {
+      els.closeIosInstallBtn.addEventListener("click", () => els.iosInstallModal.classList.add("hidden"));
+    }
+    if (els.closeIosInstallFooterBtn && els.iosInstallModal) {
+      els.closeIosInstallFooterBtn.addEventListener("click", () => els.iosInstallModal.classList.add("hidden"));
+    }
+    if (els.iosInstallModal) {
+      els.iosInstallModal.addEventListener("click", (e) => {
+        if (e.target === els.iosInstallModal) els.iosInstallModal.classList.add("hidden");
+      });
+    }
+
+    if (els.roleplaySelect) {
+      els.roleplaySelect.addEventListener("change", () => {
+        rpState.dialogueIdx = Number(els.roleplaySelect.value) || 0;
+        const unit = getCurrentUnit();
+        if (unit) renderRoleplay(unit);
+      });
+    }
+    if (els.rpModeBtns && els.rpModeBtns.length) {
+      els.rpModeBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          rpState.mode = btn.dataset.rpmode || "listen";
+          els.rpModeBtns.forEach((b) => b.classList.toggle("active", b === btn));
+          const unit = getCurrentUnit();
+          if (unit) renderRoleplay(unit);
+        });
+      });
+    }
+    if (els.rpToggleViBtn) {
+      els.rpToggleViBtn.addEventListener("click", () => {
+        rpState.showVi = !rpState.showVi;
+        els.rpToggleViBtn.classList.toggle("active", rpState.showVi);
+        els.rpToggleViBtn.textContent = rpState.showVi ? "👁️ Hiện nghĩa Việt" : "🙈 Ẩn nghĩa Việt";
+        const unit = getCurrentUnit();
+        const dlgs = (unit && unit.dialogues) || [];
+        if (dlgs[rpState.dialogueIdx]) drawRoleplayChat(unit, dlgs[rpState.dialogueIdx]);
+      });
+    }
+    if (els.rpChallengeBtn) {
+      els.rpChallengeBtn.addEventListener("click", () => {
+        rpState.challenge = !rpState.challenge;
+        els.rpChallengeBtn.classList.toggle("active", rpState.challenge);
+        const unit = getCurrentUnit();
+        const dlgs = (unit && unit.dialogues) || [];
+        if (dlgs[rpState.dialogueIdx]) drawRoleplayChat(unit, dlgs[rpState.dialogueIdx]);
+      });
+    }
+    if (els.rpRestartBtn) {
+      els.rpRestartBtn.addEventListener("click", () => {
+        const unit = getCurrentUnit();
+        const dlgs = (unit && unit.dialogues) || [];
+        if (dlgs[rpState.dialogueIdx]) startRoleplayRun(unit, dlgs[rpState.dialogueIdx]);
+      });
+    }
+
     if (isSpeechSupported() && window.speechSynthesis.onvoiceschanged !== undefined) {
       window.speechSynthesis.onvoiceschanged = () => {
         pickEnUSVoice();
@@ -3516,6 +4061,82 @@
         }
       });
     }
+
+    initPwaFeatures();
+  }
+
+  // PWA Service Worker & Install Prompt
+  let deferredInstallPrompt = null;
+
+  function isStandaloneMode() {
+    if (typeof window === "undefined") return false;
+    return (
+      (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
+      window.navigator.standalone === true
+    );
+  }
+
+  function isIosSafari() {
+    if (typeof navigator === "undefined") return false;
+    const ua = navigator.userAgent || "";
+    const isIos = /iphone|ipad|ipod/i.test(ua);
+    const isSafari = /safari/i.test(ua) && !/crios|fxios|edgios|opios/i.test(ua);
+    return isIos && isSafari;
+  }
+
+  function initPwaFeatures() {
+    if (
+      typeof navigator !== "undefined" &&
+      "serviceWorker" in navigator &&
+      typeof window !== "undefined" &&
+      window.location.protocol !== "file:"
+    ) {
+      navigator.serviceWorker.register("./sw.js").catch(() => {
+        // Ignore registration errors gracefully
+      });
+    }
+
+    if (!els.installAppBtn) return;
+    if (isStandaloneMode()) {
+      els.installAppBtn.classList.add("hidden");
+      return;
+    }
+
+    if (isIosSafari()) {
+      els.installAppBtn.classList.remove("hidden");
+    }
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      if (!isStandaloneMode() && els.installAppBtn) {
+        els.installAppBtn.classList.remove("hidden");
+      }
+    });
+
+    window.addEventListener("appinstalled", () => {
+      deferredInstallPrompt = null;
+      if (els.installAppBtn) els.installAppBtn.classList.add("hidden");
+    });
+
+    els.installAppBtn.addEventListener("click", () => {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        deferredInstallPrompt.userChoice
+          .then(() => {
+            deferredInstallPrompt = null;
+          })
+          .catch(() => {
+            deferredInstallPrompt = null;
+          });
+      } else if (isIosSafari() && els.iosInstallModal) {
+        els.iosInstallModal.classList.remove("hidden");
+      } else {
+        alert(
+          "📲 Để cài App, hãy mở trang web qua HTTPS hoặc localhost bằng Chrome/Edge (Android/PC) hoặc Safari (iPhone/iPad) nhé!"
+        );
+      }
+    });
   }
 
   init();
